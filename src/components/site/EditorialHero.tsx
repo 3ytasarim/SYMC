@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import type { Locale } from "@/lib/i18n/config";
 import type { Crumb } from "@/lib/seo/json-ld";
 import { Breadcrumbs } from "./Breadcrumbs";
 
 type Badge = { label: string; tone?: "accent" | "success" | "neutral" };
 
 type Props = {
+  locale?: Locale;
   eyebrow: string;
   title: string;
   titleLine2?: string;
@@ -45,7 +47,7 @@ function LogoCollage() {
  * a layered collage on the right — by default the original SYMC logo
  * (transparent PNG, unaltered) stacked over a tilted gold card, or any `aside`.
  */
-export function EditorialHero({ eyebrow, title, titleLine2, description, crumbs, badges, primaryCta, secondaryCta, collage = true, aside }: Props) {
+export function EditorialHero({ locale, eyebrow, title, titleLine2, description, crumbs, badges, primaryCta, secondaryCta, collage = true, aside }: Props) {
   const right = aside ?? (collage ? <LogoCollage /> : null);
   return (
     <section className="relative isolate overflow-hidden bg-bone">
@@ -60,7 +62,7 @@ export function EditorialHero({ eyebrow, title, titleLine2, description, crumbs,
         <div className={`animate-slide-up ${right ? "" : "max-w-3xl"}`}>
           {crumbs && crumbs.length > 1 ? (
             <div className="mb-8">
-              <Breadcrumbs crumbs={crumbs} tone="dark" />
+              <Breadcrumbs crumbs={crumbs} tone="dark" locale={locale} />
             </div>
           ) : null}
           <p className="eyebrow text-gold-ink">{eyebrow}</p>

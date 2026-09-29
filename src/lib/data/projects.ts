@@ -2,6 +2,9 @@ import "server-only";
 import { cache } from "react";
 import type { Prisma } from "@/generated/prisma";
 import { prisma } from "@/lib/db";
+import { DEFAULT_LOCALE, LOCALE_META, type Locale } from "@/lib/i18n/config";
+import { localize } from "@/lib/i18n/content";
+import { getDictionary } from "@/lib/i18n/dictionary";
 import { compactImages, toSiteImage, type SiteImage } from "./media";
 
 export const projectCardInclude = {
@@ -25,14 +28,22 @@ export type ProjectCard = {
   updatedAt: Date;
 };
 
-export function toProjectCard(p: ProjectCardRow): ProjectCard {
+type CategoryRow = { name: string; slug: string; description: string; translations: Prisma.JsonValue };
+
+function localizeCategory<T extends CategoryRow>(c: T, locale: Locale): T {
+  return localize(c, c.translations, locale, ["name", "description"] as const);
+}
+
+export function toProjectCard(row: ProjectCardRow, locale: Locale = DEFAULT_LOCALE): ProjectCard {
+  const p = localize(row, row.translations, locale, ["title", "shortDescription"] as const);
+  const category = p.category ? localizeCategory(p.category, locale) : null;
   return {
     id: p.id,
     title: p.title,
     slug: p.slug,
     shortDescription: p.shortDescription,
     status: p.status,
-    category: p.category ? { name: p.category.name, slug: p.category.slug } : null,
+    category: category ? { name: category.name, slug: category.slug } : null,
     coverImage: toSiteImage(p.coverImage, p.title),
     projectYear: p.projectYear,
     length: p.length,
@@ -64,13 +75,14 @@ export type ProjectDetail = ProjectCard & {
 const published = { publishStatus: "PUBLISHED" } as const;
 const order: Prisma.ProjectOrderByWithRelationInput[] = [{ sortOrder: "asc" }, { title: "asc" }];
 
-export const getPublishedProjects = cache(async (): Promise<ProjectCard[]> => {
+export const getPublishedProjects = cache(async (locale: Locale = DEFAULT_LOCALE): Promise<ProjectCard[]> => {
   const rows = await prisma.project.findMany({ where: published, orderBy: order, include: projectCardInclude });
-  return rows.map(toProjectCard);
+  return rows.map((row) => toProjectCard(row, locale));
 });
 
-export const getProjectCategories = cache(async () => {
-  return prisma.projectCategory.findMany({ orderBy: [{ sortOrder: "asc" }, { name: "asc" }] });
+export const getProjectCategories = cache(async (locale: Locale = DEFAULT_LOCALE) => {
+  const rows = await prisma.projectCategory.findMany({ orderBy: [{ sortOrder: "asc" }, { name: "asc" }] });
+  return rows.map((c) => localizeCategory(c, locale));
 });
 
 function isSpecValue(v: string | null | undefined): v is string {
@@ -89,8 +101,8 @@ function parseExtraSpecs(json: Prisma.JsonValue | null): SpecRow[] {
   });
 }
 
-export const getProjectBySlug = cache(async (slug: string): Promise<ProjectDetail | null> => {
-  const p = await prisma.project.findFirst({
+export const getProjectBySlug = cache(async (slug: string, locale: Locale = DEFAULT_LOCALE): Promise<ProjectDetail | null> => {
+  const row = await prisma.project.findFirst({
     where: { slug, ...published },
     include: {
       ...projectCardInclude,
@@ -100,20 +112,22 @@ export const getProjectBySlug = cache(async (slug: string): Promise<ProjectDetai
       services: { where: published, orderBy: { sortOrder: "asc" } },
     },
   });
-  if (!p) return null;
+  if (!row) return null;
+  const p = localize(row, row.translations, locale, ["title", "shortDescription", "content", "scopeItems", "seoTitle", "seoDescription"] as const);
+  const t = getDictionary(locale).specs;
 
   // Only real, non-empty values ever reach the page.
   const candidates: [string, string | null | undefined][] = [
-    ["Yacht", p.yachtName],
-    ["Type", p.yachtType],
-    ["Length", p.length],
-    ["Beam", p.beam],
-    ["Draft", p.draft],
-    ["Gross tonnage", p.grossTonnage],
-    ["Shipyard", p.shipyard],
-    ["Location", p.location],
-    ["Year", p.projectYear ? String(p.projectYear) : null],
-    ["Completed", p.completionDate ? p.completionDate.toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : null],
+    [t.yacht, p.yachtName],
+    [t.type, p.yachtType],
+    [t.length, p.length],
+    [t.beam, p.beam],
+    [t.draft, p.draft],
+    [t.grossTonnage, p.grossTonnage],
+    [t.shipyard, p.shipyard],
+    [t.location, p.location],
+    [t.year, p.projectYear ? String(p.projectYear) : null],
+    [t.completed, p.completionDate ? p.completionDate.toLocaleDateString(LOCALE_META[locale].dateLocale, { month: "long", year: "numeric" }) : null],
   ];
   const specs: SpecRow[] = [
     ...candidates.filter((c): c is [string, string] => isSpecValue(c[1])).map(([label, value]) => ({ label, value: value.trim() })),
@@ -121,7 +135,7 @@ export const getProjectBySlug = cache(async (slug: string): Promise<ProjectDetai
   ];
 
   return {
-    ...toProjectCard(p),
+    ...toProjectCard(row, locale),
     content: p.content,
     heroImage: toSiteImage(p.heroImage, p.title),
     ogImage: toSiteImage(p.ogImage, p.title),
@@ -131,7 +145,10 @@ export const getProjectBySlug = cache(async (slug: string): Promise<ProjectDetai
     yachtName: p.yachtName,
     location: p.location,
     completionDate: p.completionDate,
-    services: p.services.map((s) => ({ title: s.title, slug: s.slug, shortDescription: s.shortDescription })),
+    services: p.services.map((s) => {
+      const svc = localize(s, s.translations, locale, ["title", "shortDescription"] as const);
+      return { title: svc.title, slug: svc.slug, shortDescription: svc.shortDescription };
+    }),
     seoTitle: p.seoTitle,
     seoDescription: p.seoDescription,
     robotsIndex: p.robotsIndex,
@@ -141,8 +158,8 @@ export const getProjectBySlug = cache(async (slug: string): Promise<ProjectDetai
 });
 
 /** Same category first, then other projects — never the project itself. */
-export async function getRelatedProjects(project: Pick<ProjectCard, "id" | "category">, limit = 3): Promise<ProjectCard[]> {
-  const all = await getPublishedProjects();
+export async function getRelatedProjects(project: Pick<ProjectCard, "id" | "category">, limit = 3, locale: Locale = DEFAULT_LOCALE): Promise<ProjectCard[]> {
+  const all = await getPublishedProjects(locale);
   const others = all.filter((p) => p.id !== project.id);
   const same = others.filter((p) => p.category?.slug && p.category.slug === project.category?.slug);
   const rest = others.filter((p) => !same.includes(p));

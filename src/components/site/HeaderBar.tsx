@@ -5,12 +5,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
+import type { Locale } from "@/lib/i18n/config";
+import { fill, getDictionary } from "@/lib/i18n/dictionary";
 import { InstagramIcon, LinkedinIcon, WhatsappIcon } from "./Icons";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
 export type Social = { kind: "instagram" | "linkedin" | "whatsapp"; href: string; label: string };
 
 type Props = {
+  locale: Locale;
+  homeHref: string;
   navLeft: NavItem[];
   navRight: NavItem[];
   phone: { label: string; href: string } | null;
@@ -21,8 +26,9 @@ type Props = {
 
 const socialIcon = { instagram: InstagramIcon, linkedin: LinkedinIcon, whatsapp: WhatsappIcon } as const;
 
-export function HeaderBar({ navLeft, navRight, phone, email, socials, companyName }: Props) {
-  const pathname = usePathname();
+export function HeaderBar({ locale, homeHref, navLeft, navRight, phone, email, socials, companyName }: Props) {
+  const pathname = usePathname() || "/";
+  const t = getDictionary(locale);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
@@ -44,9 +50,10 @@ export function HeaderBar({ navLeft, navRight, phone, email, socials, companyNam
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const isActive = (href: string) => (href === homeHref ? pathname === homeHref : pathname.startsWith(href));
+  // Slightly tighter spacing below xl so longer French/Russian labels never wrap.
   const linkClass = (href: string) =>
-    `nav-link inline-flex items-center gap-1 py-2 text-sm font-semibold uppercase tracking-wide transition-colors ${
+    `nav-link inline-flex items-center gap-1 whitespace-nowrap py-2 text-[13px] font-semibold uppercase tracking-wide transition-colors xl:text-sm ${
       isActive(href) ? "text-gold-ink" : "text-neutral-700 hover:text-gold-ink"
     }`;
 
@@ -107,7 +114,7 @@ export function HeaderBar({ navLeft, navRight, phone, email, socials, companyNam
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${companyName} on ${s.label}`}
+                      aria-label={fill(t.nav.onSocial, { company: companyName, network: s.label })}
                       className="flex h-7 w-7 items-center justify-center transition-opacity hover:opacity-70"
                     >
                       <Icon className="h-4 w-4" />
@@ -123,43 +130,41 @@ export function HeaderBar({ navLeft, navRight, phone, email, socials, companyNam
       {/* Main navigation */}
       <header className={`sticky top-0 z-50 border-b border-neutral-100 bg-white transition-shadow duration-300 ${scrolled ? "shadow-md" : "shadow-sm"}`}>
         <div className="shell">
-          <div className="flex h-20 items-center justify-between gap-6 lg:h-24">
-            <nav aria-label="Main" className="hidden flex-1 lg:block">
-              <ul className="flex items-center gap-8">{renderDesktop(navLeft)}</ul>
+          <div className="flex h-20 items-center justify-between gap-4 lg:h-24 xl:gap-6">
+            <nav aria-label={t.nav.main} className="hidden flex-1 lg:block">
+              <ul className="flex items-center gap-5 xl:gap-8">{renderDesktop(navLeft)}</ul>
             </nav>
 
-            <Link href="/" className="block shrink-0" aria-label={`${companyName} — home`}>
-              <Image
-                src="/brand/symc-logo.png"
-                alt=""
-                width={1200}
-                height={1075}
-                priority
-                sizes="96px"
-                className="h-16 w-auto lg:h-20"
-              />
+            <Link href={homeHref} className="block shrink-0" aria-label={fill(t.nav.homeLabel, { company: companyName })}>
+              <Image src="/brand/symc-logo.png" alt="" width={1200} height={1075} priority sizes="96px" className="h-16 w-auto lg:h-20" />
             </Link>
 
-            <nav aria-label="Secondary" className="hidden flex-1 lg:block">
-              <ul className="flex items-center justify-end gap-8">{renderDesktop(navRight)}</ul>
-            </nav>
+            <div className="hidden flex-1 items-center justify-end gap-5 lg:flex xl:gap-8">
+              <nav aria-label={t.nav.secondary}>
+                <ul className="flex items-center gap-5 xl:gap-8">{renderDesktop(navRight)}</ul>
+              </nav>
+              <LanguageSwitcher locale={locale} />
+            </div>
 
-            <button
-              type="button"
-              className="flex h-12 w-12 items-center justify-center text-neutral-700 lg:hidden"
-              aria-expanded={open}
-              aria-controls={panelId}
-              aria-label={open ? "Close menu" : "Open menu"}
-              onClick={() => setOpen((v) => !v)}
-            >
-              {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
+            <div className="flex items-center gap-2 lg:hidden">
+              <LanguageSwitcher locale={locale} />
+              <button
+                type="button"
+                className="flex h-12 w-12 items-center justify-center text-neutral-700"
+                aria-expanded={open}
+                aria-controls={panelId}
+                aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+                onClick={() => setOpen((v) => !v)}
+              >
+                {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              </button>
+            </div>
           </div>
         </div>
 
         {/* Mobile navigation: rendered in the server HTML (real links), revealed by the button. */}
         <div id={panelId} hidden={!open} className="border-t border-neutral-100 bg-white shadow-lg lg:hidden">
-          <nav aria-label="Mobile" className="shell max-h-[calc(100svh-5rem)] overflow-y-auto py-4">
+          <nav aria-label={t.nav.mobile} className="shell max-h-[calc(100svh-5rem)] overflow-y-auto py-4">
             <ul className="space-y-1">
               {[...navLeft, ...navRight].map((item) =>
                 item.children?.length ? (
@@ -176,7 +181,7 @@ export function HeaderBar({ navLeft, navRight, phone, email, socials, companyNam
                     <ul hidden={!mobileServicesOpen} className="ml-4 mt-1 space-y-1">
                       <li>
                         <Link href={item.href} className="block px-3 py-2 text-sm text-neutral-600 hover:text-gold-ink">
-                          All services
+                          {t.common.allServices}
                         </Link>
                       </li>
                       {item.children.map((child) => (
@@ -203,6 +208,10 @@ export function HeaderBar({ navLeft, navRight, phone, email, socials, companyNam
                 ),
               )}
             </ul>
+            <div className="mt-4 border-t border-neutral-100 pt-4">
+              <p className="mb-2 px-1 text-xs font-bold uppercase tracking-widest text-neutral-500">{t.nav.language}</p>
+              <LanguageSwitcher locale={locale} variant="inline" />
+            </div>
             {phone || email ? (
               <div className="mt-4 flex flex-col gap-3 border-t border-neutral-100 pt-4 text-sm text-neutral-600">
                 {phone ? (
@@ -211,8 +220,8 @@ export function HeaderBar({ navLeft, navRight, phone, email, socials, companyNam
                   </a>
                 ) : null}
                 {email ? (
-                  <a href={`mailto:${email}`} className="flex items-center gap-2 hover:text-gold-ink">
-                    <Mail aria-hidden="true" className="h-4 w-4" /> {email}
+                  <a href={`mailto:${email}`} className="flex items-center gap-2 break-all hover:text-gold-ink">
+                    <Mail aria-hidden="true" className="h-4 w-4 shrink-0" /> {email}
                   </a>
                 ) : null}
               </div>

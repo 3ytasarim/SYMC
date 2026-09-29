@@ -13,12 +13,15 @@ export function ProcessTimeline({
   title,
   description,
   steps,
+  stepLabel,
 }: {
   id: string;
   eyebrow: string;
   title: string;
   description: string;
   steps: Step[];
+  /** Screen-reader prefix per step, e.g. "Step {n}". */
+  stepLabel: string;
 }) {
   return (
     <section className="bg-white py-20 md:py-28" aria-labelledby={id}>
@@ -44,7 +47,7 @@ export function ProcessTimeline({
                 <div className="flex items-center gap-3">
                   <CheckCircle2 aria-hidden="true" className="h-5 w-5 shrink-0 text-gold-ink" />
                   <h3 className="text-lg font-bold text-neutral-900">
-                    <span className="sr-only">Step {i + 1}: </span>
+                    <span className="sr-only">{stepLabel.replace("{n}", String(i + 1))}: </span>
                     {step.title}
                   </h3>
                 </div>

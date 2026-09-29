@@ -1,6 +1,8 @@
 import "server-only";
 import { cache } from "react";
 import { prisma } from "@/lib/db";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { localize } from "@/lib/i18n/content";
 import { compactImages, toSiteImage, type SiteImage } from "./media";
 import { projectCardInclude, toProjectCard, type ProjectCard } from "./projects";
 
@@ -26,25 +28,28 @@ export type ServiceDetail = ServiceSummary & {
   createdAt: Date;
 };
 
-export const getPublishedServices = cache(async (): Promise<ServiceSummary[]> => {
+export const getPublishedServices = cache(async (locale: Locale = DEFAULT_LOCALE): Promise<ServiceSummary[]> => {
   const rows = await prisma.service.findMany({
     where: { publishStatus: "PUBLISHED" },
     orderBy: [{ sortOrder: "asc" }, { title: "asc" }],
     include: { heroImage: true },
   });
-  return rows.map((s) => ({
-    id: s.id,
-    title: s.title,
-    slug: s.slug,
-    shortDescription: s.shortDescription,
-    heroImage: toSiteImage(s.heroImage, s.title),
-    featured: s.featured,
-    updatedAt: s.updatedAt,
-  }));
+  return rows.map((row) => {
+    const s = localize(row, row.translations, locale, ["title", "shortDescription"] as const);
+    return {
+      id: s.id,
+      title: s.title,
+      slug: s.slug,
+      shortDescription: s.shortDescription,
+      heroImage: toSiteImage(s.heroImage, s.title),
+      featured: s.featured,
+      updatedAt: s.updatedAt,
+    };
+  });
 });
 
-export const getServiceBySlug = cache(async (slug: string): Promise<ServiceDetail | null> => {
-  const s = await prisma.service.findFirst({
+export const getServiceBySlug = cache(async (slug: string, locale: Locale = DEFAULT_LOCALE): Promise<ServiceDetail | null> => {
+  const row = await prisma.service.findFirst({
     where: { slug, publishStatus: "PUBLISHED" },
     include: {
       heroImage: true,
@@ -57,7 +62,8 @@ export const getServiceBySlug = cache(async (slug: string): Promise<ServiceDetai
       },
     },
   });
-  if (!s) return null;
+  if (!row) return null;
+  const s = localize(row, row.translations, locale, ["title", "shortDescription", "content", "highlights", "seoTitle", "seoDescription"] as const);
   return {
     id: s.id,
     title: s.title,
@@ -68,7 +74,7 @@ export const getServiceBySlug = cache(async (slug: string): Promise<ServiceDetai
     heroImage: toSiteImage(s.heroImage, s.title),
     ogImage: toSiteImage(s.ogImage, s.title),
     gallery: compactImages(s.gallery.map((g) => toSiteImage(g.media, s.title))),
-    projects: s.projects.map(toProjectCard),
+    projects: s.projects.map((p) => toProjectCard(p, locale)),
     featured: s.featured,
     seoTitle: s.seoTitle,
     seoDescription: s.seoDescription,

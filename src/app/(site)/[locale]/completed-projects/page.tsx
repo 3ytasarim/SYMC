@@ -7,46 +7,54 @@ import { ProjectTabs } from "@/components/site/ProjectTabs";
 import { ProjectShowcaseCard } from "@/components/site/ProjectTiles";
 import { getProjectCategories, getPublishedProjects } from "@/lib/data/projects";
 import { getSiteSettings } from "@/lib/data/settings";
+import { fill, getDictionary } from "@/lib/i18n/dictionary";
+import { localeFrom } from "@/lib/i18n/params";
 import { ids, itemListEntity, pageGraph } from "@/lib/seo/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { absoluteUrl, routes } from "@/lib/seo/site";
+import { absoluteUrl, routes, routesFor } from "@/lib/seo/site";
 
 export const revalidate = 3600;
 
-const DESCRIPTION =
-  "Completed and ongoing SYMC projects: superyacht new construction supervision and full refits of motor yachts from 35 m to 50 m, including M/Y MMM, Starburst III, Ileria and Duke Town.";
+type Props = { params: Promise<{ locale: string }> };
 
-export async function generateMetadata(): Promise<Metadata> {
-  const projects = await getPublishedProjects();
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = await localeFrom(params);
+  const t = getDictionary(locale).projects;
+  const projects = await getPublishedProjects(locale);
   // Share image: the sharpest featured project photograph.
   const lead =
     projects
       .filter((p) => p.featured && p.coverImage)
       .map((p) => p.coverImage!)
       .sort((a, b) => b.width - a.width)[0] ?? null;
-  return buildMetadata({ title: "Completed Projects", description: DESCRIPTION, path: routes.projects, image: lead });
+  return buildMetadata({ title: t.metaTitle, description: t.metaDescription, path: routes.projects, locale, image: lead });
 }
 
-export default async function ProjectsPage() {
-  const [s, projects, categories] = await Promise.all([getSiteSettings(), getPublishedProjects(), getProjectCategories()]);
+export default async function ProjectsPage({ params }: Props) {
+  const locale = await localeFrom(params);
+  const dict = getDictionary(locale);
+  const t = dict.projects;
+  const r = routesFor(locale);
+  const [s, projects, categories] = await Promise.all([getSiteSettings(locale), getPublishedProjects(locale), getProjectCategories(locale)]);
   const crumbs = [
-    { name: "Home", path: routes.home },
-    { name: "Completed Projects", path: routes.projects },
+    { name: dict.nav.home, path: r.home },
+    { name: t.title, path: r.projects },
   ];
   const tabs = [
-    ...categories.map((c) => ({ key: c.slug, label: c.name, count: projects.filter((p) => p.category?.slug === c.slug).length })).filter((t) => t.count),
-    ...(projects.some((p) => !p.category) ? [{ key: "other", label: "Other", count: projects.filter((p) => !p.category).length }] : []),
+    ...categories.map((c) => ({ key: c.slug, label: c.name, count: projects.filter((p) => p.category?.slug === c.slug).length })).filter((x) => x.count),
+    ...(projects.some((p) => !p.category) ? [{ key: "other", label: t.other, count: projects.filter((p) => !p.category).length }] : []),
   ];
   const lastModified = projects.reduce<Date | null>((max, x) => (!max || x.updatedAt > max ? x.updatedAt : max), null);
   const jsonLd = await pageGraph(s, {
-    path: routes.projects,
+    path: r.projects,
     type: "CollectionPage",
-    name: "Completed Projects",
-    description: DESCRIPTION,
+    name: t.title,
+    description: t.metaDescription,
     crumbs,
     dateModified: lastModified,
-    entities: [itemListEntity(routes.projects, projects.map((p) => ({ name: p.title, path: routes.project(p.slug) })))],
-    mainEntityId: ids.entity(absoluteUrl(routes.projects), "itemlist"),
+    entities: [itemListEntity(r.projects, projects.map((p) => ({ name: p.title, path: r.project(p.slug) })))],
+    mainEntityId: ids.entity(absoluteUrl(r.projects), "itemlist"),
+    locale,
   });
   const categoryIcon = (slug: string) => (/new|construction|build/.test(slug) ? Ship : Wrench);
 
@@ -54,31 +62,34 @@ export default async function ProjectsPage() {
     <>
       <JsonLd data={jsonLd} />
       <PageHero
-        title="Completed Projects"
-        eyebrow="Track record"
-        intro="New construction and refit projects carried out, controlled and managed by SYMC."
+        locale={locale}
+        title={t.title}
+        eyebrow={t.eyebrow}
+        intro={t.intro}
         crumbs={crumbs}
-        badges={tabs.map((t) => ({ label: `${t.count} ${t.label}` }))}
+        badges={tabs.map((x) => ({ label: `${x.count} ${x.label}` }))}
       />
 
       <section id="projects" className="scroll-mt-24 bg-white py-16 md:py-24" aria-labelledby="projects-title">
         <div className="shell">
           <div className="mx-auto mb-10 max-w-2xl text-center">
-            <p className="eyebrow text-gold-ink">Our projects</p>
+            <p className="eyebrow text-gold-ink">{t.listLabel}</p>
             <h2 id="projects-title" className="display-2 mt-3 text-neutral-900">
-              {projects.length} projects
+              {fill(t.count, { count: projects.length })}
             </h2>
             <div aria-hidden="true" className="section-divider mx-auto mt-6 w-24" />
           </div>
           <ProjectTabs
             tabs={tabs}
-            items={projects.map((p) => ({ id: p.id, cat: p.category?.slug ?? "other", node: <ProjectShowcaseCard project={p} /> }))}
+            allLabel={t.all}
+            filterLabel={t.filter}
+            items={projects.map((p) => ({ id: p.id, cat: p.category?.slug ?? "other", node: <ProjectShowcaseCard project={p} locale={locale} /> }))}
           />
         </div>
       </section>
 
       {categories.some((c) => c.description) ? (
-        <section className="bg-bone py-16 md:py-20" aria-label="Project types">
+        <section className="bg-bone py-16 md:py-20" aria-label={t.typesLabel}>
           <ul className="shell grid grid-cols-1 gap-6 md:grid-cols-2">
             {categories
               .filter((c) => c.description)
@@ -98,7 +109,7 @@ export default async function ProjectsPage() {
         </section>
       ) : null}
 
-      <CtaBand phone={s.phone} />
+      <CtaBand locale={locale} phone={s.phone} />
     </>
   );
 }

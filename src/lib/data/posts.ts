@@ -2,6 +2,8 @@ import "server-only";
 import { cache } from "react";
 import type { Prisma } from "@/generated/prisma";
 import { prisma } from "@/lib/db";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { localize } from "@/lib/i18n/content";
 import { toSiteImage, type SiteImage } from "./media";
 import { projectCardInclude, toProjectCard, type ProjectCard } from "./projects";
 
@@ -37,14 +39,16 @@ function publishedWhere(): Prisma.BlogPostWhereInput {
 const cardInclude = { coverImage: true, category: true } satisfies Prisma.BlogPostInclude;
 type CardRow = Prisma.BlogPostGetPayload<{ include: typeof cardInclude }>;
 
-function toPostCard(p: CardRow): PostCard {
+function toPostCard(row: CardRow, locale: Locale): PostCard {
+  const p = localize(row, row.translations, locale, ["title", "excerpt"] as const);
+  const category = p.category ? localize(p.category, p.category.translations, locale, ["name"] as const) : null;
   return {
     id: p.id,
     title: p.title,
     slug: p.slug,
     excerpt: p.excerpt,
     coverImage: toSiteImage(p.coverImage, p.title),
-    category: p.category ? { name: p.category.name, slug: p.category.slug } : null,
+    category: category ? { name: category.name, slug: category.slug } : null,
     authorName: p.authorName,
     publishedAt: p.publishedAt ?? p.createdAt,
     updatedAt: p.updatedAt,
@@ -52,18 +56,18 @@ function toPostCard(p: CardRow): PostCard {
   };
 }
 
-export const getPublishedPosts = cache(async (limit?: number): Promise<PostCard[]> => {
+export const getPublishedPosts = cache(async (limit?: number, locale: Locale = DEFAULT_LOCALE): Promise<PostCard[]> => {
   const rows = await prisma.blogPost.findMany({
     where: publishedWhere(),
     orderBy: [{ publishedAt: "desc" }],
     include: cardInclude,
     ...(limit ? { take: limit } : {}),
   });
-  return rows.map(toPostCard);
+  return rows.map((row) => toPostCard(row, locale));
 });
 
-export const getPostBySlug = cache(async (slug: string): Promise<PostDetail | null> => {
-  const p = await prisma.blogPost.findFirst({
+export const getPostBySlug = cache(async (slug: string, locale: Locale = DEFAULT_LOCALE): Promise<PostDetail | null> => {
+  const row = await prisma.blogPost.findFirst({
     where: { slug, ...publishedWhere() },
     include: {
       ...cardInclude,
@@ -72,16 +76,20 @@ export const getPostBySlug = cache(async (slug: string): Promise<PostDetail | nu
       relatedServices: { where: { publishStatus: "PUBLISHED" }, orderBy: { sortOrder: "asc" } },
     },
   });
-  if (!p) return null;
+  if (!row) return null;
+  const p = localize(row, row.translations, locale, ["content", "seoTitle", "seoDescription"] as const);
   return {
-    ...toPostCard(p),
+    ...toPostCard(row, locale),
     content: p.content,
     ogImage: toSiteImage(p.ogImage, p.title),
     canonicalUrl: p.canonicalUrl,
     robotsIndex: p.robotsIndex,
     seoTitle: p.seoTitle,
     seoDescription: p.seoDescription,
-    relatedProjects: p.relatedProjects.map(toProjectCard),
-    relatedServices: p.relatedServices.map((s) => ({ title: s.title, slug: s.slug, shortDescription: s.shortDescription })),
+    relatedProjects: p.relatedProjects.map((pr) => toProjectCard(pr, locale)),
+    relatedServices: p.relatedServices.map((s) => {
+      const svc = localize(s, s.translations, locale, ["title", "shortDescription"] as const);
+      return { title: svc.title, slug: svc.slug, shortDescription: svc.shortDescription };
+    }),
   };
 });

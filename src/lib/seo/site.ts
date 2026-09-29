@@ -1,3 +1,5 @@
+import { localizePath, type Locale } from "@/lib/i18n/config";
+
 /**
  * Single source of truth for the canonical production origin.
  *
@@ -67,3 +69,20 @@ export const routes = {
   post: (slug: string) => `/news/${slug}/`,
   contact: "/contact/",
 } as const;
+
+/** Same routes, prefixed for a locale ("/about/" → "/fr/about/"). English keeps the unprefixed URLs. */
+export function routesFor(locale: Locale) {
+  const l = (path: string) => localizePath(locale, path);
+  return {
+    home: l(routes.home),
+    about: l(routes.about),
+    services: l(routes.services),
+    service: (slug: string) => l(routes.service(slug)),
+    projects: l(routes.projects),
+    project: (slug: string) => l(routes.project(slug)),
+    news: l(routes.news),
+    post: (slug: string) => l(routes.post(slug)),
+    contact: l(routes.contact),
+  };
+}
+export type LocalizedRoutes = ReturnType<typeof routesFor>;

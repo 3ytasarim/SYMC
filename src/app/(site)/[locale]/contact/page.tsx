@@ -6,60 +6,79 @@ import { PageHero } from "@/components/site/PageHero";
 import { formatAddress, getSiteSettings, telHref } from "@/lib/data/settings";
 import { pageGraph } from "@/lib/seo/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { routes } from "@/lib/seo/site";
+import type { Locale } from "@/lib/i18n/config";
+import { fill, getDictionary } from "@/lib/i18n/dictionary";
+import { localeFrom } from "@/lib/i18n/params";
+import { routes, routesFor } from "@/lib/seo/site";
 
 export const revalidate = 3600;
 
-function describe(s: Awaited<ReturnType<typeof getSiteSettings>>): string {
-  const reach = [s.phone && `phone ${s.phone}`, s.email].filter(Boolean).join(", ");
+type Props = { params: Promise<{ locale: string }> };
+
+function describe(s: Awaited<ReturnType<typeof getSiteSettings>>, locale: Locale): string {
+  const t = getDictionary(locale).contact;
+  const reach = [s.phone && fill(t.phoneWord, { phone: s.phone }), s.email].filter(Boolean).join(", ");
   const where = [s.addressLocality, s.addressRegion].filter(Boolean).join(", ");
-  return `Contact ${s.companyName} Superyacht Management & Consultancy${where ? ` in ${where}` : ""}${reach ? ` — ${reach}` : ""}. ${s.openingHours}`.trim();
+  return fill(t.metaDescription, {
+    company: s.companyName,
+    where: where ? fill(t.inWhere, { where }) : "",
+    reach: reach ? fill(t.reach, { reach }) : "",
+    hours: s.openingHours,
+  }).trim();
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  return buildMetadata({ title: "Contact", description: describe(await getSiteSettings()), path: routes.contact });
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = await localeFrom(params);
+  const title = getDictionary(locale).contact.metaTitle;
+  return buildMetadata({ title, description: describe(await getSiteSettings(locale), locale), path: routes.contact, locale });
 }
 
-export default async function ContactPage() {
-  const s = await getSiteSettings();
+export default async function ContactPage({ params }: Props) {
+  const locale = await localeFrom(params);
+  const dict = getDictionary(locale);
+  const t = dict.contact;
+  const r = routesFor(locale);
+  const s = await getSiteSettings(locale);
   const address = formatAddress(s);
-  const DESCRIPTION = describe(s);
+  const DESCRIPTION = describe(s, locale);
   const crumbs = [
-    { name: "Home", path: routes.home },
-    { name: "Contact", path: routes.contact },
+    { name: dict.nav.home, path: r.home },
+    { name: t.title, path: r.contact },
   ];
   const jsonLd = await pageGraph(s, {
-    path: routes.contact,
+    path: r.contact,
     type: "ContactPage",
-    name: "Contact SYMC",
+    name: `${t.title} — ${s.companyName}`,
     description: DESCRIPTION,
     crumbs,
     aboutOrganization: true,
     dateModified: s.updatedAt,
+    locale,
   });
 
   const details = [
-    address && { Icon: MapPin, label: "Address", value: address, href: s.googleMapsUrl || undefined },
-    s.phone && { Icon: Phone, label: "Phone", value: s.phone, href: telHref(s.phone) },
-    s.email && { Icon: Mail, label: "E-mail", value: s.email, href: `mailto:${s.email}` },
-    s.openingHours && { Icon: Clock, label: "Opening hours", value: s.openingHours },
-    s.whatsappUrl && { Icon: MessageCircle, label: "WhatsApp", value: s.phone || "Message us", href: s.whatsappUrl },
+    address && { Icon: MapPin, label: t.address, value: address, href: s.googleMapsUrl || undefined },
+    s.phone && { Icon: Phone, label: t.phone, value: s.phone, href: telHref(s.phone) },
+    s.email && { Icon: Mail, label: t.email, value: s.email, href: `mailto:${s.email}` },
+    s.openingHours && { Icon: Clock, label: t.hours, value: s.openingHours },
+    s.whatsappUrl && { Icon: MessageCircle, label: t.whatsapp, value: s.phone || t.messageUs, href: s.whatsappUrl },
   ].filter(Boolean) as { Icon: typeof MapPin; label: string; value: string; href?: string }[];
 
   return (
     <>
       <JsonLd data={jsonLd} />
       <PageHero
-        title="Contact"
-        eyebrow="Get in touch"
-        intro="Whether maintenance, service, refit or a new build — we are available 24/7."
+        locale={locale}
+        title={t.title}
+        eyebrow={t.eyebrow}
+        intro={t.intro}
         crumbs={crumbs}
       />
 
       <section className="bg-white py-16">
         <div className="shell grid grid-cols-1 gap-12 lg:grid-cols-2">
           <div>
-            <h2 className="display-3 mb-8 text-neutral-900">Contact information</h2>
+            <h2 className="display-3 mb-8 text-neutral-900">{t.info}</h2>
             <ul className="mb-10 space-y-6">
               {details.map(({ Icon, label, value, href }) => (
                 <li key={label} className="flex items-start gap-4">
@@ -88,7 +107,7 @@ export default async function ContactPage() {
               <div className="h-72 overflow-hidden rounded-lg shadow-md">
                 <iframe
                   src={s.googleMapsEmbedUrl}
-                  title={`Map — ${s.companyName}, ${address}`}
+                  title={fill(t.map, { company: s.companyName, address })}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   className="block h-full w-full border-0"
@@ -98,9 +117,9 @@ export default async function ContactPage() {
           </div>
 
           <div>
-            <h2 className="display-3 mb-8 text-neutral-900">Send us a message</h2>
+            <h2 className="display-3 mb-8 text-neutral-900">{t.send}</h2>
             <div className="rounded-lg border border-neutral-100 bg-bone p-6 md:p-8">
-              <ContactForm />
+              <ContactForm locale={locale} />
             </div>
           </div>
         </div>

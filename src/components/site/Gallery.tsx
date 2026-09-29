@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 import type { SiteImage } from "@/lib/data/media";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { fill, getDictionary } from "@/lib/i18n/dictionary";
 
 /**
  * Image carousel with thumbnails and a fullscreen lightbox (Norm Yacht pattern).
@@ -15,13 +17,16 @@ export function Gallery({
   title,
   height = "h-[320px] sm:h-[420px] md:h-[500px]",
   priority = false,
+  locale = DEFAULT_LOCALE,
 }: {
   images: SiteImage[];
+  locale?: Locale;
   title: string;
   height?: string;
   /** The first image is the page's LCP element (detail pages). */
   priority?: boolean;
 }) {
+  const t = getDictionary(locale).gallery;
   const [index, setIndex] = useState(0);
   const [lightbox, setLightbox] = useState(false);
   const [auto, setAuto] = useState(true);
@@ -70,7 +75,7 @@ export function Gallery({
             setLightbox(true);
           }}
           className="absolute inset-0 block h-full w-full cursor-zoom-in"
-          aria-label={`Enlarge image ${index + 1} of ${count}: ${current.alt}`}
+          aria-label={fill(t.enlarge, { n: index + 1, total: count, alt: current.alt })}
         >
           <Image
             key={current.id}
@@ -94,7 +99,7 @@ export function Gallery({
                 setAuto(false);
                 step(-1);
               }}
-              aria-label="Previous image"
+              aria-label={t.previous}
               className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white transition-colors hover:bg-gold"
             >
               <ChevronLeft className="h-5 w-5" />
@@ -105,7 +110,7 @@ export function Gallery({
                 setAuto(false);
                 step(1);
               }}
-              aria-label="Next image"
+              aria-label={t.next}
               className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white transition-colors hover:bg-gold"
             >
               <ChevronRight className="h-5 w-5" />
@@ -130,7 +135,7 @@ export function Gallery({
                   e.preventDefault();
                   go(i);
                 }}
-                aria-label={`Show image ${i + 1} of ${count}: ${img.alt}`}
+                aria-label={fill(t.show, { n: i + 1, total: count, alt: img.alt })}
                 aria-current={i === index ? "true" : undefined}
                 className={`relative block h-14 w-20 overflow-hidden rounded-md border-2 transition-all ${
                   i === index ? "border-gold" : "border-transparent opacity-70 hover:opacity-100"
@@ -147,7 +152,7 @@ export function Gallery({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`${title} — image ${index + 1} of ${count}`}
+          aria-label={fill(t.dialog, { title, n: index + 1, total: count })}
           className="on-dark fixed inset-0 z-[70] flex flex-col bg-black/95 text-white"
           onClick={() => setLightbox(false)}
         >
@@ -159,7 +164,7 @@ export function Gallery({
               ref={closeRef}
               type="button"
               onClick={() => setLightbox(false)}
-              aria-label="Close"
+              aria-label={t.close}
               className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-gold"
             >
               <X className="h-5 w-5" />
@@ -170,10 +175,10 @@ export function Gallery({
             <img src={current.url} alt={current.alt} width={current.width} height={current.height} className="max-h-full max-w-full object-contain" />
             {count > 1 ? (
               <>
-                <button type="button" onClick={() => step(-1)} aria-label="Previous image" className="absolute left-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-gold md:left-6">
+                <button type="button" onClick={() => step(-1)} aria-label={t.previous} className="absolute left-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-gold md:left-6">
                   <ChevronLeft className="h-6 w-6" />
                 </button>
-                <button type="button" onClick={() => step(1)} aria-label="Next image" className="absolute right-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-gold md:right-6">
+                <button type="button" onClick={() => step(1)} aria-label={t.next} className="absolute right-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-gold md:right-6">
                   <ChevronRight className="h-6 w-6" />
                 </button>
               </>

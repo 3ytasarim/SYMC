@@ -1,6 +1,7 @@
 import "server-only";
 import type { SiteImage } from "@/lib/data/media";
 import type { SiteSettings } from "@/lib/data/settings";
+import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/config";
 import { absoluteUrl, canonicalPath, SITE_LANGUAGE, SITE_NAME, SITE_ORIGIN } from "./site";
 import { resolveLogo } from "./images";
 
@@ -119,7 +120,7 @@ export function websiteNode(s: SiteSettings): Node {
     alternateName: s.companyName !== SITE_NAME ? s.companyName : undefined,
     description: s.description,
     publisher: ref(ids.organization),
-    inLanguage: SITE_LANGUAGE,
+    inLanguage: [...LOCALES],
     // No SearchAction: the public site has no search feature.
   });
 }
@@ -153,6 +154,8 @@ export type PageGraphInput = {
   /** Main entity node(s) for this page (Service, CreativeWork, BlogPosting, ItemList…). */
   entities?: Node[];
   mainEntityId?: string;
+  /** Language of the page (defaults to English). */
+  locale?: Locale;
 };
 
 /** Full @graph for a page: Organization + WebSite + WebPage (+ breadcrumb, image, entities). */
@@ -176,7 +179,7 @@ export async function pageGraph(settings: SiteSettings, input: PageGraphInput): 
       mainEntity: input.mainEntityId ? ref(input.mainEntityId) : undefined,
       datePublished: input.datePublished?.toISOString(),
       dateModified: input.dateModified?.toISOString(),
-      inLanguage: SITE_LANGUAGE,
+      inLanguage: input.locale ?? DEFAULT_LOCALE,
     }),
   ];
   if (hasCrumbs) graph.push(breadcrumbNode(url, input.crumbs!));
@@ -198,6 +201,7 @@ export function projectEntity(args: {
   dateModified: Date;
   datePublished?: Date | null;
   serviceUrls: string[];
+  locale?: Locale;
 }): Node {
   const url = absoluteUrl(canonicalPath(args.path));
   const images: unknown[] = [];
@@ -221,7 +225,7 @@ export function projectEntity(args: {
     about: args.serviceUrls.map((u) => ref(`${u}#service`)),
     datePublished: args.datePublished?.toISOString(),
     dateModified: args.dateModified.toISOString(),
-    inLanguage: SITE_LANGUAGE,
+    inLanguage: args.locale ?? DEFAULT_LOCALE,
   });
 }
 
@@ -262,6 +266,7 @@ export function blogPostingEntity(args: {
   dateModified: Date;
   authorName?: string | null;
   section?: string | null;
+  locale?: Locale;
 }): Node {
   const url = absoluteUrl(canonicalPath(args.path));
   return clean({
@@ -277,7 +282,7 @@ export function blogPostingEntity(args: {
     mainEntityOfPage: ref(ids.webpage(url)),
     isPartOf: ref(ids.website),
     articleSection: args.section ?? undefined,
-    inLanguage: SITE_LANGUAGE,
+    inLanguage: args.locale ?? DEFAULT_LOCALE,
   });
 }
 

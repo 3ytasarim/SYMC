@@ -3,7 +3,9 @@ import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { formatAddress, getSiteSettings, telHref } from "@/lib/data/settings";
 import { getPublishedServices } from "@/lib/data/services";
-import { routes } from "@/lib/seo/site";
+import type { Locale } from "@/lib/i18n/config";
+import { fill, getDictionary } from "@/lib/i18n/dictionary";
+import { routesFor } from "@/lib/seo/site";
 import { InstagramIcon, LinkedinIcon, WhatsappIcon } from "./Icons";
 
 function Column({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
@@ -42,8 +44,11 @@ function FooterLink({ href, children, external = false }: { href: string; childr
  * without a plate. On pages ending with the CTA band the rounded top overlaps
  * the band (globals.css).
  */
-export async function Footer() {
-  const [s, services] = await Promise.all([getSiteSettings(), getPublishedServices()]);
+export async function Footer({ locale }: { locale: Locale }) {
+  const [s, services] = await Promise.all([getSiteSettings(locale), getPublishedServices(locale)]);
+  const dict = getDictionary(locale);
+  const t = dict.footer;
+  const routes = routesFor(locale);
   const address = formatAddress(s);
   const socials = [
     s.instagramUrl && { href: s.instagramUrl, label: "Instagram", Icon: InstagramIcon },
@@ -57,7 +62,7 @@ export async function Footer() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-8">
           {/* Brand */}
           <div>
-            <Link href="/" aria-label={`${s.companyName} — home`} className="mx-auto block w-fit sm:mx-0">
+            <Link href={routes.home} aria-label={fill(dict.nav.homeLabel, { company: s.companyName })} className="mx-auto block w-fit sm:mx-0">
               <Image
                 src="/brand/symc-logo.png"
                 alt=""
@@ -80,7 +85,7 @@ export async function Footer() {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${s.companyName} on ${label}`}
+                      aria-label={fill(dict.nav.onSocial, { company: s.companyName, network: label })}
                       className="flex h-11 w-11 items-center justify-center rounded-full text-gold-ink transition-colors hover:bg-gold hover:text-ink"
                     >
                       <Icon className="h-6 w-6" />
@@ -93,14 +98,14 @@ export async function Footer() {
 
           {/* Columns */}
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.5fr)] lg:col-span-2">
-            <Column id="footer-about" title="About SYMC">
-              <FooterLink href={routes.home}>Home</FooterLink>
-              <FooterLink href={routes.about}>About Us</FooterLink>
-              <FooterLink href={routes.projects}>Completed Projects</FooterLink>
-              <FooterLink href={routes.news}>News</FooterLink>
+            <Column id="footer-about" title={t.aboutColumn}>
+              <FooterLink href={routes.home}>{dict.nav.home}</FooterLink>
+              <FooterLink href={routes.about}>{t.aboutUs}</FooterLink>
+              <FooterLink href={routes.projects}>{t.completedProjects}</FooterLink>
+              <FooterLink href={routes.news}>{dict.nav.news}</FooterLink>
             </Column>
 
-            <Column id="footer-services" title="Our Services">
+            <Column id="footer-services" title={t.ourServices}>
               {services.map((svc) => (
                 <FooterLink key={svc.slug} href={routes.service(svc.slug)}>
                   {svc.title}
@@ -108,18 +113,18 @@ export async function Footer() {
               ))}
             </Column>
 
-            <Column id="footer-help" title="Helpful Links">
-              <FooterLink href={routes.services}>All Services</FooterLink>
-              <FooterLink href={routes.contact}>Contact</FooterLink>
+            <Column id="footer-help" title={t.helpfulLinks}>
+              <FooterLink href={routes.services}>{t.allServices}</FooterLink>
+              <FooterLink href={routes.contact}>{dict.nav.contact}</FooterLink>
               {s.googleMapsUrl ? (
                 <FooterLink href={s.googleMapsUrl} external>
-                  Directions
+                  {t.directions}
                 </FooterLink>
               ) : null}
             </Column>
 
             <div className="text-center sm:text-left">
-              <h2 className="text-lg font-bold text-neutral-900">Contact Us</h2>
+              <h2 className="text-lg font-bold text-neutral-900">{t.contactColumn}</h2>
               <address className="mt-6 not-italic">
                 <ul className="space-y-4 text-sm text-neutral-600">
                   {s.email ? (
@@ -158,8 +163,8 @@ export async function Footer() {
 
         <div className="mt-12 border-t border-neutral-300 pt-6">
           <div className="flex flex-col items-center justify-between gap-2 text-sm text-neutral-600 sm:flex-row">
-            <p>© {new Date().getFullYear()} SYMC YACHT — Superyacht Management &amp; Consultancy</p>
-            <p>All rights reserved.</p>
+            <p>© {new Date().getFullYear()} SYMC YACHT — {dict.common.companyTagline}</p>
+            <p>{t.rights}</p>
           </div>
         </div>
       </div>

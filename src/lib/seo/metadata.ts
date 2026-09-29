@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import type { SiteImage } from "@/lib/data/media";
 import { getSiteSettings } from "@/lib/data/settings";
 import { truncate } from "@/lib/content/sanitize";
-import { absoluteUrl, canonicalPath, SITE_LOCALE, SITE_NAME } from "./site";
+import { DEFAULT_LOCALE, LOCALE_META, LOCALES, localizePath, type Locale } from "@/lib/i18n/config";
+import { absoluteUrl, canonicalPath, SITE_NAME } from "./site";
 import { resolveDefaultShareImage } from "./images";
 
 /** Robots directives for public, indexable pages. */
@@ -23,8 +24,10 @@ export type PageSeo = {
   title: string;
   absoluteTitle?: boolean;
   description: string;
-  /** App path of the page; becomes the absolute, self-referencing canonical. */
+  /** Unprefixed (English) app path of the page; localised for the canonical and hreflang alternates. */
   path: string;
+  /** Language of this rendering (defaults to English). */
+  locale?: Locale;
   /** Primary image of the page — used for og:image/twitter:image (same image as the visible hero). */
   image?: SiteImage | null;
   type?: "website" | "article";
@@ -55,7 +58,11 @@ export async function buildMetadata(seo: PageSeo): Promise<Metadata> {
   const settings = await getSiteSettings();
   const title = seo.absoluteTitle ? seo.title : brandedTitle(seo.title);
   const description = truncate(seo.description.replace(/\s+/g, " ").trim(), 160);
-  const canonical = seo.canonicalOverride || absoluteUrl(canonicalPath(seo.path));
+  const locale = seo.locale ?? DEFAULT_LOCALE;
+  const localeUrl = (l: Locale) => absoluteUrl(canonicalPath(localizePath(l, seo.path)));
+  const canonical = seo.canonicalOverride || localeUrl(locale);
+  // Every page exists in all three languages (untranslated content falls back to English).
+  const languages = Object.fromEntries([...LOCALES.map((l) => [l, localeUrl(l)]), ["x-default", localeUrl(DEFAULT_LOCALE)]]);
   const image = seo.image ?? (await resolveDefaultShareImage(settings));
   const images = image ? [ogImage(image)] : undefined;
   const indexable = seo.index !== false;
@@ -63,13 +70,14 @@ export async function buildMetadata(seo: PageSeo): Promise<Metadata> {
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical },
+    alternates: { canonical, languages: seo.canonicalOverride ? undefined : languages },
     robots: indexable ? INDEX_ROBOTS : NOINDEX_ROBOTS,
     openGraph: {
       type: seo.type ?? "website",
       url: canonical,
       siteName: SITE_NAME,
-      locale: SITE_LOCALE,
+      locale: LOCALE_META[locale].og,
+      alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => LOCALE_META[l].og),
       title,
       description,
       images,

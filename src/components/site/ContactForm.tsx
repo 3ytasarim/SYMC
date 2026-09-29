@@ -2,7 +2,9 @@
 
 import { useActionState } from "react";
 import { CheckCircle2, Send } from "lucide-react";
-import { submitContact } from "@/app/(site)/contact/actions";
+import { submitContact } from "@/app/(site)/[locale]/contact/actions";
+import type { Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionary";
 import type { ContactFormState } from "@/lib/validation/contact";
 
 const initial: ContactFormState = { status: "idle" };
@@ -36,7 +38,8 @@ function Field({
 const inputClass =
   "block h-11 w-full rounded-md border border-neutral-300 bg-white px-3 text-base text-neutral-900 placeholder:text-neutral-400 transition-colors focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 aria-[invalid=true]:border-red-500";
 
-export function ContactForm() {
+export function ContactForm({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).contact.form;
   const [state, action, pending] = useActionState(submitContact, initial);
   const e = state.fieldErrors ?? {};
   if (state.status === "success") {
@@ -49,29 +52,30 @@ export function ContactForm() {
   }
   return (
     <form action={action} noValidate className="space-y-5">
+      <input type="hidden" name="locale" value={locale} />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field id="name" label="Name *" error={e.name}>
-          <input id="name" name="name" autoComplete="name" required placeholder="Your name" className={inputClass} aria-invalid={Boolean(e.name)} aria-describedby={e.name ? "name-error" : undefined} />
+        <Field id="name" label={`${t.name} *`} error={e.name}>
+          <input id="name" name="name" autoComplete="name" required placeholder={t.namePh} className={inputClass} aria-invalid={Boolean(e.name)} aria-describedby={e.name ? "name-error" : undefined} />
         </Field>
-        <Field id="email" label="E-mail *" error={e.email}>
-          <input id="email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" className={inputClass} aria-invalid={Boolean(e.email)} aria-describedby={e.email ? "email-error" : undefined} />
+        <Field id="email" label={`${t.email} *`} error={e.email}>
+          <input id="email" name="email" type="email" autoComplete="email" required placeholder={t.emailPh} className={inputClass} aria-invalid={Boolean(e.email)} aria-describedby={e.email ? "email-error" : undefined} />
         </Field>
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field id="phone" label="Phone" error={e.phone}>
-          <input id="phone" name="phone" type="tel" autoComplete="tel" placeholder="Phone number" className={inputClass} aria-invalid={Boolean(e.phone)} aria-describedby={e.phone ? "phone-error" : undefined} />
+        <Field id="phone" label={t.phone} error={e.phone}>
+          <input id="phone" name="phone" type="tel" autoComplete="tel" placeholder={t.phonePh} className={inputClass} aria-invalid={Boolean(e.phone)} aria-describedby={e.phone ? "phone-error" : undefined} />
         </Field>
-        <Field id="subject" label="Subject" error={e.subject}>
-          <input id="subject" name="subject" placeholder="Subject" className={inputClass} />
+        <Field id="subject" label={t.subject} error={e.subject}>
+          <input id="subject" name="subject" placeholder={t.subjectPh} className={inputClass} />
         </Field>
       </div>
-      <Field id="message" label="Message *" error={e.message}>
+      <Field id="message" label={`${t.message} *`} error={e.message}>
         <textarea
           id="message"
           name="message"
           rows={5}
           required
-          placeholder="How can we help?"
+          placeholder={t.messagePh}
           className={`${inputClass} h-auto resize-y py-2.5`}
           aria-invalid={Boolean(e.message)}
           aria-describedby={e.message ? "message-error" : undefined}
@@ -89,11 +93,11 @@ export function ContactForm() {
       ) : null}
       <button type="submit" className="btn-solid h-12 w-full" disabled={pending}>
         {pending ? (
-          "Sending…"
+          t.sending
         ) : (
           <>
             <Send aria-hidden="true" className="h-4 w-4" />
-            Send message
+            {t.send}
           </>
         )}
       </button>

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { SiteImage as SiteImageData } from "@/lib/data/media";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionary";
 import { SailMark } from "./Icons";
 import { SiteImage } from "./SiteImage";
 
@@ -27,7 +29,8 @@ const layout = [
   { span: "lg:col-span-2 sm:max-lg:col-span-2", corners: "max-lg:rounded-b-[2rem] lg:rounded-br-[2rem]", sizes: "(min-width: 1280px) 410px, (min-width: 1024px) 33vw, 100vw" },
 ] as const;
 
-export function ServicesBento({ tiles }: { tiles: BentoTile[] }) {
+export function ServicesBento({ tiles, locale = DEFAULT_LOCALE }: { tiles: BentoTile[]; locale?: Locale }) {
+  const viewDetails = getDictionary(locale).common.viewDetails;
   return (
     <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
       {tiles.slice(0, layout.length).map((tile, i) => {
@@ -61,7 +64,7 @@ export function ServicesBento({ tiles }: { tiles: BentoTile[] }) {
                   <h3 className="text-lg font-bold leading-snug md:text-xl">{tile.title}</h3>
                   {tile.cta ? null : (
                     <span className="mb-0.5 inline-flex shrink-0 items-center gap-1 text-xs font-bold text-gold">
-                      View details
+                      {viewDetails}
                       <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                     </span>
                   )}

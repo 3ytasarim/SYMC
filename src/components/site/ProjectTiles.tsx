@@ -1,22 +1,17 @@
 import Link from "next/link";
 import { ArrowRight, Calendar, Ruler, Tag } from "lucide-react";
 import type { ProjectCard } from "@/lib/data/projects";
-import { routes } from "@/lib/seo/site";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionary";
+import { routesFor } from "@/lib/seo/site";
 import { SailMark } from "./Icons";
 import { SiteImage } from "./SiteImage";
 
-export function projectMeta(p: Pick<ProjectCard, "category" | "projectYear" | "length" | "status">): string[] {
-  return [
-    p.category?.name,
-    p.projectYear ? String(p.projectYear) : p.status === "IN_PROGRESS" ? "In progress" : null,
-    p.length,
-  ].filter((x): x is string => Boolean(x));
-}
-
-export function statusBadge(status: ProjectCard["status"]) {
+export function statusBadge(status: ProjectCard["status"], locale: Locale = DEFAULT_LOCALE) {
+  const t = getDictionary(locale).common;
   return status === "COMPLETED"
-    ? { label: "Completed", tone: "success" as const, className: "bg-green-700 text-white" }
-    : { label: "In progress", tone: "accent" as const, className: "bg-gold text-ink" };
+    ? { label: t.statusCompleted, tone: "success" as const, className: "bg-green-700 text-white" }
+    : { label: t.statusInProgress, tone: "accent" as const, className: "bg-gold text-ink" };
 }
 
 type HeadingLevel = "h2" | "h3";
@@ -28,18 +23,20 @@ type HeadingLevel = "h2" | "h3";
  */
 export function ProjectShowcaseCard({
   project,
+  locale = DEFAULT_LOCALE,
   as: H = "h3",
   sizes = "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw",
 }: {
   project: ProjectCard;
+  locale?: Locale;
   as?: HeadingLevel;
   sizes?: string;
 }) {
-  const badge = statusBadge(project.status);
+  const badge = statusBadge(project.status, locale);
   const meta = [project.category?.name, project.length, project.projectYear ? String(project.projectYear) : null].filter(Boolean);
   return (
     <Link
-      href={routes.project(project.slug)}
+      href={routesFor(locale).project(project.slug)}
       className="on-dark group relative isolate flex h-[25rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-deep text-white shadow-sm transition-shadow duration-300 hover:shadow-2xl"
     >
       {project.coverImage ? (
@@ -75,19 +72,21 @@ export function ProjectShowcaseCard({
 /** Project card (Norm Yacht pattern): rounded image with status badge, title, summary, meta rows and a "View project" link. */
 export function ProjectTile({
   project,
+  locale = DEFAULT_LOCALE,
   as: H = "h3",
   sizes = "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw",
   compact = false,
 }: {
   project: ProjectCard;
+  locale?: Locale;
   as?: HeadingLevel;
   sizes?: string;
   compact?: boolean;
 }) {
-  const badge = statusBadge(project.status);
+  const badge = statusBadge(project.status, locale);
   return (
     <Link
-      href={routes.project(project.slug)}
+      href={routesFor(locale).project(project.slug)}
       className="card-hover group flex h-full flex-col overflow-hidden rounded-lg border border-neutral-100 bg-white shadow-sm"
     >
       <div className="relative h-52 overflow-hidden bg-deep">
@@ -127,7 +126,7 @@ export function ProjectTile({
           ) : null}
         </ul>
         <span className="mt-auto flex items-center border-t border-neutral-100 pt-4 text-sm font-semibold text-gold-ink">
-          View project
+          {getDictionary(locale).common.viewProject}
           <ArrowRight aria-hidden="true" className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-1" />
         </span>
       </div>

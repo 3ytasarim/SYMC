@@ -104,6 +104,8 @@ model Media {
 // ─── Projects ────────────────────────────────────────────────────────────────
 
 model ProjectCategory {
+  /// FR/RU translations of the text fields: { "fr": { field: value }, "ru": { ... } }. English = base columns.
+  translations Json @default("{}")
   id          String    @id @default(cuid())
   name        String
   slug        String    @unique
@@ -115,6 +117,8 @@ model ProjectCategory {
 }
 
 model Project {
+  /// FR/RU translations of the text fields: { "fr": { field: value }, "ru": { ... } }. English = base columns.
+  translations Json @default("{}")
   id               String           @id @default(cuid())
   title            String
   slug             String           @unique
@@ -181,6 +185,8 @@ model ProjectImage {
 // ─── Services ────────────────────────────────────────────────────────────────
 
 model Service {
+  /// FR/RU translations of the text fields: { "fr": { field: value }, "ru": { ... } }. English = base columns.
+  translations Json @default("{}")
   id               String         @id @default(cuid())
   title            String
   /// Served at the site root (/<slug>/) to preserve the legacy symc.com.tr URLs.
@@ -223,6 +229,8 @@ model ServiceImage {
 // ─── News / blog ─────────────────────────────────────────────────────────────
 
 model BlogCategory {
+  /// FR/RU translations of the text fields: { "fr": { field: value }, "ru": { ... } }. English = base columns.
+  translations Json @default("{}")
   id          String     @id @default(cuid())
   name        String
   slug        String     @unique
@@ -234,6 +242,8 @@ model BlogCategory {
 }
 
 model BlogPost {
+  /// FR/RU translations of the text fields: { "fr": { field: value }, "ru": { ... } }. English = base columns.
+  translations Json @default("{}")
   id              String        @id @default(cuid())
   title           String
   slug            String        @unique
@@ -265,6 +275,8 @@ model BlogPost {
 // ─── Site settings (singleton row id = "site") ───────────────────────────────
 
 model SiteSetting {
+  /// FR/RU translations of the text fields: { "fr": { field: value }, "ru": { ... } }. English = base columns.
+  translations Json @default("{}")
   id                    String   @id @default("site")
   companyName           String   @default("SYMC")
   alternateName         String   @default("")

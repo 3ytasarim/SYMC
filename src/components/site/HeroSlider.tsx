@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import type { SiteImage } from "@/lib/data/media";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { fill, getDictionary } from "@/lib/i18n/dictionary";
 
 export type Slide = {
   title: string;
@@ -18,7 +20,8 @@ export type Slide = {
  * Homepage hero slider (Norm Yacht pattern). The first slide is server-rendered
  * with a high-priority image (LCP); the heading stays stable across slides.
  */
-export function HeroSlider({ slides, heading }: { slides: Slide[]; heading: string }) {
+export function HeroSlider({ slides, heading, label, locale = DEFAULT_LOCALE }: { slides: Slide[]; heading: string; label: string; locale?: Locale }) {
+  const t = getDictionary(locale).slider;
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(true);
   const count = slides.length;
@@ -42,7 +45,7 @@ export function HeroSlider({ slides, heading }: { slides: Slide[]; heading: stri
     <section
       className="on-dark relative isolate h-[560px] overflow-hidden bg-deep text-white md:h-[640px]"
       aria-roledescription="carousel"
-      aria-label="Highlights"
+      aria-label={label}
     >
       {slides.map((s, i) =>
         s.image ? (
@@ -95,7 +98,7 @@ export function HeroSlider({ slides, heading }: { slides: Slide[]; heading: stri
                     setPlaying(false);
                     go(i);
                   }}
-                  aria-label={`Show slide ${i + 1}: ${s.title}`}
+                  aria-label={fill(t.show, { n: i + 1, title: s.title })}
                   aria-current={i === current ? "true" : undefined}
                   className="flex h-6 items-center"
                 >
@@ -107,7 +110,7 @@ export function HeroSlider({ slides, heading }: { slides: Slide[]; heading: stri
               <button
                 type="button"
                 onClick={() => setPlaying((p) => !p)}
-                aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+                aria-label={playing ? t.pause : t.play}
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 transition-colors hover:bg-gold"
               >
                 {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
@@ -118,7 +121,7 @@ export function HeroSlider({ slides, heading }: { slides: Slide[]; heading: stri
                   setPlaying(false);
                   go(current - 1);
                 }}
-                aria-label="Previous slide"
+                aria-label={t.previous}
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 transition-colors hover:bg-gold"
               >
                 <ChevronLeft className="h-5 w-5" />
@@ -129,7 +132,7 @@ export function HeroSlider({ slides, heading }: { slides: Slide[]; heading: stri
                   setPlaying(false);
                   go(current + 1);
                 }}
-                aria-label="Next slide"
+                aria-label={t.next}
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 transition-colors hover:bg-gold"
               >
                 <ChevronRight className="h-5 w-5" />

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Anchor, ArrowRight, CalendarCheck, CheckCircle2, ClipboardList, HardHat, Sailboat, Ship, Sun, UserRound, Wrench } from "lucide-react";
 import { SailMark } from "./Icons";
 
+export type FeatureArtLabels = { owner: string; shipyard: string; refit: string; nextVacation: string };
+
 export type FeatureCard = {
   title: string;
   text: string;
@@ -15,7 +17,7 @@ export type FeatureCard = {
  * mock-ups) above the title and description. The mock-ups are decorative.
  */
 
-function PartnerArt() {
+function PartnerArt({ labels }: { labels: FeatureArtLabels }) {
   const node = "flex flex-col items-center gap-2";
   const chip = "rounded-full bg-white px-3 py-1 text-[11px] font-bold text-ink shadow";
   return (
@@ -24,7 +26,7 @@ function PartnerArt() {
         <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-lg">
           <UserRound className="h-7 w-7 text-gold-ink" />
         </span>
-        <span className={chip}>Owner</span>
+        <span className={chip}>{labels.owner}</span>
       </div>
       <span className="mb-7 h-px flex-1 border-t-2 border-dashed border-white/80" />
       <div className={node}>
@@ -38,20 +40,20 @@ function PartnerArt() {
         <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-lg">
           <Ship className="h-7 w-7 text-gold-ink" />
         </span>
-        <span className={chip}>Shipyard</span>
+        <span className={chip}>{labels.shipyard}</span>
       </div>
     </div>
   );
 }
 
-function RefitArt() {
+function RefitArt({ labels }: { labels: FeatureArtLabels }) {
   return (
     <div className="relative flex h-full items-end justify-center px-6 pb-0">
       <Sun className="absolute right-8 top-6 h-10 w-10 text-white/90" />
       <div className="w-full max-w-[15rem] rounded-t-2xl bg-white p-4 shadow-xl">
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-2 text-xs font-bold text-ink">
-            <Wrench className="h-4 w-4 text-gold-ink" /> Refit
+            <Wrench className="h-4 w-4 text-gold-ink" /> {labels.refit}
           </span>
           <CheckCircle2 className="h-5 w-5 text-green-700" />
         </div>
@@ -60,7 +62,7 @@ function RefitArt() {
         </div>
         <div className="mt-4 flex items-center justify-between">
           <span className="flex items-center gap-2 text-xs font-bold text-ink">
-            <CalendarCheck className="h-4 w-4 text-gold-ink" /> Next vacation
+            <CalendarCheck className="h-4 w-4 text-gold-ink" /> {labels.nextVacation}
           </span>
           <Sailboat className="h-6 w-6 text-gold-ink" />
         </div>
@@ -69,7 +71,9 @@ function RefitArt() {
   );
 }
 
-function TeamArt() {
+// Decorative only: no text labels in this mock-up.
+function TeamArt(props: { labels: FeatureArtLabels }) {
+  void props;
   const bubble = "absolute flex items-center justify-center rounded-full bg-white shadow-lg";
   return (
     <div className="relative h-full">
@@ -102,7 +106,7 @@ function TeamArt() {
 
 const arts = { partner: PartnerArt, refit: RefitArt, team: TeamArt } as const;
 
-export function FeatureCards({ cards }: { cards: FeatureCard[] }) {
+export function FeatureCards({ cards, labels, readMore }: { cards: FeatureCard[]; labels: FeatureArtLabels; readMore: string }) {
   return (
     <ul className="grid grid-cols-1 gap-8 md:grid-cols-3">
       {cards.map((card) => {
@@ -110,13 +114,13 @@ export function FeatureCards({ cards }: { cards: FeatureCard[] }) {
         const body = (
           <>
             <div aria-hidden="true" className="h-48 overflow-hidden rounded-2xl bg-gradient-to-br from-gold via-gold-dark to-[#8a6d2b] shadow-inner transition-transform duration-500 group-hover:-translate-y-1">
-              <Art />
+              <Art labels={labels} />
             </div>
             <h3 className="mt-6 text-lg font-bold text-neutral-900 transition-colors group-hover:text-gold-ink">{card.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-neutral-600">{card.text}</p>
             {card.href ? (
               <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-gold-ink">
-                Read more
+                {readMore}
                 <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </span>
             ) : null}

@@ -1,3 +1,4 @@
+import type { Locale } from "@/lib/i18n/config";
 import type { Crumb } from "@/lib/seo/json-ld";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { Eyebrow } from "./Eyebrow";
@@ -5,6 +6,7 @@ import { VELARIS_COLORS } from "./palette";
 import { Velaris } from "./Velaris";
 
 type Props = {
+  locale?: Locale;
   title: string;
   eyebrow?: string;
   intro?: string;
@@ -24,7 +26,7 @@ const badgeTone = {
  * Inner-page header band on the animated gold/charcoal Velaris background
  * (same as the CTA band): accent label, bold title, subtitle, breadcrumbs.
  */
-export function PageHero({ title, eyebrow, intro, crumbs, badges, children }: Props) {
+export function PageHero({ locale, title, eyebrow, intro, crumbs, badges, children }: Props) {
   return (
     <section className="on-dark text-white">
       <Velaris colors={VELARIS_COLORS}>
@@ -33,7 +35,7 @@ export function PageHero({ title, eyebrow, intro, crumbs, badges, children }: Pr
         <div className="shell relative py-16 md:py-24">
           {crumbs && crumbs.length > 1 ? (
             <div className="mb-6">
-              <Breadcrumbs crumbs={crumbs} />
+              <Breadcrumbs crumbs={crumbs} locale={locale} />
             </div>
           ) : null}
           {eyebrow ? (

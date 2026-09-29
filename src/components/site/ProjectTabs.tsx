@@ -9,14 +9,14 @@ type Item = { id: string; cat: string; node: React.ReactNode };
  * Category tabs over the project grid (Norm Yacht pattern). Every card is in
  * the server HTML; filtering only hides cards on the client.
  */
-export function ProjectTabs({ tabs, items }: { tabs: Tab[]; items: Item[] }) {
+export function ProjectTabs({ tabs, items, allLabel, filterLabel }: { tabs: Tab[]; items: Item[]; allLabel: string; filterLabel: string }) {
   const [active, setActive] = useState("all");
-  const all: Tab = { key: "all", label: "All", count: items.length };
+  const all: Tab = { key: "all", label: allLabel, count: items.length };
   return (
     <>
       {tabs.length > 1 ? (
         <div className="mb-10 flex justify-center">
-          <div role="group" aria-label="Filter projects" className="inline-flex flex-wrap justify-center gap-1 rounded-lg bg-neutral-100 p-1">
+          <div role="group" aria-label={filterLabel} className="inline-flex flex-wrap justify-center gap-1 rounded-lg bg-neutral-100 p-1">
             {[all, ...tabs].map((t) => (
               <button
                 key={t.key}

@@ -1,23 +1,27 @@
-import { getSiteSettings, telHref } from "@/lib/data/settings";
 import { getPublishedServices } from "@/lib/data/services";
-import { routes } from "@/lib/seo/site";
+import { getSiteSettings, telHref } from "@/lib/data/settings";
+import type { Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionary";
+import { routesFor } from "@/lib/seo/site";
 import { HeaderBar, type NavItem, type Social } from "./HeaderBar";
 
-export async function Header() {
-  const [s, services] = await Promise.all([getSiteSettings(), getPublishedServices()]);
+export async function Header({ locale }: { locale: Locale }) {
+  const [s, services] = await Promise.all([getSiteSettings(locale), getPublishedServices(locale)]);
+  const t = getDictionary(locale).nav;
+  const r = routesFor(locale);
   const navLeft: NavItem[] = [
-    { label: "Home", href: routes.home },
-    { label: "About", href: routes.about },
+    { label: t.home, href: r.home },
+    { label: t.about, href: r.about },
     {
-      label: "Services",
-      href: routes.services,
-      children: services.map((svc) => ({ label: svc.title, href: routes.service(svc.slug) })),
+      label: t.services,
+      href: r.services,
+      children: services.map((svc) => ({ label: svc.title, href: r.service(svc.slug) })),
     },
   ];
   const navRight: NavItem[] = [
-    { label: "Projects", href: routes.projects },
-    { label: "News", href: routes.news },
-    { label: "Contact", href: routes.contact },
+    { label: t.projects, href: r.projects },
+    { label: t.news, href: r.news },
+    { label: t.contact, href: r.contact },
   ];
   const socials = [
     s.instagramUrl && { kind: "instagram", href: s.instagramUrl, label: "Instagram" },
@@ -27,6 +31,8 @@ export async function Header() {
 
   return (
     <HeaderBar
+      locale={locale}
+      homeHref={r.home}
       navLeft={navLeft}
       navRight={navRight}
       phone={s.phone ? { label: s.phone, href: telHref(s.phone) } : null}

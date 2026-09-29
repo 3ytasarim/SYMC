@@ -1,6 +1,8 @@
 import "server-only";
 import { cache } from "react";
 import { prisma } from "@/lib/db";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { localize } from "@/lib/i18n/content";
 import { toSiteImage, type SiteImage } from "./media";
 
 export type SiteSettings = {
@@ -35,12 +37,15 @@ export type SiteSettings = {
   updatedAt: Date;
 };
 
-export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
-  const s = await prisma.siteSetting.findUnique({
+/** Settings text fields that have FR/RU translations. */
+export const SETTINGS_TRANSLATABLE = ["tagline", "description", "footerText", "openingHours", "defaultSeoTitle", "defaultSeoDescription"] as const;
+
+export const getSiteSettings = cache(async (locale: Locale = DEFAULT_LOCALE): Promise<SiteSettings> => {
+  const row = await prisma.siteSetting.findUnique({
     where: { id: "site" },
     include: { logo: true, logoLight: true, logoDark: true, homeHeroImage: true, defaultOgImage: true },
   });
-  if (!s) {
+  if (!row) {
     // Minimal safe fallback before the first seed — never invents contact data.
     return {
       companyName: "SYMC", alternateName: "", tagline: "", description: "", foundingYear: null,
@@ -51,6 +56,8 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
       defaultSeoTitle: "", defaultSeoDescription: "", updatedAt: new Date(0),
     };
   }
+  const { translations, ...s } = localize(row, row.translations, locale, SETTINGS_TRANSLATABLE);
+  void translations;
   return {
     ...s,
     logo: toSiteImage(s.logo, s.companyName),

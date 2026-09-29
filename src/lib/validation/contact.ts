@@ -1,17 +1,21 @@
 import { z } from "zod";
+import type { Dictionary } from "@/lib/i18n/dictionary";
 
-export const contactSchema = z.object({
-  name: z.string().trim().min(2, "Please enter your name").max(120),
-  email: z.string().trim().toLowerCase().email("Please enter a valid e-mail address").max(200),
-  phone: z
-    .string()
-    .trim()
-    .max(40)
-    .regex(/^[+()\d\s.-]*$/, "Please enter a valid phone number")
-    .default(""),
-  subject: z.string().trim().max(160).default(""),
-  message: z.string().trim().min(10, "Please write a short message").max(5000),
-});
+/** Contact form schema with error messages in the visitor's language. */
+export function contactSchema(t: Dictionary["contact"]["form"]) {
+  return z.object({
+    name: z.string().trim().min(2, t.errName).max(120),
+    email: z.string().trim().toLowerCase().email(t.errEmail).max(200),
+    phone: z
+      .string()
+      .trim()
+      .max(40)
+      .regex(/^[+()\d\s.-]*$/, t.errPhone)
+      .default(""),
+    subject: z.string().trim().max(160).default(""),
+    message: z.string().trim().min(10, t.errMessage).max(5000),
+  });
+}
 
 export type ContactFormState = {
   status: "idle" | "success" | "error";

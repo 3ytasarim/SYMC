@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionary";
 import type { Crumb } from "@/lib/seo/json-ld";
 
 /** Visible breadcrumb trail — mirrors the BreadcrumbList in the page's JSON-LD. */
-export function Breadcrumbs({ crumbs, tone = "light" }: { crumbs: Crumb[]; tone?: "light" | "dark" }) {
+export function Breadcrumbs({ crumbs, tone = "light", locale = DEFAULT_LOCALE }: { crumbs: Crumb[]; tone?: "light" | "dark"; locale?: Locale }) {
   const base = tone === "light" ? "text-neutral-400" : "text-neutral-500";
   const current = tone === "light" ? "text-neutral-200" : "text-neutral-900";
   const hover = tone === "light" ? "hover:text-gold" : "hover:text-gold-ink";
   return (
-    <nav aria-label="Breadcrumb" className={`text-sm font-semibold ${base}`}>
+    <nav aria-label={getDictionary(locale).breadcrumb} className={`text-sm font-semibold ${base}`}>
       <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         {crumbs.map((c, i) => {
           const last = i === crumbs.length - 1;
