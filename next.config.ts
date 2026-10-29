@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 import { legacyRedirects } from "./src/lib/redirects/legacy";
 
@@ -14,6 +15,9 @@ const nextConfig: NextConfig = {
   // indexed URL keeps resolving 1:1 without an extra redirect hop.
   trailingSlash: true,
   poweredByHeader: false,
+  // Pin file tracing to this project: without it the tracer can wander into the
+  // Windows user profile (protected junctions such as "Application Data" → EPERM).
+  outputFileTracingRoot: path.join(__dirname),
   // Render metadata in <head> before any streamed content for EVERY user agent
   // (no bot-only rendering path → identical HTML for browsers and crawlers).
   htmlLimitedBots: /.*/,
@@ -30,6 +34,9 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     serverActions: { bodySizeLimit: "20mb" },
+    // The site has one root layout per locale (+ the admin root layout), so the
+    // catch-all 404 for unmatched paths needs its own document: app/global-not-found.tsx.
+    globalNotFound: true,
   },
   async redirects() {
     return legacyRedirects.map((r) => ({ ...r, statusCode: 301 as const }));

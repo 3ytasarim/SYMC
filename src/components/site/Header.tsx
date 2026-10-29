@@ -12,17 +12,14 @@ export async function Header({ locale }: { locale: Locale }) {
   const navLeft: NavItem[] = [
     { label: t.home, href: r.home },
     { label: t.about, href: r.about },
-    {
-      label: t.services,
-      href: r.services,
-      children: services.map((svc) => ({ label: svc.title, href: r.service(svc.slug) })),
-    },
+    { label: t.projects, href: r.projects },
   ];
   const navRight: NavItem[] = [
-    { label: t.projects, href: r.projects },
     { label: t.news, href: r.news },
     { label: t.contact, href: r.contact },
   ];
+  // Services in their admin sort order (refit first, project management last).
+  const serviceItems: NavItem[] = services.map((svc) => ({ label: svc.title, href: r.service(svc.slug) }));
   const socials = [
     s.instagramUrl && { kind: "instagram", href: s.instagramUrl, label: "Instagram" },
     s.linkedinUrl && { kind: "linkedin", href: s.linkedinUrl, label: "LinkedIn" },
@@ -33,8 +30,10 @@ export async function Header({ locale }: { locale: Locale }) {
     <HeaderBar
       locale={locale}
       homeHref={r.home}
+      quoteHref={r.contact}
       navLeft={navLeft}
       navRight={navRight}
+      services={serviceItems}
       phone={s.phone ? { label: s.phone, href: telHref(s.phone) } : null}
       email={s.email || null}
       socials={socials}

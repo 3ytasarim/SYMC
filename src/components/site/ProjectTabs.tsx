@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type Tab = { key: string; label: string; count: number };
+type Tab = { key: string; label: string };
 type Item = { id: string; cat: string; node: React.ReactNode };
 
 /**
@@ -11,7 +11,7 @@ type Item = { id: string; cat: string; node: React.ReactNode };
  */
 export function ProjectTabs({ tabs, items, allLabel, filterLabel }: { tabs: Tab[]; items: Item[]; allLabel: string; filterLabel: string }) {
   const [active, setActive] = useState("all");
-  const all: Tab = { key: "all", label: allLabel, count: items.length };
+  const all: Tab = { key: "all", label: allLabel };
   return (
     <>
       {tabs.length > 1 ? (
@@ -27,7 +27,7 @@ export function ProjectTabs({ tabs, items, allLabel, filterLabel }: { tabs: Tab[
                   active === t.key ? "bg-white text-gold-ink shadow-sm" : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
-                {t.label} ({t.count})
+                {t.label}
               </button>
             ))}
           </div>

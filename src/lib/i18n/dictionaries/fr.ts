@@ -3,7 +3,7 @@ import type { Dictionary } from "./en";
 export const fr: Dictionary = {
   common: {
     skipToContent: "Aller au contenu",
-    companyTagline: "Gestion et conseil de superyachts",
+    companyTagline: "Refit · Réparation · Construction neuve",
     home: "Accueil",
     readMore: "Lire la suite",
     viewDetails: "Voir les détails",
@@ -32,6 +32,7 @@ export const fr: Dictionary = {
     secondary: "Secondaire",
     mobile: "Mobile",
     openMenu: "Ouvrir le menu",
+    refitQuote: "Demander un devis de refit",
     closeMenu: "Fermer le menu",
     language: "Langue",
     onSocial: "{company} sur {network}",
@@ -58,20 +59,20 @@ export const fr: Dictionary = {
     shortText: "Forte de plus de 25 ans d’expérience et d’expertise en tant qu’expert maritime et chef de projet, SYMC peut être votre partenaire.",
   },
   home: {
-    seoTitle: "SYMC YACHT – Gestion et conseil de superyachts",
-    heroHeading: "SYMC — Gestion et conseil de superyachts",
-    heroTitle: "Quelqu’un prend soin de votre yacht.",
+    seoTitle: "SYMC YACHT – Refit, réparation et construction neuve de superyachts",
+    heroHeading: "SYMC — Refit · Réparation · Construction neuve",
+    heroTitle: "Quelqu’un prend VRAIMENT soin de votre yacht.",
     heroIntro:
-      "Gestion et conseil de superyachts depuis Tuzla, Istanbul — construction neuve, gestion de projet, refit et gestion de yachts, fort de plus de 25 ans d’expérience en tant qu’expert maritime et chef de projet.",
+      "Refit, réparation et construction neuve de superyachts pour les armateurs du monde entier — fort de plus de 25 ans d’expérience en tant qu’expert maritime et chef de projet.",
     ourServices: "Nos services",
     slides: "À la une",
     aboutLabel: "À propos de SYMC",
-    aboutTitle: "L’une des plus importantes sociétés de gestion et de conseil en superyachts de Turquie.",
+    aboutTitle: "Refit, réparation et construction neuve de superyachts — pour les armateurs du monde entier.",
     aboutIntro:
-      "Fondée en 2020, SYMC a démontré sa position grâce aux projets qu’elle a menés à bien et au portefeuille de superyachts qu’elle a gérés. Avec plus de 25 ans d’expérience et d’expertise en tant qu’expert maritime et chef de projet, SYMC est votre partenaire pour toutes les règles de classification, les exigences des armateurs, le refit, le conseil et la gestion de projet ainsi que tous les rapports d’avancement et la documentation.",
+      "Fondée en 2020, SYMC a démontré sa position grâce aux projets qu’elle a menés à bien et au portefeuille de superyachts qu’elle a gérés. Avec plus de 25 ans d’expérience et d’expertise en tant qu’expert maritime et chef de projet, SYMC est votre partenaire pour le refit, la réparation et la construction neuve — ainsi que pour les règles de classification, les exigences des armateurs, la gestion de projet et tous les rapports d’avancement et la documentation, où que se trouve votre yacht.",
     learnMore: "En savoir plus sur SYMC",
     features: {
-      newBuild: { title: "Gestion de construction neuve", text: "SYMC sera votre partenaire de confiance et votre représentant auprès du chantier naval." },
+      newBuild: { title: "Construction neuve", text: "Le chantier naval, c’est nous : SYMC construit votre nouveau yacht, de la première tôle à la livraison." },
       projectManagement: {
         title: "Gestion de projet et conseil",
         text: "L’équipe de SYMC compte des chefs de projet et des responsables de bureau de gestion de projet ayant l’expérience des chantiers navals.",
@@ -80,10 +81,10 @@ export const fr: Dictionary = {
       yachtManagement: { title: "Gestion de yachts", text: "Être propriétaire d’un yacht est tout à fait différent de le gérer." },
     },
     stats: {
-      founded: "Fondation",
       experience: "Années d’expérience",
-      projects: "Projets présentés",
       availability: "Disponibilité",
+      globalValue: "Monde",
+      global: "Service pour les armateurs du monde entier",
     },
     servicesLabel: "Nos services",
     servicesTitle: "Ce que nous faisons",
@@ -95,7 +96,7 @@ export const fr: Dictionary = {
     projectsSubtitle: "Projets de construction neuve et de refit réalisés, contrôlés et gérés par SYMC.",
     viewAllProjects: "Voir tous les projets",
     approachLabel: "Pourquoi SYMC",
-    approachTitle: "Le partenaire de confiance entre vous et le chantier naval",
+    approachTitle: "Quelqu’un prend VRAIMENT soin de votre yacht.",
     approach: {
       budget: {
         title: "Le bon budget, la bonne qualité",
@@ -118,14 +119,14 @@ export const fr: Dictionary = {
   about: {
     metaTitle: "À propos",
     metaDescription:
-      "Fondée en 2020, SYMC est une société de gestion et de conseil en superyachts basée à Tuzla, Istanbul, forte de plus de 25 ans d’expérience en tant qu’expert maritime et chef de projet.",
+      "Fondée en 2020, SYMC est une société de refit, de réparation et de construction neuve de superyachts au service des armateurs du monde entier, forte de plus de 25 ans d’expérience en tant qu’expert maritime et chef de projet.",
     breadcrumb: "À propos",
     title: "À propos de SYMC",
     eyebrow: "À propos de SYMC",
-    heroTitle: "Quelqu’un prend soin",
-    heroTitle2: "de votre yacht.",
+    heroTitle: "Quelqu’un prend",
+    heroTitle2: "VRAIMENT soin de votre yacht.",
     intro:
-      "SYMC a été fondée en 2020. Depuis 2020, SYMC a prouvé qu’elle est l’une des plus importantes sociétés de gestion et de conseil en superyachts de Turquie, grâce aux projets qu’elle a menés à bien et au portefeuille de superyachts qu’elle a gérés.",
+      "SYMC a été fondée en 2020. Depuis, SYMC s’est imposée comme l’une des principales sociétés de refit, de réparation et de construction neuve de superyachts, grâce aux projets qu’elle a menés à bien et au portefeuille de superyachts qu’elle a gérés pour des armateurs du monde entier.",
     contact: "Contact",
     completedProjects: "Projets réalisés",
     expertiseEyebrow: "Plus de 25 ans",
@@ -133,21 +134,21 @@ export const fr: Dictionary = {
     expertise:
       "Avec l’expérience et l’expertise de plus de 25 ans en tant qu’expert maritime et chef de projet, SYMC peut être votre partenaire pour toutes les règles de classification, les exigences des armateurs et la meilleure qualité de vos yachts existants ou de vos constructions neuves, vos activités de retrofit, le conseil en projet, la gestion de projet ainsi que tous les rapports d’avancement et la documentation.",
     steps: [
+      "Refit et retrofit",
+      "Constructions neuves et yachts existants",
       "Règles de classification et exigences des armateurs",
-      "Yachts existants et constructions neuves",
-      "Retrofit, conseil en projet et gestion de projet",
-      "Rapports d’avancement et documentation",
+      "Gestion de projet, rapports d’avancement et documentation",
     ],
     step: "Étape {n}",
     careEyebrow: "Ce que nous faisons",
-    careTitle: "Quelqu’un prend soin de votre yacht.",
-    art: { owner: "Armateur", shipyard: "Chantier", refit: "Refit", nextVacation: "Prochaines vacances" },
+    careTitle: "Quelqu’un prend VRAIMENT soin de votre yacht.",
+    art: { owner: "Armateur", shipyard: "Nouveau yacht", refit: "Refit", nextVacation: "Prochaines vacances" },
   },
   services: {
     metaDescription:
-      "Services SYMC : construction neuve de superyachts, gestion de projet et conseil, services de refit et gestion de yachts — depuis Tuzla, Istanbul.",
+      "Services SYMC : refit de superyachts, construction neuve, gestion de yachts et gestion de projet — pour les armateurs du monde entier.",
     title: "Services",
-    eyebrow: "Gestion et conseil de superyachts",
+    eyebrow: "Refit · Réparation · Construction neuve",
     detailEyebrow: "Service",
     aboutService: "À propos de ce service",
     included: "Ce qui est inclus",
@@ -160,7 +161,7 @@ export const fr: Dictionary = {
   projects: {
     metaTitle: "Projets réalisés",
     metaDescription:
-      "Projets SYMC terminés et en cours : supervision de constructions neuves de superyachts et refits complets de yachts à moteur de 35 à 50 m, dont M/Y MMM, Starburst III, Ileria et Duke Town.",
+      "Projets SYMC : constructions neuves de superyachts et refits complets de yachts à moteur de 35 à 50 m, dont M/Y MMM, Starburst III, Ileria et Duke Town.",
     title: "Projets réalisés",
     eyebrow: "Références",
     intro: "Projets de construction neuve et de refit réalisés, contrôlés et gérés par SYMC.",
@@ -199,7 +200,7 @@ export const fr: Dictionary = {
   },
   contact: {
     metaTitle: "Contact",
-    metaDescription: "Contactez {company}, gestion et conseil de superyachts{where}{reach}. {hours}",
+    metaDescription: "Contactez {company} — refit, réparation et construction neuve de superyachts dans le monde entier{reach}. {hours}",
     inWhere: " à {where}",
     reach: " — {reach}",
     phoneWord: "téléphone {phone}",

@@ -6,7 +6,7 @@
 export const en = {
   common: {
     skipToContent: "Skip to content",
-    companyTagline: "Superyacht Management & Consultancy",
+    companyTagline: "Refit · Repair · New Build",
     home: "Home",
     readMore: "Read more",
     viewDetails: "View details",
@@ -35,6 +35,7 @@ export const en = {
     secondary: "Secondary",
     mobile: "Mobile",
     openMenu: "Open menu",
+    refitQuote: "Request a refit quote",
     closeMenu: "Close menu",
     language: "Language",
     onSocial: "{company} on {network}",
@@ -61,20 +62,20 @@ export const en = {
     shortText: "With more than 25 years of experience and expertise as a marine surveyor and project manager, SYMC can be your solution partner.",
   },
   home: {
-    seoTitle: "SYMC YACHT – Superyacht Management & Consultancy",
-    heroHeading: "SYMC — Superyacht Management & Consultancy",
-    heroTitle: "There is someone who cares about your yacht.",
+    seoTitle: "SYMC YACHT – Superyacht Refit, Repair & New Build",
+    heroHeading: "SYMC — Refit · Repair · New Build",
+    heroTitle: "There is someone who cares ABOUT your yacht.",
     heroIntro:
-      "Superyacht management and consultancy from Tuzla, Istanbul — new construction, project management, refit and yacht management, backed by more than 25 years of experience as a marine surveyor and project manager.",
+      "Superyacht refit, repair and new build for owners all over the world — backed by more than 25 years of experience as a marine surveyor and project manager.",
     ourServices: "Our services",
     slides: "Highlights",
     aboutLabel: "About SYMC",
-    aboutTitle: "One of the most important superyacht management and consultancy companies in Turkey.",
+    aboutTitle: "Superyacht refit, repair and new build — for owners all over the world.",
     aboutIntro:
-      "Founded in 2020, SYMC has proved its standing with the projects it has finished and the superyacht portfolio it has managed. With more than 25 years of experience and expertise as a marine surveyor and project manager, SYMC is your solution partner for all kinds of classification rules, owner requirements, retrofit, project consultancy, project management and all kinds of progress reports and documentation.",
+      "Founded in 2020, SYMC has proved its standing with the projects it has finished and the superyacht portfolio it has managed. With more than 25 years of experience and expertise as a marine surveyor and project manager, SYMC is your partner for refit, repair and new build — and for classification rules, owner requirements, project management and all kinds of progress reports and documentation, wherever your yacht is.",
     learnMore: "Learn more about SYMC",
     features: {
-      newBuild: { title: "New Build Management", text: "SYMC will be the trusted partner and representative between you and the shipyard." },
+      newBuild: { title: "New Build", text: "We are the shipyard: SYMC builds your new yacht, from the first steel to delivery." },
       projectManagement: {
         title: "Project Management and Consultancy",
         text: "SYMC’s team includes project managers and project management office managers with shipyard experience.",
@@ -83,10 +84,10 @@ export const en = {
       yachtManagement: { title: "Yacht Management", text: "Being an Owner of the yacht is completely different from managing it." },
     },
     stats: {
-      founded: "Founded",
       experience: "Years of experience",
-      projects: "Projects featured",
       availability: "Service availability",
+      globalValue: "Global",
+      global: "Service for owners worldwide",
     },
     servicesLabel: "Our services",
     servicesTitle: "What we do",
@@ -98,7 +99,7 @@ export const en = {
     projectsSubtitle: "New construction and refit projects carried out, controlled and managed by SYMC.",
     viewAllProjects: "View all projects",
     approachLabel: "Why SYMC",
-    approachTitle: "The trusted partner between you and the shipyard",
+    approachTitle: "There is someone who cares ABOUT your yacht.",
     approach: {
       budget: {
         title: "Right budget, right quality",
@@ -121,14 +122,14 @@ export const en = {
   about: {
     metaTitle: "About",
     metaDescription:
-      "Founded in 2020, SYMC is a Superyacht Management and Consultancy company in Tuzla, Istanbul, with more than 25 years of experience as a marine surveyor and project manager.",
+      "Founded in 2020, SYMC is a superyacht refit, repair and new build company serving owners worldwide, with more than 25 years of experience as a marine surveyor and project manager.",
     breadcrumb: "About",
     title: "About SYMC",
     eyebrow: "About SYMC",
     heroTitle: "There is someone who",
-    heroTitle2: "cares about your yacht.",
+    heroTitle2: "cares ABOUT your yacht.",
     intro:
-      "SYMC has been founded in 2020. Since 2020 SYMC proved that they are one of the most important Superyacht Management and Consultancy Company in Turkey with the projects that they had finished and the superyacht portfolio that they have managed.",
+      "SYMC has been founded in 2020. Since then, SYMC has proved to be one of the leading superyacht refit, repair and new build companies, with the projects it has finished and the superyacht portfolio it has managed for owners all over the world.",
     contact: "Contact",
     completedProjects: "Completed Projects",
     expertiseEyebrow: "More than 25 years",
@@ -136,21 +137,21 @@ export const en = {
     expertise:
       "With experience and the expertise that SYMC has more than 25 years as a marine surveyor and project manager, SYMC can be your solution partner regarding all kind’s classification rules, owner requirements, and the best quality of your existing yachts or new building activities, retrofit activities, project consultancy, project management activities and all kind of progress reports and documentation.",
     steps: [
+      "Refit and retrofit activities",
+      "New building activities and existing yachts",
       "Classification rules and owner requirements",
-      "Existing yachts and new building activities",
-      "Retrofit activities, project consultancy and project management",
-      "Progress reports and documentation",
+      "Project management, progress reports and documentation",
     ],
     step: "Step {n}",
     careEyebrow: "What we do",
-    careTitle: "There is someone who cares about your yacht.",
-    art: { owner: "Owner", shipyard: "Shipyard", refit: "Refit", nextVacation: "Next vacation" },
+    careTitle: "There is someone who cares ABOUT your yacht.",
+    art: { owner: "Owner", shipyard: "New yacht", refit: "Refit", nextVacation: "Next vacation" },
   },
   services: {
     metaDescription:
-      "SYMC services: superyacht new construction, project management and consultancy, refit services and yacht management — from Tuzla, Istanbul.",
+      "SYMC services: superyacht refit, new build, yacht management and project management — for yacht owners all over the world.",
     title: "Services",
-    eyebrow: "Superyacht Management & Consultancy",
+    eyebrow: "Refit · Repair · New Build",
     detailEyebrow: "Service",
     aboutService: "About this service",
     included: "What’s included",
@@ -163,7 +164,7 @@ export const en = {
   projects: {
     metaTitle: "Completed Projects",
     metaDescription:
-      "Completed and ongoing SYMC projects: superyacht new construction supervision and full refits of motor yachts from 35 m to 50 m, including M/Y MMM, Starburst III, Ileria and Duke Town.",
+      "SYMC projects: superyacht new builds and full refits of motor yachts from 35 m to 50 m, including M/Y MMM, Starburst III, Ileria and Duke Town.",
     title: "Completed Projects",
     eyebrow: "Track record",
     intro: "New construction and refit projects carried out, controlled and managed by SYMC.",
@@ -202,7 +203,7 @@ export const en = {
   },
   contact: {
     metaTitle: "Contact",
-    metaDescription: "Contact {company} Superyacht Management & Consultancy{where}{reach}. {hours}",
+    metaDescription: "Contact {company} — superyacht refit, repair and new build for owners worldwide{reach}. {hours}",
     inWhere: " in {where}",
     reach: " — {reach}",
     phoneWord: "phone {phone}",

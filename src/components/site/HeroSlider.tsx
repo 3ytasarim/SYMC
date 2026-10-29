@@ -43,7 +43,7 @@ export function HeroSlider({ slides, heading, label, locale = DEFAULT_LOCALE }: 
 
   return (
     <section
-      className="on-dark relative isolate h-[560px] overflow-hidden bg-deep text-white md:h-[640px]"
+      className="on-dark relative isolate h-[680px] overflow-hidden bg-deep text-white md:h-[860px]"
       aria-roledescription="carousel"
       aria-label={label}
     >
@@ -54,13 +54,15 @@ export function HeroSlider({ slides, heading, label, locale = DEFAULT_LOCALE }: 
             aria-hidden={i !== current}
             className={`absolute inset-0 -z-20 transition-opacity duration-1000 ${i === current ? "opacity-100" : "opacity-0"}`}
           >
+            {/* Blurred fill behind the photo, so the photo itself is never cropped. */}
+            <Image src={s.image.url} alt="" fill sizes="50vw" quality={70} aria-hidden="true" className="scale-110 object-cover blur-2xl brightness-75" loading={i === 0 ? "eager" : "lazy"} />
             <Image
               src={s.image.url}
               alt={i === 0 ? s.image.alt : ""}
               fill
               sizes="100vw"
               quality={80}
-              className="object-cover"
+              className="object-contain"
               {...(i === 0 ? { priority: true, fetchPriority: "high" as const } : { loading: "lazy" as const })}
             />
           </div>

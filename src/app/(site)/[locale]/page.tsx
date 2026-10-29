@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anchor, Award, Calendar, ClipboardCheck, Clock, Coins, Headset } from "lucide-react";
+import { Award, ClipboardCheck, ClipboardList, Clock, Coins, Compass, Globe2, Headset, Ship, Wrench } from "lucide-react";
 import { AboutShowcase, type Feature } from "@/components/site/AboutShowcase";
 import { NewsCard, ViewAll } from "@/components/site/Cards";
 import { CtaBand } from "@/components/site/CtaBand";
@@ -11,7 +11,7 @@ import { ServicesBento, type BentoTile } from "@/components/site/ServicesBento";
 import { getImageByKey } from "@/lib/data/media-lookup";
 import { getPublishedPosts } from "@/lib/data/posts";
 import { getPublishedProjects } from "@/lib/data/projects";
-import { getPublishedServices, getServiceBySlug } from "@/lib/data/services";
+import { getPublishedServices } from "@/lib/data/services";
 import { getSiteSettings } from "@/lib/data/settings";
 import { fill, getDictionary } from "@/lib/i18n/dictionary";
 import { localeFrom } from "@/lib/i18n/params";
@@ -56,12 +56,8 @@ export default async function HomePage({ params }: Props) {
     getPublishedProjects(locale),
     getPublishedPosts(3, locale),
   ]);
-  const [pm, bentoImages] = await Promise.all([
-    getServiceBySlug("project-management-and-consultancy", locale),
-    Promise.all(Object.values(BENTO_IMAGE_KEYS).map(getImageByKey)),
-  ]);
+  const bentoImages = await Promise.all(Object.values(BENTO_IMAGE_KEYS).map(getImageByKey));
   const bentoImage = Object.fromEntries(Object.keys(BENTO_IMAGE_KEYS).map((k, i) => [k, bentoImages[i] ?? null]));
-  const aboutImage = pm?.gallery[0] ?? pm?.heroImage ?? null;
   // Featured projects with photography first, then the rest.
   const homeProjects = [
     ...projects.filter((p) => p.featured && p.coverImage),
@@ -96,19 +92,18 @@ export default async function HomePage({ params }: Props) {
   ];
 
   const stats = [
-    s.foundingYear ? { Icon: Calendar, value: String(s.foundingYear), label: h.stats.founded } : null,
     { Icon: Award, value: "25+", label: h.stats.experience },
-    { Icon: Anchor, value: String(projects.length), label: h.stats.projects },
     { Icon: Clock, value: "24/7", label: h.stats.availability },
-  ].filter((x): x is { Icon: typeof Calendar; value: string; label: string } => x !== null);
+    { Icon: Globe2, value: h.stats.globalValue, label: h.stats.global },
+  ];
 
-  // The four feature blocks of the original symc.com.tr homepage.
+  // Service points, refit first (the core business), project management last.
   const f = h.features;
   const features: Feature[] = [
-    { ...f.newBuild, slug: "new-construction" },
-    { ...f.projectManagement, slug: "project-management-and-consultancy" },
-    { ...f.refit, slug: "retrofit-refit-services" },
-    { ...f.yachtManagement, slug: "yacht-management-service" },
+    { ...f.refit, Icon: Wrench, slug: "retrofit-refit-services" },
+    { ...f.newBuild, Icon: Ship, slug: "new-construction" },
+    { ...f.yachtManagement, Icon: Compass, slug: "yacht-management-service" },
+    { ...f.projectManagement, Icon: ClipboardList, slug: "project-management-and-consultancy" },
   ]
     .filter((x) => services.some((svc) => svc.slug === x.slug))
     .map(({ slug, ...x }) => ({ ...x, href: r.service(slug) }));
@@ -141,7 +136,6 @@ export default async function HomePage({ params }: Props) {
         label={h.aboutLabel}
         title={h.aboutTitle}
         intro={h.aboutIntro}
-        image={aboutImage}
         features={features}
         stats={stats}
         cta={{ href: r.about, label: h.learnMore }}

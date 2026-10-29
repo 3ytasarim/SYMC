@@ -7,7 +7,7 @@ import { ProjectTabs } from "@/components/site/ProjectTabs";
 import { ProjectShowcaseCard } from "@/components/site/ProjectTiles";
 import { getProjectCategories, getPublishedProjects } from "@/lib/data/projects";
 import { getSiteSettings } from "@/lib/data/settings";
-import { fill, getDictionary } from "@/lib/i18n/dictionary";
+import { getDictionary } from "@/lib/i18n/dictionary";
 import { localeFrom } from "@/lib/i18n/params";
 import { ids, itemListEntity, pageGraph } from "@/lib/seo/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -67,18 +67,13 @@ export default async function ProjectsPage({ params }: Props) {
         eyebrow={t.eyebrow}
         intro={t.intro}
         crumbs={crumbs}
-        badges={tabs.map((x) => ({ label: `${x.count} ${x.label}` }))}
       />
 
       <section id="projects" className="scroll-mt-24 bg-white py-16 md:py-24" aria-labelledby="projects-title">
         <div className="shell">
-          <div className="mx-auto mb-10 max-w-2xl text-center">
-            <p className="eyebrow text-gold-ink">{t.listLabel}</p>
-            <h2 id="projects-title" className="display-2 mt-3 text-neutral-900">
-              {fill(t.count, { count: projects.length })}
-            </h2>
-            <div aria-hidden="true" className="section-divider mx-auto mt-6 w-24" />
-          </div>
+          <h2 id="projects-title" className="sr-only">
+            {t.listLabel}
+          </h2>
           <ProjectTabs
             tabs={tabs}
             allLabel={t.all}

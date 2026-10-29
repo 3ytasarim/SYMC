@@ -55,8 +55,9 @@ export default async function AboutPage({ params }: Props) {
 
   const f = dict.home.features;
   const cards: FeatureCard[] = [
-    { art: "partner", ...f.newBuild, href: has("new-construction") ? r.service("new-construction") : undefined },
+    // Refit first (the core business), then new build, project management last.
     { art: "refit", ...f.refit, href: has("retrofit-refit-services") ? r.service("retrofit-refit-services") : undefined },
+    { art: "partner", ...f.newBuild, href: has("new-construction") ? r.service("new-construction") : undefined },
     {
       art: "team",
       ...f.projectManagement,

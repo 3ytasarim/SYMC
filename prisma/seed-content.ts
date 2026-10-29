@@ -11,10 +11,10 @@
 
 export const settings = {
   companyName: "SYMC",
-  alternateName: "SYMC YACHT | SYMC Superyacht Management & Consultancy",
-  tagline: "There is someone who cares about your yacht.",
+  alternateName: "SYMC YACHT",
+  tagline: "There is someone who cares ABOUT your yacht.",
   description:
-    "SYMC is a Superyacht Management and Consultancy company founded in 2020 and based in Tuzla, Istanbul, providing new construction management, project management and consultancy, refit services and yacht management.",
+    "SYMC is a superyacht refit, repair and new build company founded in 2020, serving yacht owners worldwide with refit services, new builds, yacht management and project management.",
   foundingYear: 2020,
   phone: "+90 549 301 17 03",
   email: "info@symc.com.tr",
@@ -33,10 +33,10 @@ export const settings = {
   linkedinUrl: "https://www.linkedin.com/company/symc-superyacht-management-and-consultancy/",
   youtubeUrl: "",
   whatsappUrl: "https://wa.me/905493011703",
-  footerText: "Superyacht Management & Consultancy — Refit | Repair | New Build",
-  defaultSeoTitle: "SYMC YACHT – Superyacht Management & Consultancy",
+  footerText: "Refit | Repair | New Build",
+  defaultSeoTitle: "SYMC YACHT – Superyacht Refit, Repair & New Build",
   defaultSeoDescription:
-    "SYMC is a Superyacht Management and Consultancy company in Tuzla, Istanbul: new construction management, project management and consultancy, refit services and yacht management.",
+    "SYMC is a superyacht refit, repair and new build yard serving owners worldwide: refit services, new builds, yacht management and project management — available 24/7.",
 };
 
 export const HOME_HERO_KEY = "site/superyacht-at-shipyard-quay-sunset.jpg";
@@ -44,7 +44,7 @@ export const HOME_HERO_KEY = "site/superyacht-at-shipyard-quay-sunset.jpg";
 export const projectCategories = [
   {
     slug: "new-construction",
-    name: "New Construction",
+    name: "New Build",
     sortOrder: 1,
     description:
       "Building a superyacht is a long journey for all the parties included. Building a good yacht requires experience, good engineering, eye for detail, budget and people management skills, but above all a passion for yacht building.",
@@ -77,17 +77,17 @@ export type SeedService = {
 export const services: SeedService[] = [
   {
     slug: "new-construction",
-    title: "New Construction",
-    sortOrder: 1,
+    title: "New Build",
+    sortOrder: 2,
     featured: true,
     shortDescription:
-      "Building a superyacht is a long journey for all the parties included. Building a good yacht requires experience, good engineering, eye for detail, budget and people management skills, but above all a passion for yacht building.",
+      "We are the shipyard: SYMC builds your new yacht. Building a good yacht requires experience, good engineering, eye for detail, budget and people management skills, but above all a passion for yacht building.",
     content:
-      "<p>Building a superyacht is a long journey for all the parties included. Building a good yacht requires experience, good engineering, eye for detail, budget and people management skills, but above all a passion for yacht building.</p><p>At SYMC, we are engineers who share the excitement of building a good yacht with the boat owner, and we combine all of our experience and good engineering with that excitement to make the owner’s needs and wishes come true.</p>",
+      "<p>We are the shipyard: SYMC builds new superyachts for owners from all over the world.</p><p>Building a superyacht is a long journey for all the parties included. Building a good yacht requires experience, good engineering, eye for detail, budget and people management skills, but above all a passion for yacht building.</p><p>At SYMC, we are engineers who share the excitement of building a good yacht with the boat owner, and we combine all of our experience and good engineering with that excitement to make the owner’s needs and wishes come true.</p>",
     highlights: [],
-    seoTitle: "Superyacht New Construction",
+    seoTitle: "Superyacht New Build",
     seoDescription:
-      "SYMC engineers accompany superyacht new builds with experience, good engineering, an eye for detail, and budget and people management skills.",
+      "SYMC is the shipyard: superyacht new builds delivered with experience, good engineering, an eye for detail, and budget and people management skills.",
     heroKey: "services/new-construction/superyacht-hull-on-shipyard-transporter.jpg",
     galleryKeys: [
       "services/new-construction/newbuild-superstructure-scaffolding-construction-hall.jpg",
@@ -101,7 +101,7 @@ export const services: SeedService[] = [
   {
     slug: "project-management-and-consultancy",
     title: "Project Management and Consultancy",
-    sortOrder: 2,
+    sortOrder: 4,
     featured: true,
     shortDescription:
       "SYMC’s team includes project managers and project management office managers with shipyard experience. When it comes to managing a project with the right budget, right quality, right equipment choices and right cash flow, you are at the right place.",
@@ -131,16 +131,16 @@ export const services: SeedService[] = [
   {
     slug: "retrofit-refit-services",
     title: "Refit Services",
-    sortOrder: 3,
+    sortOrder: 1,
     featured: true,
     shortDescription:
-      "SYMC works with the biggest solution partners of the Turkish yacht building industry. That’s why, when your yacht needs care, we can offer you the best work quality at the right time.",
+      "SYMC works with the biggest solution partners of the yacht building industry. That’s why, when your yacht needs care, we can offer you the best work quality at the right time — wherever your yacht is.",
     content:
-      "<p>SYMC works with the biggest solution partners of the Turkish Yacht Building Industry. That’s why, when your beauty needs care, we can offer you the best work quality at the right time. All you have to do is plan your next vacation with your renewed boat.</p><p>SYMC is able to satisfy every request, guaranteeing a complete service — timeliness and precision for any problem with your yacht.</p><p>Professionalism, dedication and passion are the prerequisites for being part of the SYMC family; whether maintenance, service or refit, we are available 24/7.</p>",
+      "<p>SYMC works with the biggest solution partners of the yacht building industry. That’s why, when your beauty needs care, we can offer you the best work quality at the right time — wherever in the world your yacht is. All you have to do is plan your next vacation with your renewed boat.</p><p>SYMC is able to satisfy every request, guaranteeing a complete service — timeliness and precision for any problem with your yacht.</p><p>Professionalism, dedication and passion are the prerequisites for being part of the SYMC family; whether maintenance, service or refit, we are available 24/7.</p>",
     highlights: [],
     seoTitle: "Yacht Refit Services",
     seoDescription:
-      "Superyacht refit, maintenance and service with the biggest solution partners of the Turkish yacht building industry — available 24/7.",
+      "Superyacht refit, repair, maintenance and service for owners worldwide, with the biggest solution partners of the yacht building industry — available 24/7.",
     heroKey: "services/refit-services/superyacht-haul-out-travel-lift.jpg",
     galleryKeys: [
       "services/refit-services/superyacht-hull-on-hardstand-refit.jpg",
@@ -155,7 +155,7 @@ export const services: SeedService[] = [
   {
     slug: "yacht-management-service",
     title: "Yacht Management Service",
-    sortOrder: 4,
+    sortOrder: 3,
     featured: true,
     shortDescription:
       "Being the owner of a yacht is completely different from managing it. Every yacht is one of a kind — and needs special care from professionals who understand all aspects of the yacht and its crew.",
@@ -216,7 +216,7 @@ export const projects: SeedProject[] = [
     slug: "my-mereley-35m",
     title: "M/Y Mereley 35m",
     category: "new-construction",
-    status: "IN_PROGRESS",
+    status: "COMPLETED",
     featured: true,
     sortOrder: 1,
     yachtName: "M/Y Mereley",
@@ -225,9 +225,9 @@ export const projects: SeedProject[] = [
     location: "Kocaeli, Türkiye",
     projectYear: null,
     shortDescription:
-      "The M/Y Mereley project is being built at Kocaeli. Its construction continues, with all of its operations controlled by SYMC.",
+      "The M/Y Mereley 35m new build has been completed, with all of its operations controlled by SYMC.",
     content:
-      "<p>The M/Y Mereley project is being built at Kocaeli, and its construction continues, with all of its operations being controlled by us.</p><p>Our teammates are experts in the works to be done, controlled and managed on the boat — from the welding process, steel and aluminium workmanship and the interior, to the technical design process, engine room equipment installation, piping, paint preparation and application control, insulation control, the application and commissioning of electrical and electronic equipment, and class and flag relations.</p>",
+      "<p>The M/Y Mereley 35m new build has been completed, with all of its operations controlled by us.</p><p>Our teammates are experts in the works to be done, controlled and managed on the boat — from the welding process, steel and aluminium workmanship and the interior, to the technical design process, engine room equipment installation, piping, paint preparation and application control, insulation control, the application and commissioning of electrical and electronic equipment, and class and flag relations.</p>",
     scopeItems: [
       "Welding process",
       "Steel and aluminium workmanship",
@@ -243,7 +243,7 @@ export const projects: SeedProject[] = [
     services: ["new-construction", "project-management-and-consultancy"],
     seoTitle: "M/Y Mereley 35m – New Construction",
     seoDescription:
-      "M/Y Mereley, a 35 m yacht under construction at Kocaeli, with all operations controlled by SYMC: welding, steel and aluminium work, interior, engine room, piping, paint, class and flag.",
+      "M/Y Mereley, a completed 35 m new build with all operations controlled by SYMC: welding, steel and aluminium work, interior, engine room, piping, paint, class and flag.",
     coverKey: "projects/my-mereley-35m/my-mereley-35m-exterior-visual.jpg",
     galleryKeys: [
       "projects/my-mereley-35m/my-mereley-35m-aft-deck-and-spa-pool-visual.jpg",
