@@ -4,6 +4,7 @@ import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { Anchor, ArrowLeft, CheckCircle2, ClipboardList, Compass, HardHat, type LucideIcon, Paintbrush, Phone, Ruler, Ship, Users, Wrench } from "lucide-react";
 import { ServiceCard } from "@/components/site/Cards";
 import { CtaBand } from "@/components/site/CtaBand";
+import { RefitRecord } from "@/components/site/RefitRecord";
 import { SectionHeading } from "@/components/site/Eyebrow";
 import { DecoratedImage } from "@/components/site/DecoratedImage";
 import { EditorialHero } from "@/components/site/EditorialHero";
@@ -11,6 +12,7 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { RichText } from "@/components/site/RichText";
 import { findRedirect } from "@/lib/data/redirects";
 import { getPublishedServices, getServiceBySlug } from "@/lib/data/services";
+import { getRefitRecord, type RefitRecord as RefitData } from "@/lib/data/refit";
 import { getSiteSettings, telHref } from "@/lib/data/settings";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
@@ -82,7 +84,12 @@ export default async function ServicePage({ params }: Props) {
   const dict = getDictionary(locale);
   const t = dict.services;
   const r = routesFor(locale);
-  const [s, allServices] = await Promise.all([getSiteSettings(locale), getPublishedServices(locale)]);
+  const isRefit = svc.slug === "retrofit-refit-services";
+  const [s, allServices, refit] = await Promise.all([
+    getSiteSettings(locale),
+    getPublishedServices(locale),
+    isRefit ? getRefitRecord(locale) : Promise.resolve<RefitData | null>(null),
+  ]);
   const path = r.service(svc.slug);
   const url = absoluteUrl(path);
   const crumbs = [
@@ -176,6 +183,8 @@ export default async function ServicePage({ params }: Props) {
           </aside>
         </div>
       </section>
+
+      {refit ? <RefitRecord record={refit} locale={locale} limit={8} /> : null}
 
       {others.length ? (
         <section className="bg-bone py-20" aria-labelledby="other-services">

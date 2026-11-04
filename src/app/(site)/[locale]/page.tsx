@@ -6,11 +6,13 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { SectionHeading } from "@/components/site/Eyebrow";
 import { HeroSlider, type Slide } from "@/components/site/HeroSlider";
 import { JsonLd } from "@/components/site/JsonLd";
+import { RefitRecord } from "@/components/site/RefitRecord";
 import { ProjectTile } from "@/components/site/ProjectTiles";
 import { ServicesBento, type BentoTile } from "@/components/site/ServicesBento";
 import { getImageByKey } from "@/lib/data/media-lookup";
 import { getPublishedPosts } from "@/lib/data/posts";
 import { getPublishedProjects } from "@/lib/data/projects";
+import { getRefitRecord } from "@/lib/data/refit";
 import { getPublishedServices } from "@/lib/data/services";
 import { getSiteSettings } from "@/lib/data/settings";
 import { fill, getDictionary } from "@/lib/i18n/dictionary";
@@ -50,19 +52,21 @@ export default async function HomePage({ params }: Props) {
   const t = getDictionary(locale);
   const h = t.home;
   const r = routesFor(locale);
-  const [s, services, projects, posts] = await Promise.all([
+  const [s, services, projects, posts, refit] = await Promise.all([
     getSiteSettings(locale),
     getPublishedServices(locale),
     getPublishedProjects(locale),
     getPublishedPosts(3, locale),
+    getRefitRecord(locale),
   ]);
+  const REFIT_ON_HOME = 4;
+  const refitShown = new Set(refit.projects.slice(0, REFIT_ON_HOME).map((p) => p.slug));
   const bentoImages = await Promise.all(Object.values(BENTO_IMAGE_KEYS).map(getImageByKey));
   const bentoImage = Object.fromEntries(Object.keys(BENTO_IMAGE_KEYS).map((k, i) => [k, bentoImages[i] ?? null]));
   // Featured projects with photography first, then the rest.
-  const homeProjects = [
-    ...projects.filter((p) => p.featured && p.coverImage),
-    ...projects.filter((p) => !(p.featured && p.coverImage)),
-  ].slice(0, 3);
+  // (refits already shown in the refit track record are skipped)
+  const rest = projects.filter((p) => !refitShown.has(p.slug));
+  const homeProjects = [...rest.filter((p) => p.featured && p.coverImage), ...rest.filter((p) => !(p.featured && p.coverImage))].slice(0, 3);
 
   // Bento: the four services (client-supplied photographs, falling back to each
   // service's hero image) followed by the "work with us" call to action.
@@ -140,6 +144,9 @@ export default async function HomePage({ params }: Props) {
         stats={stats}
         cta={{ href: r.about, label: h.learnMore }}
       />
+
+      {/* ── Refit track record (core business) ─────────────── */}
+      <RefitRecord record={refit} locale={locale} limit={REFIT_ON_HOME} />
 
       {/* ── Services ─────────────────────────────────────────── */}
       <section id="services" className="bg-bone py-20" aria-labelledby="services-title">

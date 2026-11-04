@@ -43,37 +43,22 @@ export function HeroSlider({ slides, heading, label, locale = DEFAULT_LOCALE }: 
 
   return (
     <section
-      className="on-dark relative isolate h-[680px] overflow-hidden bg-deep text-white md:h-[860px]"
+      className="on-dark relative isolate overflow-hidden bg-deep text-white"
       aria-roledescription="carousel"
       aria-label={label}
     >
-      {slides.map((s, i) =>
-        s.image ? (
-          <div
-            key={s.href + i}
-            aria-hidden={i !== current}
-            className={`absolute inset-0 -z-20 transition-opacity duration-1000 ${i === current ? "opacity-100" : "opacity-0"}`}
-          >
-            {/* Blurred fill behind the photo, so the photo itself is never cropped. */}
-            <Image src={s.image.url} alt="" fill sizes="50vw" quality={70} aria-hidden="true" className="scale-110 object-cover blur-2xl brightness-75" loading={i === 0 ? "eager" : "lazy"} />
-            <Image
-              src={s.image.url}
-              alt={i === 0 ? s.image.alt : ""}
-              fill
-              sizes="100vw"
-              quality={80}
-              className="object-contain"
-              {...(i === 0 ? { priority: true, fetchPriority: "high" as const } : { loading: "lazy" as const })}
-            />
-          </div>
-        ) : null,
-      )}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-deep/90 via-deep/60 to-black/20" />
+      {/* gold glow + fine grid instead of a cropped full-bleed photo */}
+      <div aria-hidden="true" className="absolute -left-40 top-1/3 -z-10 h-[36rem] w-[36rem] rounded-full bg-gold/15 blur-3xl" />
+      <div aria-hidden="true" className="absolute -right-32 -top-32 -z-10 h-[28rem] w-[28rem] rounded-full bg-gold/10 blur-3xl" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 opacity-[0.06] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:64px_64px]"
+      />
 
-      <div className="shell relative flex h-full items-center">
+      <div className="shell grid items-center gap-10 pb-24 pt-12 md:pt-16 lg:min-h-[680px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 lg:pb-28">
         <div className="max-w-2xl" aria-live={playing ? "off" : "polite"}>
           <h1 className="eyebrow mb-4 text-gold">{heading}</h1>
-          <p key={`t-${current}`} className="animate-slide-up mb-5 text-3xl font-black leading-tight md:text-4xl lg:text-5xl">
+          <p key={`t-${current}`} className="animate-slide-up mb-5 text-3xl font-black leading-tight md:text-4xl xl:text-5xl">
             {slide.title}
           </p>
           {slide.subtitle ? (
@@ -85,6 +70,30 @@ export function HeroSlider({ slides, heading, label, locale = DEFAULT_LOCALE }: 
             {slide.cta}
             <ArrowRight aria-hidden="true" className="h-5 w-5 transition-transform group-hover:translate-x-1" />
           </Link>
+        </div>
+
+        {/* Each photo keeps its own proportions: whole image, no cropping, no letterbox bars. */}
+        <div className="relative h-[260px] sm:h-[400px] lg:h-[560px]">
+          {slides.map((s, i) =>
+            s.image ? (
+              <div
+                key={s.href + i}
+                aria-hidden={i !== current}
+                className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ${i === current ? "scale-100 opacity-100" : "pointer-events-none scale-[0.97] opacity-0"}`}
+              >
+                <Image
+                  src={s.image.url}
+                  alt={i === 0 ? s.image.alt : ""}
+                  width={s.image.width}
+                  height={s.image.height}
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  quality={80}
+                  className="h-auto max-h-full w-auto max-w-full rounded-2xl shadow-2xl shadow-black/50 outline outline-1 outline-offset-[10px] outline-gold/40"
+                  {...(i === 0 ? { priority: true, fetchPriority: "high" as const } : { loading: "lazy" as const })}
+                />
+              </div>
+            ) : null,
+          )}
         </div>
       </div>
 
