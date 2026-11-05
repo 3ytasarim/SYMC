@@ -7,6 +7,8 @@ import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react
 import type { SiteImage } from "@/lib/data/media";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { fill, getDictionary } from "@/lib/i18n/dictionary";
+import { VELARIS_COLORS } from "./palette";
+import { Velaris } from "./Velaris";
 
 export type Slide = {
   title: string;
@@ -43,18 +45,13 @@ export function HeroSlider({ slides, heading, label, locale = DEFAULT_LOCALE }: 
 
   return (
     <section
-      className="on-dark relative isolate overflow-hidden bg-deep text-white"
+      className="on-dark relative bg-deep text-white"
       aria-roledescription="carousel"
       aria-label={label}
     >
-      {/* gold glow + fine grid instead of a cropped full-bleed photo */}
-      <div aria-hidden="true" className="absolute -left-40 top-1/3 -z-10 h-[36rem] w-[36rem] rounded-full bg-gold/15 blur-3xl" />
-      <div aria-hidden="true" className="absolute -right-32 -top-32 -z-10 h-[28rem] w-[28rem] rounded-full bg-gold/10 blur-3xl" />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 opacity-[0.06] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:64px_64px]"
-      />
-
+      <Velaris colors={VELARIS_COLORS}>
+      {/* animated gold/charcoal shader (same as the CTA band); keeps text contrast */}
+      <div aria-hidden="true" className="absolute inset-0 -z-[5] bg-gradient-to-r from-black/55 via-black/30 to-black/10" />
       <div className="shell grid items-center gap-10 pb-24 pt-12 md:pt-16 lg:min-h-[680px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 lg:pb-28">
         <div className="max-w-2xl" aria-live={playing ? "off" : "polite"}>
           <h1 className="eyebrow mb-4 text-gold">{heading}</h1>
@@ -152,6 +149,7 @@ export function HeroSlider({ slides, heading, label, locale = DEFAULT_LOCALE }: 
           </div>
         </div>
       ) : null}
+      </Velaris>
     </section>
   );
 }
