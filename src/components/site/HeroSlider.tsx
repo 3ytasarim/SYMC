@@ -7,8 +7,14 @@ import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react
 import type { SiteImage } from "@/lib/data/media";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { fill, getDictionary } from "@/lib/i18n/dictionary";
-import { VELARIS_COLORS } from "./palette";
-import { Velaris } from "./Velaris";
+
+/** Fixed (deterministic) particle layout, so server and client render the same. */
+const PARTICLES = Array.from({ length: 28 }, (_, i) => {
+  const r = (n: number) => ((Math.sin((i + 1) * n) + 1) / 2);
+  // rounded so the server and browser print identical style strings
+  const q = (v: number) => Math.round(v * 10) / 10;
+  return { x: q(r(12.9898) * 100), y: q(15 + r(78.233) * 80), s: 4 + Math.round(r(37.719) * 14), d: q(7 + r(4.1) * 8), delay: q(-r(9.7) * 12), dx: Math.round((r(3.3) - 0.5) * 60), o: q(0.35 + r(5.5) * 0.55) };
+});
 
 export type Slide = {
   title: string;
@@ -44,53 +50,62 @@ export function HeroSlider({ slides, heading, label, locale = DEFAULT_LOCALE }: 
   const slide = slides[current] ?? slides[0]!;
 
   return (
-    <section
-      className="on-dark relative bg-deep text-white"
-      aria-roledescription="carousel"
-      aria-label={label}
-    >
-      <Velaris colors={VELARIS_COLORS}>
-      {/* animated gold/charcoal shader (same as the CTA band); keeps text contrast */}
-      <div aria-hidden="true" className="absolute inset-0 -z-[5] bg-gradient-to-r from-black/55 via-black/30 to-black/10" />
-      <div className="shell grid items-center gap-10 pb-24 pt-12 md:pt-16 lg:min-h-[680px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 lg:pb-28">
-        <div className="max-w-2xl" aria-live={playing ? "off" : "polite"}>
-          <h1 className="eyebrow mb-4 text-gold">{heading}</h1>
-          <p key={`t-${current}`} className="animate-slide-up mb-5 text-3xl font-black leading-tight md:text-4xl xl:text-5xl">
-            {slide.title}
-          </p>
-          {slide.subtitle ? (
-            <p key={`s-${current}`} className="animate-slide-up-delay mb-8 max-w-xl text-base leading-relaxed text-neutral-200 md:text-lg">
-              {slide.subtitle}
-            </p>
-          ) : null}
-          <Link key={`c-${current}`} href={slide.href} className="btn-solid animate-slide-up-delay-2 group h-12 px-8">
-            {slide.cta}
-            <ArrowRight aria-hidden="true" className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-          </Link>
+    <section className="on-dark relative isolate bg-deep text-white" aria-roledescription="carousel" aria-label={label}>
+      {/* Full-width photo in the photos' own 3:2 proportion, anchored to the
+          bottom: the yacht is always whole; a 4:3 photo only loses some sky. */}
+      <div className="relative aspect-[3/2] w-full overflow-hidden md:max-h-none">
+        {slides.map((s, i) =>
+          s.image ? (
+            <div
+              key={s.href + i}
+              aria-hidden={i !== current}
+              className={`absolute inset-0 transition-opacity duration-1000 ${i === current ? "opacity-100" : "opacity-0"}`}
+            >
+              <Image
+                src={s.image.url}
+                alt={i === 0 ? s.image.alt : ""}
+                fill
+                sizes="100vw"
+                quality={80}
+                className="object-cover object-bottom"
+                {...(i === 0 ? { priority: true, fetchPriority: "high" as const } : { loading: "lazy" as const })}
+              />
+            </div>
+          ) : null,
+        )}
+        <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-r from-black/60 via-black/20 to-transparent md:block" />
+        {/* drifting light particles + white wave edge, as on the original site */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          {PARTICLES.map((p, i) => (
+            <span
+              key={i}
+              className="hero-particle"
+              style={{ left: `${p.x}%`, top: `${p.y}%`, width: p.s, height: p.s, ["--d" as string]: `${p.d}s`, ["--delay" as string]: `${p.delay}s`, ["--dx" as string]: `${p.dx}px`, ["--o" as string]: p.o }}
+            />
+          ))}
         </div>
+        <svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 h-[4vw] max-h-16 min-h-6 w-full fill-white">
+          <path d="M0 0h1440v34c-160-26-330-30-520-14C700 38 520 58 330 52 190 47 80 30 0 22Z" />
+        </svg>
+      </div>
 
-        {/* Each photo keeps its own proportions: whole image, no cropping, no letterbox bars. */}
-        <div className="relative h-[260px] sm:h-[400px] lg:h-[560px]">
-          {slides.map((s, i) =>
-            s.image ? (
-              <div
-                key={s.href + i}
-                aria-hidden={i !== current}
-                className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ${i === current ? "scale-100 opacity-100" : "pointer-events-none scale-[0.97] opacity-0"}`}
-              >
-                <Image
-                  src={s.image.url}
-                  alt={i === 0 ? s.image.alt : ""}
-                  width={s.image.width}
-                  height={s.image.height}
-                  sizes="(min-width: 1024px) 58vw, 100vw"
-                  quality={80}
-                  className="h-auto max-h-full w-auto max-w-full rounded-2xl shadow-2xl shadow-black/50 outline outline-1 outline-offset-[10px] outline-gold/40"
-                  {...(i === 0 ? { priority: true, fetchPriority: "high" as const } : { loading: "lazy" as const })}
-                />
-              </div>
-            ) : null,
-          )}
+      <div className="md:absolute md:inset-x-0 md:top-0 md:pt-[14%]">
+        <div className="shell pb-24 pt-8 md:py-0">
+          <div className="max-w-2xl" aria-live={playing ? "off" : "polite"}>
+            <h1 className="eyebrow mb-4 text-gold">{heading}</h1>
+            <p key={`t-${current}`} className="animate-slide-up mb-5 text-3xl font-black leading-tight md:text-4xl md:drop-shadow-lg lg:text-5xl">
+              {slide.title}
+            </p>
+            {slide.subtitle ? (
+              <p key={`s-${current}`} className="animate-slide-up-delay mb-8 max-w-xl text-base leading-relaxed text-neutral-100 md:text-lg md:drop-shadow">
+                {slide.subtitle}
+              </p>
+            ) : null}
+            <Link key={`c-${current}`} href={slide.href} className="btn-solid animate-slide-up-delay-2 group h-12 px-8">
+              {slide.cta}
+              <ArrowRight aria-hidden="true" className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -149,7 +164,6 @@ export function HeroSlider({ slides, heading, label, locale = DEFAULT_LOCALE }: 
           </div>
         </div>
       ) : null}
-      </Velaris>
     </section>
   );
 }

@@ -88,12 +88,18 @@ export default async function HomePage({ params }: Props) {
     },
   ];
 
+  // Full-screen hero: landscape photos only, so cover-cropping stays small.
+  const isLandscape = (img: { width: number; height: number } | null) => !!img && img.width / img.height >= 1.3 && img.width / img.height <= 2;
+  // Refit always leads (core business), then the brand slide, then the other services.
+  const serviceSlides = services
+    .filter((svc) => isLandscape(svc.heroImage))
+    .map((svc) => ({ slug: svc.slug, title: svc.title, subtitle: svc.shortDescription, image: svc.heroImage, href: r.service(svc.slug), cta: t.common.discover }));
+  const refitSlide = serviceSlides.filter((x) => x.slug === "retrofit-refit-services");
   const slides: Slide[] = [
+    ...refitSlide,
     { title: s.tagline || h.heroTitle, subtitle: h.heroIntro, image: s.homeHeroImage, href: r.services, cta: h.ourServices },
-    ...services
-      .filter((svc) => svc.heroImage)
-      .map((svc) => ({ title: svc.title, subtitle: svc.shortDescription, image: svc.heroImage, href: r.service(svc.slug), cta: t.common.discover })),
-  ];
+    ...serviceSlides.filter((x) => x.slug !== "retrofit-refit-services"),
+  ].map(({ title, subtitle, image, href, cta }) => ({ title, subtitle, image, href, cta }));
 
   const stats = [
     { Icon: Award, value: "25+", label: h.stats.experience },

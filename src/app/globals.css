@@ -269,3 +269,23 @@ main:has(> [data-cta-band]:last-child) + .site-footer {
 @utility admin-btn-xs {
   @apply inline-flex min-w-7 items-center justify-center rounded-[2px] border border-[#d5dade] bg-white px-2 py-0.5 text-[12px] font-medium transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-40;
 }
+
+/* Hero light particles (original symc.com.tr hero): soft dots drifting upwards. */
+@keyframes symc-particle {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: var(--o, 0.8); }
+  85% { opacity: var(--o, 0.8); }
+  100% { transform: translate3d(var(--dx, 20px), -140px, 0); opacity: 0; }
+}
+.hero-particle {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 70%);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-particle { animation: symc-particle var(--d, 9s) ease-in-out var(--delay, 0s) infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-particle { opacity: var(--o, 0.6); }
+}
