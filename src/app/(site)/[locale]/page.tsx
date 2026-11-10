@@ -4,7 +4,7 @@ import { AboutShowcase, type Feature } from "@/components/site/AboutShowcase";
 import { NewsCard, ViewAll } from "@/components/site/Cards";
 import { CtaBand } from "@/components/site/CtaBand";
 import { SectionHeading } from "@/components/site/Eyebrow";
-import { HeroSlider, type Slide } from "@/components/site/HeroSlider";
+import { HomeHero } from "@/components/site/HomeHero";
 import { JsonLd } from "@/components/site/JsonLd";
 import { RefitRecord } from "@/components/site/RefitRecord";
 import { ProjectTile } from "@/components/site/ProjectTiles";
@@ -88,18 +88,8 @@ export default async function HomePage({ params }: Props) {
     },
   ];
 
-  // Full-screen hero: landscape photos only, so cover-cropping stays small.
-  const isLandscape = (img: { width: number; height: number } | null) => !!img && img.width / img.height >= 1.3 && img.width / img.height <= 2;
-  // Refit always leads (core business), then the brand slide, then the other services.
-  const serviceSlides = services
-    .filter((svc) => isLandscape(svc.heroImage))
-    .map((svc) => ({ slug: svc.slug, title: svc.title, subtitle: svc.shortDescription, image: svc.heroImage, href: r.service(svc.slug), cta: t.common.discover }));
-  const refitSlide = serviceSlides.filter((x) => x.slug === "retrofit-refit-services");
-  const slides: Slide[] = [
-    ...refitSlide,
-    { title: s.tagline || h.heroTitle, subtitle: h.heroIntro, image: s.homeHeroImage, href: r.services, cta: h.ourServices },
-    ...serviceSlides.filter((x) => x.slug !== "retrofit-refit-services"),
-  ].map(({ title, subtitle, image, href, cta }) => ({ title, subtitle, image, href, cta }));
+  // Hero: one photograph (the original homepage yacht) carrying the refit message.
+  const refitService = services.find((svc) => svc.slug === "retrofit-refit-services");
 
   const stats = [
     { Icon: Award, value: "25+", label: h.stats.experience },
@@ -138,7 +128,14 @@ export default async function HomePage({ params }: Props) {
     <>
       <JsonLd data={jsonLd} />
 
-      <HeroSlider slides={slides} heading={h.heroHeading} label={h.slides} locale={locale} />
+      <HomeHero
+        image={s.homeHeroImage}
+        heading={h.heroHeading}
+        title={refitService?.title ?? h.heroTitle}
+        text={refitService?.shortDescription ?? h.heroIntro}
+        primary={{ href: refitService ? r.service(refitService.slug) : r.services, label: t.common.discover }}
+        secondary={{ href: r.contact, label: t.nav.refitQuote }}
+      />
 
       {/* ── About (with stats, Greek Harmony pattern) ────────── */}
       <AboutShowcase
