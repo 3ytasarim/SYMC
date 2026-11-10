@@ -238,6 +238,7 @@
   from {
     opacity: 0;
     transform: translateY(28px);
+    filter: blur(6px);
   }
   to {
     opacity: 1;
@@ -268,4 +269,68 @@ main:has(> [data-cta-band]:last-child) + .site-footer {
 }
 @utility admin-btn-xs {
   @apply inline-flex min-w-7 items-center justify-center rounded-[2px] border border-[#d5dade] bg-white px-2 py-0.5 text-[12px] font-medium transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+/* ── Motion layer (hero, shine, marquee, spotlight) ─────────────────────── */
+@keyframes symc-blur-in {
+  from { opacity: 0; transform: translateY(24px); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes symc-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes symc-shimmer { to { background-position: 200% center; } }
+@keyframes symc-photo-in { from { filter: brightness(0.45) saturate(0.8); } to { filter: none; } }
+@keyframes symc-scroll-dot { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
+@keyframes symc-marquee { to { transform: translateX(-50%); } }
+
+/* gold text with a slow light sweep */
+.text-shimmer-gold {
+  background: linear-gradient(100deg, #f1d891 0%, #fff6dc 22%, #e8c877 44%, #f6e4b0 70%, #f1d891 100%);
+  filter: drop-shadow(0 2px 14px rgb(0 0 0 / 0.55));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.marquee-track { display: flex; width: max-content; }
+
+/* cursor-following glow on cards (position set by SpotlightEffect) */
+[data-spotlight] { position: relative; isolation: isolate; }
+[data-spotlight]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 50%), rgb(203 170 92 / 0.18), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+[data-spotlight]:hover::before { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in { animation: symc-blur-in 0.9s var(--ease-out-soft) both; }
+  .hero-line { transform-origin: left; animation: symc-line 0.9s var(--ease-out-soft) 0.2s both; }
+  .hero-photo { animation: symc-photo-in 1.6s ease-out both; }
+  .hero-scroll-dot { animation: symc-scroll-dot 1.8s ease-in-out infinite; }
+  .text-shimmer-gold { animation: symc-shimmer 5s linear infinite; }
+  .btn-shine::after { transition: transform 0.7s var(--ease-out-soft); }
+  .btn-shine:hover::after { transform: translateX(120%); }
+  .marquee-track { animation: symc-marquee var(--marquee-duration, 40s) linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+}
+
+@keyframes symc-progress { from { width: 0; } to { width: 100%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .refit-progress { animation: symc-progress 5s linear both; }
+  .refit-stage-in { animation: symc-blur-in 0.7s var(--ease-out-soft) both; }
 }

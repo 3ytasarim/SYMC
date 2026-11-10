@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { FloatingCta } from "@/components/site/FloatingCta";
+import { SpotlightEffect } from "@/components/site/SpotlightEffect";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { isLocale, LOCALES } from "@/lib/i18n/config";
@@ -42,6 +43,7 @@ export default async function SiteLayout({ children, params }: { children: React
         <main id="main">{children}</main>
         <Footer locale={locale} />
         <FloatingCta locale={locale} />
+        <SpotlightEffect />
       </body>
     </html>
   );

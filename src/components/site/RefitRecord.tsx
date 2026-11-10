@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { Anchor, ArrowRight, Calendar, Cpu, Hammer, PaintBucket, Ruler, ShieldCheck, Sofa } from "lucide-react";
+import { Anchor, ArrowRight, Cpu, Hammer, PaintBucket, ShieldCheck, Sofa } from "lucide-react";
 import type { RefitCapabilityKey, RefitRecord as RefitData } from "@/lib/data/refit";
 import type { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { routesFor } from "@/lib/seo/site";
-import { SailMark } from "./Icons";
-import { SiteImage } from "./SiteImage";
+import { RefitExplorer } from "./RefitExplorer";
 
 const ICONS: { [K in RefitCapabilityKey]: React.ComponentType<{ className?: string }> } = {
   paint: PaintBucket,
@@ -48,7 +47,7 @@ export function RefitRecord({ record, locale, limit = 4 }: { record: RefitData; 
               {record.capabilities.map(({ key, projects }) => {
                 const Icon = ICONS[key];
                 return (
-                  <li key={key} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition-colors hover:border-gold/40" data-reveal>
+                  <li key={key} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition-colors hover:border-gold/40" data-reveal data-spotlight>
                     <div className="mb-4 flex items-center gap-3">
                       <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold/15">
                         <Icon className="h-5 w-5 text-gold" />
@@ -82,52 +81,19 @@ export function RefitRecord({ record, locale, limit = 4 }: { record: RefitData; 
             <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
-        <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {recent.map((p) => (
-            <li key={p.slug} data-reveal>
-              <Link href={r.project(p.slug)} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white text-neutral-900 shadow-xl">
-                <div className="relative aspect-[4/3] overflow-hidden bg-neutral-200">
-                  {p.cover ? (
-                    <SiteImage image={p.cover} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-neutral-400">
-                      <SailMark className="h-12 w-12" />
-                    </div>
-                  )}
-                  {p.year ? (
-                    <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-deep/85 px-3 py-1 text-xs font-bold text-gold backdrop-blur">
-                      <Calendar aria-hidden="true" className="h-3.5 w-3.5" />
-                      {p.year}
-                    </span>
-                  ) : null}
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <h4 className="text-lg font-black leading-snug group-hover:text-gold-ink">{p.title}</h4>
-                  {p.length ? (
-                    <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-500">
-                      <Ruler aria-hidden="true" className="h-3.5 w-3.5" />
-                      {p.length}
-                    </p>
-                  ) : null}
-                  {p.highlights.length ? (
-                    <ul className="mt-4 space-y-1.5 border-t border-neutral-100 pt-4 text-sm text-neutral-600">
-                      {p.highlights.map((h) => (
-                        <li key={h} className="flex gap-2">
-                          <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
-                          <span className="line-clamp-2">{h}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-bold text-gold-ink">
-                    {t.viewProject}
-                    <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ol>
+        <RefitExplorer
+          listLabel={t.recentTitle}
+          viewLabel={t.viewProject}
+          items={recent.map((p) => ({
+            slug: p.slug,
+            title: p.title,
+            href: r.project(p.slug),
+            year: p.year,
+            length: p.length,
+            highlights: p.highlights,
+            cover: p.cover ? { url: p.cover.url, width: p.cover.width, height: p.cover.height, alt: p.cover.alt } : null,
+          }))}
+        />
       </div>
     </section>
   );

@@ -6,6 +6,7 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { SectionHeading } from "@/components/site/Eyebrow";
 import { HomeHero } from "@/components/site/HomeHero";
 import { JsonLd } from "@/components/site/JsonLd";
+import { Marquee } from "@/components/site/Marquee";
 import { RefitRecord } from "@/components/site/RefitRecord";
 import { ProjectTile } from "@/components/site/ProjectTiles";
 import { ServicesBento, type BentoTile } from "@/components/site/ServicesBento";
@@ -59,7 +60,7 @@ export default async function HomePage({ params }: Props) {
     getPublishedPosts(3, locale),
     getRefitRecord(locale),
   ]);
-  const REFIT_ON_HOME = 4;
+  const REFIT_ON_HOME = 6;
   const refitShown = new Set(refit.projects.slice(0, REFIT_ON_HOME).map((p) => p.slug));
   const bentoImages = await Promise.all(Object.values(BENTO_IMAGE_KEYS).map(getImageByKey));
   const bentoImage = Object.fromEntries(Object.keys(BENTO_IMAGE_KEYS).map((k, i) => [k, bentoImages[i] ?? null]));
@@ -131,10 +132,19 @@ export default async function HomePage({ params }: Props) {
       <HomeHero
         image={s.homeHeroImage}
         heading={h.heroHeading}
-        title={refitService?.title ?? h.heroTitle}
+        line={h.heroLine}
+        words={h.heroWords}
+        h1={h.heroH1}
         text={refitService?.shortDescription ?? h.heroIntro}
-        primary={{ href: refitService ? r.service(refitService.slug) : r.services, label: t.common.discover }}
+        primary={{ href: refitService ? r.service(refitService.slug) : r.services, label: refitService?.title ?? t.common.discover }}
         secondary={{ href: r.contact, label: t.nav.refitQuote }}
+        scrollLabel={h.heroScroll}
+        scrollTo="#about-title"
+      />
+
+      <Marquee
+        label={h.marqueeLabel}
+        items={refit.projects.map((p) => ({ label: p.year ? `${p.title} · ${p.year}` : p.title, href: r.project(p.slug) }))}
       />
 
       {/* ── About (with stats, Greek Harmony pattern) ────────── */}
@@ -183,7 +193,7 @@ export default async function HomePage({ params }: Props) {
           <SectionHeading id="approach-title" label={h.approachLabel} title={h.approachTitle} />
           <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {approach.map(({ Icon, title, text }) => (
-              <li key={title} className="rounded-lg border border-neutral-100 bg-white p-8 shadow-sm" data-reveal>
+              <li key={title} className="rounded-lg border border-neutral-100 bg-white p-8 shadow-sm transition-shadow hover:shadow-lg" data-reveal data-spotlight>
                 <div aria-hidden="true" className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-gold/10">
                   <Icon className="h-6 w-6 text-gold-ink" />
                 </div>

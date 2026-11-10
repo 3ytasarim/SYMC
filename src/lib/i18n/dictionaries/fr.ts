@@ -61,6 +61,11 @@ export const fr: Dictionary = {
   home: {
     seoTitle: "SYMC YACHT – Refit, réparation et construction neuve de superyachts",
     heroHeading: "SYMC — Refit · Réparation · Construction neuve",
+    heroLine: "Superyachts",
+    heroWords: ["Refit", "Réparation", "Construction neuve"],
+    heroH1: "Refit, réparation et construction neuve de superyachts",
+    heroScroll: "Défiler",
+    marqueeLabel: "Refits récents",
     heroTitle: "Quelqu’un prend VRAIMENT soin de votre yacht.",
     heroIntro:
       "Refit, réparation et construction neuve de superyachts pour les armateurs du monde entier — fort de plus de 25 ans d’expérience en tant qu’expert maritime et chef de projet.",
@@ -69,7 +74,7 @@ export const fr: Dictionary = {
     aboutLabel: "À propos de SYMC",
     aboutTitle: "Refit, réparation et construction neuve de superyachts — pour les armateurs du monde entier.",
     aboutIntro:
-      "Fondée en 2020, SYMC a démontré sa position grâce aux projets qu’elle a menés à bien et au portefeuille de superyachts qu’elle a gérés. Avec plus de 25 ans d’expérience et d’expertise en tant qu’expert maritime et chef de projet, SYMC est votre partenaire pour le refit, la réparation et la construction neuve — ainsi que pour les règles de classification, les exigences des armateurs, la gestion de projet et tous les rapports d’avancement et la documentation, où que se trouve votre yacht.",
+      "SYMC a démontré sa position grâce aux projets qu’elle a menés à bien et au portefeuille de superyachts qu’elle a gérés. Avec plus de 25 ans d’expérience et d’expertise en tant qu’expert maritime et chef de projet, SYMC est votre partenaire pour le refit, la réparation et la construction neuve — ainsi que pour les règles de classification, les exigences des armateurs, la gestion de projet et tous les rapports d’avancement et la documentation, où que se trouve votre yacht.",
     learnMore: "En savoir plus sur SYMC",
     features: {
       newBuild: { title: "Construction neuve", text: "Le chantier naval, c’est nous : SYMC construit votre nouveau yacht, de la première tôle à la livraison." },
@@ -119,14 +124,14 @@ export const fr: Dictionary = {
   about: {
     metaTitle: "À propos",
     metaDescription:
-      "Fondée en 2020, SYMC est une société de refit, de réparation et de construction neuve de superyachts au service des armateurs du monde entier, forte de plus de 25 ans d’expérience en tant qu’expert maritime et chef de projet.",
+      "SYMC est une société de refit, de réparation et de construction neuve de superyachts au service des armateurs du monde entier, forte de plus de 25 ans d’expérience en tant qu’expert maritime et chef de projet.",
     breadcrumb: "À propos",
     title: "À propos de SYMC",
     eyebrow: "À propos de SYMC",
     heroTitle: "Quelqu’un prend",
     heroTitle2: "VRAIMENT soin de votre yacht.",
     intro:
-      "SYMC a été fondée en 2020. Depuis, SYMC s’est imposée comme l’une des principales sociétés de refit, de réparation et de construction neuve de superyachts, grâce aux projets qu’elle a menés à bien et au portefeuille de superyachts qu’elle a gérés pour des armateurs du monde entier.",
+      "SYMC s’est imposée comme l’une des principales sociétés de refit, de réparation et de construction neuve de superyachts, grâce aux projets qu’elle a menés à bien et au portefeuille de superyachts qu’elle a gérés pour des armateurs du monde entier.",
     contact: "Contact",
     completedProjects: "Projets réalisés",
     expertiseEyebrow: "Plus de 25 ans",

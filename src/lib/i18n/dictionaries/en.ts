@@ -64,6 +64,11 @@ export const en = {
   home: {
     seoTitle: "SYMC YACHT – Superyacht Refit, Repair & New Build",
     heroHeading: "SYMC — Refit · Repair · New Build",
+    heroLine: "Superyacht",
+    heroWords: ["Refit", "Repair", "New Build"],
+    heroH1: "Superyacht Refit, Repair & New Build",
+    heroScroll: "Scroll",
+    marqueeLabel: "Recent refits",
     heroTitle: "There is someone who cares ABOUT your yacht.",
     heroIntro:
       "Superyacht refit, repair and new build for owners all over the world — backed by more than 25 years of experience as a marine surveyor and project manager.",
@@ -72,7 +77,7 @@ export const en = {
     aboutLabel: "About SYMC",
     aboutTitle: "Superyacht refit, repair and new build — for owners all over the world.",
     aboutIntro:
-      "Founded in 2020, SYMC has proved its standing with the projects it has finished and the superyacht portfolio it has managed. With more than 25 years of experience and expertise as a marine surveyor and project manager, SYMC is your partner for refit, repair and new build — and for classification rules, owner requirements, project management and all kinds of progress reports and documentation, wherever your yacht is.",
+      "SYMC has proved its standing with the projects it has finished and the superyacht portfolio it has managed. With more than 25 years of experience and expertise as a marine surveyor and project manager, SYMC is your partner for refit, repair and new build — and for classification rules, owner requirements, project management and all kinds of progress reports and documentation, wherever your yacht is.",
     learnMore: "Learn more about SYMC",
     features: {
       newBuild: { title: "New Build", text: "We are the shipyard: SYMC builds your new yacht, from the first steel to delivery." },
@@ -122,14 +127,14 @@ export const en = {
   about: {
     metaTitle: "About",
     metaDescription:
-      "Founded in 2020, SYMC is a superyacht refit, repair and new build company serving owners worldwide, with more than 25 years of experience as a marine surveyor and project manager.",
+      "SYMC is a superyacht refit, repair and new build company serving owners worldwide, with more than 25 years of experience as a marine surveyor and project manager.",
     breadcrumb: "About",
     title: "About SYMC",
     eyebrow: "About SYMC",
     heroTitle: "There is someone who",
     heroTitle2: "cares ABOUT your yacht.",
     intro:
-      "SYMC has been founded in 2020. Since then, SYMC has proved to be one of the leading superyacht refit, repair and new build companies, with the projects it has finished and the superyacht portfolio it has managed for owners all over the world.",
+      "SYMC has proved to be one of the leading superyacht refit, repair and new build companies, with the projects it has finished and the superyacht portfolio it has managed for owners all over the world.",
     contact: "Contact",
     completedProjects: "Completed Projects",
     expertiseEyebrow: "More than 25 years",

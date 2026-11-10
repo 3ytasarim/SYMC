@@ -14,7 +14,7 @@ export const settings = {
   alternateName: "SYMC YACHT",
   tagline: "There is someone who cares ABOUT your yacht.",
   description:
-    "SYMC is a superyacht refit, repair and new build company founded in 2020, serving yacht owners worldwide with refit services, new builds, yacht management and project management.",
+    "SYMC is a superyacht refit, repair and new build company serving yacht owners worldwide with refit services, new builds, yacht management and project management.",
   foundingYear: 2020,
   phone: "+90 549 301 17 03",
   email: "info@symc.com.tr",
