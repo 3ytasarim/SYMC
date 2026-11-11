@@ -36,6 +36,9 @@
   }
   body {
     @apply bg-paper text-ink font-sans antialiased;
+    /* Lato's fi/fl ligatures drop the dot of the i ("Refit" reads "Refıt"). */
+    font-variant-ligatures: no-common-ligatures;
+    font-feature-settings: "liga" 0, "clig" 0;
   }
   ::selection {
     background: var(--color-gold);
