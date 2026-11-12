@@ -40,7 +40,7 @@ function FooterLink({ href, children, external = false }: { href: string; childr
 /**
  * Four-column footer in the style of 21st.dev "Footer Column" (MVPBlocks):
  * light-grey panel with rounded top, brand column (logo, text, socials) and
- * four link columns, divider and copyright row. Light grey (#F4F4F4, the
+ * link columns, divider and copyright row. Light grey (#F4F4F4, the
  * section colour of symc.com.tr) so the original transparent logo sits on it
  * without a plate. On pages ending with the CTA band the rounded top overlaps
  * the band (globals.css).
@@ -98,12 +98,13 @@ export async function Footer({ locale }: { locale: Locale }) {
           </div>
 
           {/* Columns */}
-          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.5fr)] lg:col-span-2">
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-[repeat(2,minmax(0,1fr))_minmax(0,1.5fr)] lg:col-span-2">
             <Column id="footer-about" title={t.aboutColumn}>
               <FooterLink href={routes.home}>{dict.nav.home}</FooterLink>
               <FooterLink href={routes.about}>{t.aboutUs}</FooterLink>
               <FooterLink href={routes.projects}>{t.completedProjects}</FooterLink>
               {hasNews ? <FooterLink href={routes.news}>{dict.nav.news}</FooterLink> : null}
+              <FooterLink href={routes.contact}>{dict.nav.contact}</FooterLink>
             </Column>
 
             <Column id="footer-services" title={t.ourServices}>
@@ -112,16 +113,6 @@ export async function Footer({ locale }: { locale: Locale }) {
                   {svc.title}
                 </FooterLink>
               ))}
-            </Column>
-
-            <Column id="footer-help" title={t.helpfulLinks}>
-              <FooterLink href={routes.services}>{t.allServices}</FooterLink>
-              <FooterLink href={routes.contact}>{dict.nav.contact}</FooterLink>
-              {s.googleMapsUrl ? (
-                <FooterLink href={s.googleMapsUrl} external>
-                  {t.directions}
-                </FooterLink>
-              ) : null}
             </Column>
 
             <div className="text-center sm:text-left">
@@ -147,7 +138,13 @@ export async function Footer({ locale }: { locale: Locale }) {
                   {address ? (
                     <li className="flex items-start justify-center gap-2 sm:justify-start">
                       <MapPin aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" />
-                      <span className="leading-relaxed">{address}</span>
+                      {s.googleMapsUrl ? (
+                        <a href={s.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="leading-relaxed transition-colors hover:text-gold-ink">
+                          {address}
+                        </a>
+                      ) : (
+                        <span className="leading-relaxed">{address}</span>
+                      )}
                     </li>
                   ) : null}
                   {s.openingHours ? (
