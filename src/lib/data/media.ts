@@ -1,4 +1,6 @@
 import type { Media } from "@/generated/prisma";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { localize } from "@/lib/i18n/content";
 import { mediaUrl } from "@/lib/storage/paths";
 
 export type SiteImage = {
@@ -11,16 +13,18 @@ export type SiteImage = {
   caption: string;
 };
 
-export function toSiteImage(media: Media | null | undefined, fallbackAlt = ""): SiteImage | null {
+/** Alt text and caption are given in the visitor's language (English fallback). */
+export function toSiteImage(media: Media | null | undefined, fallbackAlt = "", locale: Locale = DEFAULT_LOCALE): SiteImage | null {
   if (!media) return null;
+  const { alt, caption } = localize({ alt: media.alt, caption: media.caption }, media.translations, locale, ["alt", "caption"] as const);
   return {
     id: media.id,
     url: mediaUrl(media.storageKey),
     width: media.width,
     height: media.height,
     mimeType: media.mimeType,
-    alt: media.alt || fallbackAlt,
-    caption: media.caption,
+    alt: alt || fallbackAlt,
+    caption,
   };
 }
 

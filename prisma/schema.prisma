@@ -80,6 +80,8 @@ model Media {
   sizeBytes  Int
   alt        String   @default("")
   caption    String   @default("")
+  /// FR/RU translations of alt and caption: { "fr": { "alt": "…", "caption": "…" }, "ru": { ... } }. English = base columns.
+  translations Json   @default("{}")
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 

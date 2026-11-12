@@ -32,7 +32,12 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
-    scroll-padding-top: 7rem;
+    scroll-padding-top: 9rem;
+  }
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 14rem;
+    }
   }
   body {
     @apply bg-paper text-ink font-sans antialiased;
@@ -330,6 +335,13 @@ main:has(> [data-cta-band]:last-child) + .site-footer {
   .btn-shine:hover::after { transform: translateX(120%); }
   .marquee-track { animation: symc-marquee var(--marquee-duration, 40s) linear infinite; }
   .marquee:hover .marquee-track { animation-play-state: paused; }
+}
+
+/* Hero waves (layered, drifting): each layer is two identical periods wide and
+   slides by one period, so the loop is seamless. */
+@keyframes symc-wave { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-wave { animation: symc-wave var(--wave-duration, 20s) linear infinite; }
 }
 
 @keyframes symc-progress { from { width: 0; } to { width: 100%; } }

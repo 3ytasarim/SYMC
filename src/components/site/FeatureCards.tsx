@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Anchor, ArrowRight, CalendarCheck, CheckCircle2, ClipboardList, HardHat, Sailboat, Ship, Sun, UserRound, Wrench } from "lucide-react";
+import { Anchor, ArrowRight, CalendarCheck, CheckCircle2, ClipboardList, Compass, HardHat, LifeBuoy, Sailboat, ShieldCheck, Ship, Sun, UserRound, Users, Wrench } from "lucide-react";
 import { SailMark } from "./Icons";
 
 export type FeatureArtLabels = { owner: string; shipyard: string; refit: string; nextVacation: string };
@@ -8,7 +8,7 @@ export type FeatureCard = {
   title: string;
   text: string;
   href?: string;
-  art: "partner" | "refit" | "team";
+  art: "partner" | "refit" | "team" | "management";
 };
 
 /*
@@ -104,11 +104,34 @@ function TeamArt(props: { labels: FeatureArtLabels }) {
   );
 }
 
-const arts = { partner: PartnerArt, refit: RefitArt, team: TeamArt } as const;
+// Decorative only: a management "dashboard" — crew, safety, navigation, compliance — all ticked.
+function ManagementArt(props: { labels: FeatureArtLabels }) {
+  void props;
+  const rows = [Users, LifeBuoy, Compass, ShieldCheck];
+  return (
+    <div className="relative flex h-full items-end justify-center px-6">
+      <div className="w-full max-w-[15rem] space-y-2.5 rounded-t-2xl bg-white p-4 shadow-xl">
+        {rows.map((Icon, i) => (
+          <div key={i} className="flex items-center gap-3">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold/15">
+              <Icon className="h-4 w-4 text-gold-ink" />
+            </span>
+            <span className="h-2 flex-1 rounded-full bg-neutral-200">
+              <span className="block h-2 rounded-full bg-gradient-to-r from-gold to-gold-dark" style={{ width: `${[100, 85, 92, 100][i]}%` }} />
+            </span>
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-green-700" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const arts = { partner: PartnerArt, refit: RefitArt, team: TeamArt, management: ManagementArt } as const;
 
 export function FeatureCards({ cards, labels, readMore }: { cards: FeatureCard[]; labels: FeatureArtLabels; readMore: string }) {
   return (
-    <ul className="grid grid-cols-1 gap-8 md:grid-cols-3">
+    <ul className={`grid grid-cols-1 gap-8 md:grid-cols-2 ${cards.length === 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}>
       {cards.map((card) => {
         const Art = arts[card.art];
         const body = (

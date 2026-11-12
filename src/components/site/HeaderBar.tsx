@@ -122,7 +122,7 @@ export function HeaderBar({ locale, homeHref, quoteHref, navLeft, navRight, serv
       {/* Main navigation */}
       <header className={`sticky top-0 z-50 border-b border-neutral-100 bg-white transition-shadow duration-300 ${scrolled ? "shadow-md" : "shadow-sm"}`}>
         <div className="shell">
-          <div className={`flex items-center justify-between gap-4 transition-[height] duration-300 xl:gap-6 ${scrolled ? "h-20 lg:h-28" : "h-28 lg:h-36"}`}>
+          <div className={`flex items-center justify-between gap-4 h-28 xl:gap-6 lg:h-44`}>
             <nav aria-label={t.nav.main} className="hidden flex-1 lg:block">
               <ul className="flex items-center gap-5 xl:gap-8">{renderDesktop(navLeft)}</ul>
             </nav>
@@ -134,8 +134,8 @@ export function HeaderBar({ locale, homeHref, quoteHref, navLeft, navRight, serv
                 width={1200}
                 height={1075}
                 priority
-                sizes="(min-width: 1024px) 128px, 96px"
-                className={`w-auto transition-[height] duration-300 ${scrolled ? "h-[4.5rem] lg:h-24" : "h-24 lg:h-32"}`}
+                sizes="(min-width: 1024px) 180px, 108px"
+                className="h-24 w-auto lg:h-40"
               />
             </Link>
 

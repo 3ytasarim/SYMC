@@ -146,7 +146,7 @@ export default async function ServicePage({ params }: Props) {
           </div>
 
           <aside className="lg:col-span-1">
-            <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-bone shadow-sm lg:sticky lg:top-28">
+            <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-bone shadow-sm lg:sticky lg:top-60">
               <div aria-hidden="true" className="h-1.5 bg-gradient-to-r from-gold via-gold-dark to-gold" />
               <div className="p-6">
                 {svc.highlights.length ? (

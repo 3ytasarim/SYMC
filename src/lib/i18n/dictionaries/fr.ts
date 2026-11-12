@@ -54,7 +54,7 @@ export const fr: Dictionary = {
   },
   cta: {
     label: "Contactez-nous",
-    title: "Vous souhaitez travailler avec nous ?",
+    title: "Parlons de votre yacht.",
     text: "Forte de plus de 25 ans d’expérience et d’expertise en tant qu’expert maritime et chef de projet, SYMC peut être votre partenaire pour toutes les règles de classification, les exigences des armateurs et la meilleure qualité pour votre yacht existant ou votre construction neuve.",
     shortText: "Forte de plus de 25 ans d’expérience et d’expertise en tant qu’expert maritime et chef de projet, SYMC peut être votre partenaire.",
   },
@@ -92,7 +92,7 @@ export const fr: Dictionary = {
       global: "Service pour les armateurs du monde entier",
     },
     servicesLabel: "Nos services",
-    servicesTitle: "Ce que nous faisons",
+    servicesTitle: "Du refit à la construction neuve : tout ce dont votre yacht a besoin",
     serviceNumber: "Service {n}",
     contactTile: "Contact",
     viewAllServices: "Voir tous les services",
@@ -101,7 +101,7 @@ export const fr: Dictionary = {
     projectsSubtitle: "Projets de construction neuve et de refit réalisés, contrôlés et gérés par SYMC.",
     viewAllProjects: "Voir tous les projets",
     approachLabel: "Pourquoi SYMC",
-    approachTitle: "Quelqu’un prend VRAIMENT soin de votre yacht.",
+    approachTitle: "Pourquoi les armateurs choisissent SYMC",
     approach: {
       budget: {
         title: "Le bon budget, la bonne qualité",
@@ -135,18 +135,18 @@ export const fr: Dictionary = {
     contact: "Contact",
     completedProjects: "Projets réalisés",
     expertiseEyebrow: "Plus de 25 ans",
-    expertiseTitle: "Votre partenaire de solutions",
+    expertiseTitle: "Votre partenaire de confiance",
     expertise:
       "Avec l’expérience et l’expertise de plus de 25 ans en tant qu’expert maritime et chef de projet, SYMC peut être votre partenaire pour toutes les règles de classification, les exigences des armateurs et la meilleure qualité de vos yachts existants ou de vos constructions neuves, vos activités de retrofit, le conseil en projet, la gestion de projet ainsi que tous les rapports d’avancement et la documentation.",
     steps: [
-      "Refit et retrofit",
-      "Constructions neuves et yachts existants",
+      "Refit et retrofit de yachts existants",
+      "Projets de construction neuve",
       "Règles de classification et exigences des armateurs",
       "Gestion de projet, rapports d’avancement et documentation",
     ],
     step: "Étape {n}",
-    careEyebrow: "Ce que nous faisons",
-    careTitle: "Quelqu’un prend VRAIMENT soin de votre yacht.",
+    careEyebrow: "Nos services",
+    careTitle: "Tout ce dont votre yacht a besoin, au même endroit.",
     art: { owner: "Armateur", shipyard: "Nouveau yacht", refit: "Refit", nextVacation: "Prochaines vacances" },
   },
   services: {

@@ -57,9 +57,9 @@ export const en = {
   },
   cta: {
     label: "Get in touch",
-    title: "Do you want to work with us?",
-    text: "With more than 25 years of experience and expertise as a marine surveyor and project manager, SYMC can be your solution partner for all kinds of classification rules, owner requirements and the best quality for your existing yacht or new build.",
-    shortText: "With more than 25 years of experience and expertise as a marine surveyor and project manager, SYMC can be your solution partner.",
+    title: "Let’s talk about your yacht.",
+    text: "With over 25 years of experience and expertise as a marine surveyor and project manager, SYMC can be your solution partner for all kinds of classification rules, owner requirements and the best quality for your existing yacht or new build.",
+    shortText: "With over 25 years of experience and expertise as a marine surveyor and project manager, SYMC can be your solution partner.",
   },
   home: {
     seoTitle: "SYMC YACHT – Superyacht Refit, Repair & New Build",
@@ -71,13 +71,13 @@ export const en = {
     marqueeLabel: "Recent refits",
     heroTitle: "There is someone who cares ABOUT your yacht.",
     heroIntro:
-      "Superyacht refit, repair and new build for owners all over the world — backed by more than 25 years of experience as a marine surveyor and project manager.",
+      "Superyacht refit, repair and new build for owners all over the world — backed by over 25 years of experience as a marine surveyor and project manager.",
     ourServices: "Our services",
     slides: "Highlights",
     aboutLabel: "About SYMC",
     aboutTitle: "Superyacht refit, repair and new build — for owners all over the world.",
     aboutIntro:
-      "SYMC has proved its standing with the projects it has finished and the superyacht portfolio it has managed. With more than 25 years of experience and expertise as a marine surveyor and project manager, SYMC is your partner for refit, repair and new build — and for classification rules, owner requirements, project management and all kinds of progress reports and documentation, wherever your yacht is.",
+      "SYMC has proved its standing with the projects it has finished and the superyacht portfolio it has managed. With over 25 years of experience and expertise as a marine surveyor and project manager, SYMC is your partner for refit, repair and new build — and for classification rules, owner requirements, project management and all kinds of progress reports and documentation, wherever your yacht is.",
     learnMore: "Learn more about SYMC",
     features: {
       newBuild: { title: "New Build", text: "We are the shipyard: SYMC builds your new yacht, from the first steel to delivery." },
@@ -85,8 +85,8 @@ export const en = {
         title: "Project Management and Consultancy",
         text: "SYMC’s team includes project managers and project management office managers with shipyard experience.",
       },
-      refit: { title: "Refit Services", text: "All you had to do is to plan your next vacation with your renewed boat." },
-      yachtManagement: { title: "Yacht Management", text: "Being an Owner of the yacht is completely different from managing it." },
+      refit: { title: "Refit Services", text: "All you have to do is plan your next vacation on your renewed yacht." },
+      yachtManagement: { title: "Yacht Management", text: "Owning a yacht is completely different from managing one." },
     },
     stats: {
       experience: "Years of experience",
@@ -95,7 +95,7 @@ export const en = {
       global: "Service for owners worldwide",
     },
     servicesLabel: "Our services",
-    servicesTitle: "What we do",
+    servicesTitle: "From refit to new build — everything your yacht needs",
     serviceNumber: "Service {n}",
     contactTile: "Contact",
     viewAllServices: "View all services",
@@ -104,7 +104,7 @@ export const en = {
     projectsSubtitle: "New construction and refit projects carried out, controlled and managed by SYMC.",
     viewAllProjects: "View all projects",
     approachLabel: "Why SYMC",
-    approachTitle: "There is someone who cares ABOUT your yacht.",
+    approachTitle: "Why yacht owners choose SYMC",
     approach: {
       budget: {
         title: "Right budget, right quality",
@@ -127,7 +127,7 @@ export const en = {
   about: {
     metaTitle: "About",
     metaDescription:
-      "SYMC is a superyacht refit, repair and new build company serving owners worldwide, with more than 25 years of experience as a marine surveyor and project manager.",
+      "SYMC is a superyacht refit, repair and new build company serving owners worldwide, with over 25 years of experience as a marine surveyor and project manager.",
     breadcrumb: "About",
     title: "About SYMC",
     eyebrow: "About SYMC",
@@ -137,19 +137,19 @@ export const en = {
       "SYMC has proved to be one of the leading superyacht refit, repair and new build companies, with the projects it has finished and the superyacht portfolio it has managed for owners all over the world.",
     contact: "Contact",
     completedProjects: "Completed Projects",
-    expertiseEyebrow: "More than 25 years",
+    expertiseEyebrow: "Over 25 years",
     expertiseTitle: "Your solution partner",
     expertise:
-      "With experience and the expertise that SYMC has more than 25 years as a marine surveyor and project manager, SYMC can be your solution partner regarding all kind’s classification rules, owner requirements, and the best quality of your existing yachts or new building activities, retrofit activities, project consultancy, project management activities and all kind of progress reports and documentation.",
+      "With over 25 years of experience and expertise as a marine surveyor and project manager, SYMC can be your solution partner for all kinds of classification rules, owner requirements and the best quality for your existing yacht or new build — covering refit and retrofit work, new build projects, project consultancy, project management, and all kinds of progress reports and documentation.",
     steps: [
-      "Refit and retrofit activities",
-      "New building activities and existing yachts",
+      "Refit and retrofit of existing yachts",
+      "New build projects",
       "Classification rules and owner requirements",
       "Project management, progress reports and documentation",
     ],
     step: "Step {n}",
-    careEyebrow: "What we do",
-    careTitle: "There is someone who cares ABOUT your yacht.",
+    careEyebrow: "Our services",
+    careTitle: "Everything your yacht needs, in one place.",
     art: { owner: "Owner", shipyard: "New yacht", refit: "Refit", nextVacation: "Next vacation" },
   },
   services: {

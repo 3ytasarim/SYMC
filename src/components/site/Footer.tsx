@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { formatAddress, getSiteSettings, telHref } from "@/lib/data/settings";
+import { hasPublishedPosts } from "@/lib/data/posts";
 import { getPublishedServices } from "@/lib/data/services";
 import type { Locale } from "@/lib/i18n/config";
 import { fill, getDictionary } from "@/lib/i18n/dictionary";
@@ -45,7 +46,7 @@ function FooterLink({ href, children, external = false }: { href: string; childr
  * the band (globals.css).
  */
 export async function Footer({ locale }: { locale: Locale }) {
-  const [s, services] = await Promise.all([getSiteSettings(locale), getPublishedServices(locale)]);
+  const [s, services, hasNews] = await Promise.all([getSiteSettings(locale), getPublishedServices(locale), hasPublishedPosts()]);
   const dict = getDictionary(locale);
   const t = dict.footer;
   const routes = routesFor(locale);
@@ -102,7 +103,7 @@ export async function Footer({ locale }: { locale: Locale }) {
               <FooterLink href={routes.home}>{dict.nav.home}</FooterLink>
               <FooterLink href={routes.about}>{t.aboutUs}</FooterLink>
               <FooterLink href={routes.projects}>{t.completedProjects}</FooterLink>
-              <FooterLink href={routes.news}>{dict.nav.news}</FooterLink>
+              {hasNews ? <FooterLink href={routes.news}>{dict.nav.news}</FooterLink> : null}
             </Column>
 
             <Column id="footer-services" title={t.ourServices}>

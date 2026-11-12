@@ -60,11 +60,11 @@ export const getSiteSettings = cache(async (locale: Locale = DEFAULT_LOCALE): Pr
   void translations;
   return {
     ...s,
-    logo: toSiteImage(s.logo, s.companyName),
-    logoLight: toSiteImage(s.logoLight, s.companyName),
-    logoDark: toSiteImage(s.logoDark, s.companyName),
-    homeHeroImage: toSiteImage(s.homeHeroImage),
-    defaultOgImage: toSiteImage(s.defaultOgImage),
+    logo: toSiteImage(s.logo, s.companyName, locale),
+    logoLight: toSiteImage(s.logoLight, s.companyName, locale),
+    logoDark: toSiteImage(s.logoDark, s.companyName, locale),
+    homeHeroImage: toSiteImage(s.homeHeroImage, "", locale),
+    defaultOgImage: toSiteImage(s.defaultOgImage, "", locale),
   };
 });
 

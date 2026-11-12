@@ -26,7 +26,7 @@ const ABOUT_UPDATED = new Date("2022-08-18T22:16:53+03:00");
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await localeFrom(params);
   const t = getDictionary(locale).about;
-  return buildMetadata({ title: t.metaTitle, description: t.metaDescription, path: routes.about, locale, image: await getImageByKey(SHARE_IMAGE_KEY) });
+  return buildMetadata({ title: t.metaTitle, description: t.metaDescription, path: routes.about, locale, image: await getImageByKey(SHARE_IMAGE_KEY, locale) });
 }
 
 export default async function AboutPage({ params }: Props) {
@@ -55,9 +55,15 @@ export default async function AboutPage({ params }: Props) {
 
   const f = dict.home.features;
   const cards: FeatureCard[] = [
-    // Refit first (the core business), then new build, project management last.
+    // Same order as the services: refit first (the core business), then new build,
+    // yacht management, project management last.
     { art: "refit", ...f.refit, href: has("retrofit-refit-services") ? r.service("retrofit-refit-services") : undefined },
     { art: "partner", ...f.newBuild, href: has("new-construction") ? r.service("new-construction") : undefined },
+    {
+      art: "management",
+      ...f.yachtManagement,
+      href: has("yacht-management-service") ? r.service("yacht-management-service") : undefined,
+    },
     {
       art: "team",
       ...f.projectManagement,

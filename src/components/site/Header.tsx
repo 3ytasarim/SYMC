@@ -1,3 +1,4 @@
+import { hasPublishedPosts } from "@/lib/data/posts";
 import { getPublishedServices } from "@/lib/data/services";
 import { getSiteSettings, telHref } from "@/lib/data/settings";
 import type { Locale } from "@/lib/i18n/config";
@@ -6,7 +7,7 @@ import { routesFor } from "@/lib/seo/site";
 import { HeaderBar, type NavItem, type Social } from "./HeaderBar";
 
 export async function Header({ locale }: { locale: Locale }) {
-  const [s, services] = await Promise.all([getSiteSettings(locale), getPublishedServices(locale)]);
+  const [s, services, hasNews] = await Promise.all([getSiteSettings(locale), getPublishedServices(locale), hasPublishedPosts()]);
   const t = getDictionary(locale).nav;
   const r = routesFor(locale);
   const navLeft: NavItem[] = [
@@ -15,7 +16,8 @@ export async function Header({ locale }: { locale: Locale }) {
     { label: t.projects, href: r.projects },
   ];
   const navRight: NavItem[] = [
-    { label: t.news, href: r.news },
+    // News only once an article is published (an empty listing looks unfinished).
+    ...(hasNews ? [{ label: t.news, href: r.news }] : []),
     { label: t.contact, href: r.contact },
   ];
   // Services in their admin sort order (refit first, project management last).

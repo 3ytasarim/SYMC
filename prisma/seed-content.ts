@@ -47,7 +47,7 @@ export const projectCategories = [
     name: "New Build",
     sortOrder: 1,
     description:
-      "Building a superyacht is a long journey for all the parties included. Building a good yacht requires experience, good engineering, eye for detail, budget and people management skills, but above all a passion for yacht building.",
+      "Building a superyacht is a long journey for all the parties involved. Building a good yacht requires experience, good engineering, an eye for detail, budget and people management skills, but above all a passion for yacht building.",
   },
   {
     slug: "refit",
@@ -81,9 +81,9 @@ export const services: SeedService[] = [
     sortOrder: 2,
     featured: true,
     shortDescription:
-      "We are the shipyard: SYMC builds your new yacht. Building a good yacht requires experience, good engineering, eye for detail, budget and people management skills, but above all a passion for yacht building.",
+      "We are the shipyard: SYMC builds your new yacht. Building a good yacht requires experience, good engineering, an eye for detail, budget and people management skills, but above all a passion for yacht building.",
     content:
-      "<p>We are the shipyard: SYMC builds new superyachts for owners from all over the world.</p><p>Building a superyacht is a long journey for all the parties included. Building a good yacht requires experience, good engineering, eye for detail, budget and people management skills, but above all a passion for yacht building.</p><p>At SYMC, we are engineers who share the excitement of building a good yacht with the boat owner, and we combine all of our experience and good engineering with that excitement to make the owner’s needs and wishes come true.</p>",
+      "<p>We are the shipyard: SYMC builds new superyachts for owners from all over the world.</p><p>Building a superyacht is a long journey for all the parties involved. Building a good yacht requires experience, good engineering, an eye for detail, budget and people management skills, but above all a passion for yacht building.</p><p>At SYMC, we are engineers who share the excitement of building a good yacht with the owner, and we combine all of our experience and good engineering with that excitement to make the owner’s needs and wishes come true.</p>",
     highlights: [],
     seoTitle: "Superyacht New Build",
     seoDescription:
@@ -106,7 +106,7 @@ export const services: SeedService[] = [
     shortDescription:
       "SYMC’s team includes project managers and project management office managers with shipyard experience. When it comes to managing a project with the right budget, right quality, right equipment choices and right cash flow, you are at the right place.",
     content:
-      "<p>SYMC’s team includes project managers and project management office managers with shipyard experience. Because of that, when it comes to managing a project with the right budget, right quality, right equipment choices and right cash flow, you are at the right place.</p><h2>New Build Management</h2><p>With our years of experience as a project manager and marine surveyor, SYMC is the right choice to manage your new build projects. While you are waiting for your new boat, SYMC will manage and check everything during the construction, outfitting and finalising phases. At the end of the day, you will have one state-of-the-art beauty with all your desires fitted in. SYMC will be the trusted partner and representative between you and the shipyard.</p><p>We closely supervise your newbuilding project in respect of its conformity to the Building Technical Specifications and the approved drawings, production progress, production quality, ship performance, compliance with rules, regulations, codes and conventions, actual completion status, reasons for delay, findings and rectification actions.</p><p>Any outstanding issues that may adversely affect the building schedule are immediately brought to the attention of the owners and the Project Manager.</p>",
+      "<p>SYMC’s team includes project managers and project management office managers with shipyard experience. Because of that, when it comes to managing a project with the right budget, right quality, right equipment choices and right cash flow, you are at the right place.</p><h2>New Build Management</h2><p>With our years of experience as project managers and marine surveyors, SYMC is the right choice to manage your new build projects. While you are waiting for your new yacht, SYMC will manage and check everything during the construction, outfitting and finishing phases. At the end of the day, you will have a state-of-the-art yacht with everything you wished for. SYMC will be your trusted partner and representative throughout the build.</p><p>We closely supervise your new build project in respect of its conformity to the Building Technical Specifications and the approved drawings, production progress, production quality, ship performance, compliance with rules, regulations, codes and conventions, actual completion status, reasons for delay, and findings and rectification actions.</p><p>Any outstanding issues that may adversely affect the building schedule are immediately brought to the attention of the owners and the Project Manager.</p>",
     highlights: [
       "Conformity to the Building Technical Specifications and approved drawings",
       "Production progress",
@@ -136,7 +136,7 @@ export const services: SeedService[] = [
     shortDescription:
       "SYMC works with the biggest solution partners of the yacht building industry. That’s why, when your yacht needs care, we can offer you the best work quality at the right time — wherever your yacht is.",
     content:
-      "<p>SYMC works with the biggest solution partners of the yacht building industry. That’s why, when your beauty needs care, we can offer you the best work quality at the right time — wherever in the world your yacht is. All you have to do is plan your next vacation with your renewed boat.</p><p>SYMC is able to satisfy every request, guaranteeing a complete service — timeliness and precision for any problem with your yacht.</p><p>Professionalism, dedication and passion are the prerequisites for being part of the SYMC family; whether maintenance, service or refit, we are available 24/7.</p>",
+      "<p>SYMC works with the biggest solution partners of the yacht building industry. That’s why, when your yacht needs care, we can offer you the best work quality at the right time — wherever in the world your yacht is. All you have to do is plan your next vacation on your renewed yacht.</p><p>SYMC can meet every request and guarantees a complete service, with timeliness and precision for any problem with your yacht.</p><p>Professionalism, dedication and passion are the prerequisites for being part of the SYMC family; whether maintenance, service or refit, we are available 24/7.</p>",
     highlights: [],
     seoTitle: "Yacht Refit Services",
     seoDescription:
@@ -158,9 +158,9 @@ export const services: SeedService[] = [
     sortOrder: 3,
     featured: true,
     shortDescription:
-      "Being the owner of a yacht is completely different from managing it. Every yacht is one of a kind — and needs special care from professionals who understand all aspects of the yacht and its crew.",
+      "Owning a yacht is completely different from managing one. Every yacht is one of a kind — and needs special care from professionals who understand all aspects of the yacht and its crew.",
     content:
-      "<p>Being an owner of a yacht is completely different from managing it. You need to understand all aspects of the yacht and crew needs, and you also need to re-discover these needs for every new yacht, because every yacht is one of a kind.</p><p>For these reasons your yacht needs special care from someone professional. As SYMC, we are at your service with our completely specialised personnel. Our complete list of services is below.</p>",
+      "<p>Owning a yacht is completely different from managing one. You need to understand all aspects of the yacht and the needs of its crew, and you need to rediscover these needs for every new yacht, because every yacht is one of a kind.</p><p>For these reasons, your yacht needs special care from professionals. At SYMC, our fully specialised team is at your service. Our complete list of services is below.</p>",
     highlights: [
       "24/7 shore-side emergency response",
       "Registration and corporate services liaison",
@@ -227,7 +227,7 @@ export const projects: SeedProject[] = [
     shortDescription:
       "The M/Y Mereley 35m new build has been completed, with all of its operations controlled by SYMC.",
     content:
-      "<p>The M/Y Mereley 35m new build has been completed, with all of its operations controlled by us.</p><p>Our teammates are experts in the works to be done, controlled and managed on the boat — from the welding process, steel and aluminium workmanship and the interior, to the technical design process, engine room equipment installation, piping, paint preparation and application control, insulation control, the application and commissioning of electrical and electronic equipment, and class and flag relations.</p>",
+      "<p>The M/Y Mereley 35m new build has been completed, with all of its operations controlled by us.</p><p>Our team members are experts in the work to be done, controlled and managed on board — from the welding process, steel and aluminium workmanship and the interior, to the technical design process, engine room equipment installation, piping, paint preparation and application control, insulation control, the application and commissioning of electrical and electronic equipment, and class and flag relations.</p>",
     scopeItems: [
       "Welding process",
       "Steel and aluminium workmanship",
@@ -265,9 +265,9 @@ export const projects: SeedProject[] = [
     location: "Türkiye",
     projectYear: null,
     shortDescription:
-      "Eight yacht hulls built in Türkiye (with installation of some equipment and painting). All controls between production and customer delivery were inspected and reported by SYMC.",
+      "Eight yacht hulls built in Türkiye, with some equipment installed and painting completed. All controls between production and customer delivery were inspected and reported by SYMC.",
     content:
-      "<p>In these projects, which were built as hulls (with installation of some equipment and painting) in Türkiye, all the controls between production and customer delivery were inspected and reported with the necessary equipment by our teammates.</p><h2>Hulls</h2><ul><li>M/Y NB 596 — 72 m, steel + aluminium</li><li>M/Y NB 597 — 100 m, steel + aluminium</li><li>M/Y NB 598 — 72 m, steel + aluminium</li><li>M/Y NB 603 — 56 m, aluminium</li><li>M/Y NB 604 — 82 m, steel + aluminium</li><li>M/Y NB 606 — 53 m, steel + aluminium</li><li>M/Y NB 607 — 53 m, steel + aluminium</li><li>M/Y NB 608 — 24 m, aluminium</li></ul>",
+      "<p>In these projects — hulls built in Türkiye, with some equipment installed and painting completed — all controls between production and customer delivery were inspected and reported by our team, using the necessary equipment.</p><h2>Hulls</h2><ul><li>M/Y NB 596 — 72 m, steel + aluminium</li><li>M/Y NB 597 — 100 m, steel + aluminium</li><li>M/Y NB 598 — 72 m, steel + aluminium</li><li>M/Y NB 603 — 56 m, aluminium</li><li>M/Y NB 604 — 82 m, steel + aluminium</li><li>M/Y NB 606 — 53 m, steel + aluminium</li><li>M/Y NB 607 — 53 m, steel + aluminium</li><li>M/Y NB 608 — 24 m, aluminium</li></ul>",
     scopeItems: [
       "Inspection of all controls between production and customer delivery",
       "Reporting with the necessary equipment",
@@ -295,7 +295,7 @@ export const projects: SeedProject[] = [
       "M/Y MMM was fully refitted by SYMC in 2024 — from a new helideck, swimming platform and wheelhouse design to upgrades for polar voyages and a 30-year Special Survey.",
     content: "",
     scopeItems: [
-      "Hull, superstructure and underwater areas painting",
+      "Painting of hull, superstructure and underwater areas",
       "New helideck design",
       "New swimming platform design",
       "New lighting design",
@@ -310,7 +310,7 @@ export const projects: SeedProject[] = [
       "All hatches replaced with class-approved types",
       "New wheelhouse design with new navigation equipment",
       "New antenna design",
-      "Upgrades for polar voyage including all safety and sailing systems",
+      "Upgrades for polar voyages, including all safety and navigation systems",
       "New rooms added (toy room & gym)",
       "All interior areas upgraded with new design and new furniture",
       "New entertainment systems for owner and guest rooms",
@@ -331,13 +331,13 @@ export const projects: SeedProject[] = [
       "All tanks sandblasted and painted with approved coating systems",
       "30-year Special Survey preparation in accordance with Flag & Class Society requirements",
       "All concrete removed from the yacht and steel structure renewed",
-      "Liferafts revised and upgraded to polar type",
+      "Liferafts serviced and upgraded to polar type",
       "Whips system installed on both sides",
       "All windows replaced with new ones",
       "All bulwark railings and teak decks renewed",
       "Propulsion system maintained and components renewed as required",
       "Stabilizer blades maintained",
-      "All drawings re-approved by Class Society",
+      "All drawings re-approved by the Class Society",
       "All purchasing operations completed",
     ],
     services: ["retrofit-refit-services"],
@@ -363,22 +363,22 @@ export const projects: SeedProject[] = [
       "M/Y Starburst III was fully refitted by SYMC in 2023, including a silicone antifouling system, new CuNiFe sea-water piping and a new lightweight survey.",
     content: "",
     scopeItems: [
-      "Underwater painting system changed to silicone antifouling system",
-      "New piping system for sea water (CuNiFe)",
+      "Underwater paint system changed to a silicone antifouling system",
+      "New CuNiFe sea-water piping system",
       "Overhaul of main engine system",
       "Overhaul of 3 gen-set systems",
       "Overhaul of all pumps",
-      "All valves changed to classed type",
+      "All valves replaced with class-approved types",
       "Replacement of exhaust pipe insulation for main engines",
       "Overhaul of hydraulic system",
       "Overhaul of all exterior tables",
-      "Galley floor changed with new system",
+      "Galley floor replaced with a new system",
       "Crew mess room upgrades",
       "ECDIS upgraded to a new paperless system",
       "All sea chest lids changed",
       "All hatches maintained",
       "Grey water tank sandblasted and painted",
-      "5-year Special Survey preparation of Flag & Class Society requirements",
+      "5-year Special Survey preparation in accordance with Flag & Class Society requirements",
       "Load line issues solved with a new lightweight survey",
     ],
     services: ["retrofit-refit-services"],
@@ -406,7 +406,7 @@ export const projects: SeedProject[] = [
       "Underwater painting",
       "Overhaul of main engine system",
       "Overhaul of gen-set",
-      "5-year Special Survey preparation of Flag & Class Society requirements",
+      "5-year Special Survey preparation in accordance with Flag & Class Society requirements",
     ],
     services: ["retrofit-refit-services"],
     seoTitle: "M/Y Ileria 50m – Refit 2022",
@@ -469,7 +469,7 @@ export const projects: SeedProject[] = [
       "Replacement of AMS",
       "Overhaul of main engine system",
       "Renewal of interior: master cabin, main saloon, galley, laundry",
-      "5-year Special Survey preparation of Flag & Class Society requirements",
+      "5-year Special Survey preparation in accordance with Flag & Class Society requirements",
       "Replacement of entertainment system",
     ],
     services: ["retrofit-refit-services", "yacht-management-service"],
@@ -499,12 +499,12 @@ export const projects: SeedProject[] = [
     scopeItems: [
       "Full hull and superstructure painting",
       "Underwater painting",
-      "New gen-set installation and piping renewed with new system",
+      "New gen-set installed and piping renewed with a new system",
       "Overhaul of main engine system",
       "Overhaul of all pumps",
       "Replacement of engine room insulation",
       "Exterior design fully upgraded with new furniture and entertainment system",
-      "5-year Special Survey preparation of Flag & Class Society requirements",
+      "5-year Special Survey preparation in accordance with Flag & Class Society requirements",
     ],
     services: ["retrofit-refit-services"],
     seoTitle: "M/Y Secret 47m – Refit 2021",
@@ -534,7 +534,7 @@ export const projects: SeedProject[] = [
       "Replacement of AMS",
       "Overhaul of main engine system",
       "Renewal of interior: master cabin, main saloon, galley, laundry",
-      "5-year Special Survey preparation of Flag & Class Society requirements",
+      "5-year Special Survey preparation in accordance with Flag & Class Society requirements",
       "Replacement of entertainment system",
     ],
     services: ["retrofit-refit-services"],
@@ -562,7 +562,7 @@ export const projects: SeedProject[] = [
     location: null,
     projectYear: null,
     shortDescription:
-      "Refit works on the Custom Line Navetta 42 “Nimir”: interior flooring, engine room hydraulics and piping, hull fibreglass, teak decking, deck doors and navigation systems.",
+      "Refit work on the Custom Line Navetta 42 “Nimir”: interior flooring, engine room hydraulics and piping, hull fibreglass, teak decking, deck doors and navigation systems.",
     content: "",
     scopeItems: [
       "Reinstatement and renewal of parquet flooring in the main salon",

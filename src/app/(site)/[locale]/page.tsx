@@ -62,7 +62,7 @@ export default async function HomePage({ params }: Props) {
   ]);
   const REFIT_ON_HOME = 6;
   const refitShown = new Set(refit.projects.slice(0, REFIT_ON_HOME).map((p) => p.slug));
-  const bentoImages = await Promise.all(Object.values(BENTO_IMAGE_KEYS).map(getImageByKey));
+  const bentoImages = await Promise.all(Object.values(BENTO_IMAGE_KEYS).map((key) => getImageByKey(key, locale)));
   const bentoImage = Object.fromEntries(Object.keys(BENTO_IMAGE_KEYS).map((k, i) => [k, bentoImages[i] ?? null]));
   // Featured projects with photography first, then the rest.
   // (refits already shown in the refit track record are skipped)
@@ -135,6 +135,7 @@ export default async function HomePage({ params }: Props) {
         line={h.heroLine}
         words={h.heroWords}
         h1={h.heroH1}
+        motto={h.heroTitle}
         text={refitService?.shortDescription ?? h.heroIntro}
         primary={{ href: refitService ? r.service(refitService.slug) : r.services, label: refitService?.title ?? t.common.discover }}
         secondary={{ href: r.contact, label: t.nav.refitQuote }}

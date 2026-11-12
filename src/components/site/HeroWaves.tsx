@@ -1,0 +1,46 @@
+/**
+ * Layered waves hanging from the top edge of the hero (as on the original
+ * symc.com.tr banner), drifting slowly. Each layer is drawn two periods wide
+ * and slides by one period, so the animation loops without a seam. Static
+ * with reduced motion. Decorative.
+ */
+
+const WIDTH = 2880; // two periods of 1440
+const HEIGHT = 120;
+
+/** A filled band from the top edge down to a periodic wave (integers only: stable server HTML). */
+function wavePath(base: number, amp: number, periods: number, phase: number, amp2 = 0) {
+  const pts: string[] = [];
+  for (let x = 0; x <= WIDTH; x += 24) {
+    const t = (x / WIDTH) * Math.PI * 2 * periods;
+    const y = base + amp * Math.sin(t + phase) + amp2 * Math.sin(2 * t + phase * 1.7);
+    pts.push(`${x},${Math.round(y)}`);
+  }
+  return `M0,0 L${pts.join(" L")} L${WIDTH},0 Z`;
+}
+
+// Back to front: deeper, translucent layers behind; the front layer is opaque.
+const LAYERS = [
+  { d: wavePath(78, 22, 2, 0.6, 8), opacity: 0.18, duration: "34s" },
+  { d: wavePath(62, 18, 2, 2.4, 6), opacity: 0.3, duration: "26s" },
+  { d: wavePath(46, 14, 4, 1.2, 4), opacity: 0.5, duration: "20s" },
+  { d: wavePath(26, 10, 2, 4.1, 4), opacity: 1, duration: "16s" },
+];
+
+export function HeroWaves({ className = "" }: { className?: string }) {
+  return (
+    <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 z-10 overflow-hidden ${className}`}>
+      {LAYERS.map((layer, i) => (
+        <svg
+          key={i}
+          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+          preserveAspectRatio="none"
+          className="hero-wave absolute left-0 top-0 h-full w-[200%]"
+          style={{ ["--wave-duration" as string]: layer.duration, animationDirection: i % 2 ? "reverse" : "normal" }}
+        >
+          <path d={layer.d} fill="currentColor" fillOpacity={layer.opacity} />
+        </svg>
+      ))}
+    </div>
+  );
+}

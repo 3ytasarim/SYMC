@@ -56,7 +56,7 @@ export const getRefitRecord = cache(async (locale: Locale = DEFAULT_LOCALE): Pro
         yachtName: p.yachtName,
         year: p.projectYear,
         length: p.length,
-        cover: toSiteImage(p.coverImage, p.title),
+        cover: toSiteImage(p.coverImage, p.title, locale),
         highlights: p.scopeItems.filter((s) => s.trim()).slice(0, 3),
       } satisfies RefitProject,
       scopeEn: row.scopeItems,

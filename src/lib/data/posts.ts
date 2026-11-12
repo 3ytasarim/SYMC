@@ -47,7 +47,7 @@ function toPostCard(row: CardRow, locale: Locale): PostCard {
     title: p.title,
     slug: p.slug,
     excerpt: p.excerpt,
-    coverImage: toSiteImage(p.coverImage, p.title),
+    coverImage: toSiteImage(p.coverImage, p.title, locale),
     category: category ? { name: category.name, slug: category.slug } : null,
     authorName: p.authorName,
     publishedAt: p.publishedAt ?? p.createdAt,
@@ -66,6 +66,9 @@ export const getPublishedPosts = cache(async (limit?: number, locale: Locale = D
   return rows.map((row) => toPostCard(row, locale));
 });
 
+/** Whether any article is published (the News link is hidden until one is). */
+export const hasPublishedPosts = cache(async (): Promise<boolean> => (await prisma.blogPost.count({ where: publishedWhere() })) > 0);
+
 export const getPostBySlug = cache(async (slug: string, locale: Locale = DEFAULT_LOCALE): Promise<PostDetail | null> => {
   const row = await prisma.blogPost.findFirst({
     where: { slug, ...publishedWhere() },
@@ -81,7 +84,7 @@ export const getPostBySlug = cache(async (slug: string, locale: Locale = DEFAULT
   return {
     ...toPostCard(row, locale),
     content: p.content,
-    ogImage: toSiteImage(p.ogImage, p.title),
+    ogImage: toSiteImage(p.ogImage, p.title, locale),
     canonicalUrl: p.canonicalUrl,
     robotsIndex: p.robotsIndex,
     seoTitle: p.seoTitle,
