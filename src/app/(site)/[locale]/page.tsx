@@ -157,6 +157,7 @@ export default async function HomePage({ params }: Props) {
         features={features}
         stats={stats}
         cta={{ href: r.about, label: h.learnMore }}
+        moreLabel={t.common.readMore}
       />
 
       {/* ── Refit track record (core business) ─────────────── */}
