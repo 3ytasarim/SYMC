@@ -26,6 +26,7 @@ export const ru: Dictionary = {
     about: "О нас",
     services: "Услуги",
     projects: "Проекты",
+    completedProjects: "Реализованные проекты",
     news: "Новости",
     contact: "Контакты",
     main: "Основное меню",

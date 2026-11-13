@@ -29,6 +29,7 @@ export const en = {
     about: "About",
     services: "Services",
     projects: "Projects",
+    completedProjects: "Completed Projects",
     news: "News",
     contact: "Contact",
     main: "Main",

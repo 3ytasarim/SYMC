@@ -17,10 +17,8 @@ type Props = {
   locale: Locale;
   homeHref: string;
   quoteHref: string;
-  navLeft: NavItem[];
-  navRight: NavItem[];
-  /** Services, always visible as an open bar under the main navigation (refit first). */
-  services: NavItem[];
+  /** One row, in the order of the original site (services included). */
+  nav: NavItem[];
   phone: { label: string; href: string } | null;
   email: string | null;
   socials: Social[];
@@ -29,7 +27,7 @@ type Props = {
 
 const socialIcon = { instagram: InstagramIcon, linkedin: LinkedinIcon, whatsapp: WhatsappIcon } as const;
 
-export function HeaderBar({ locale, homeHref, quoteHref, navLeft, navRight, services, phone, email, socials, companyName }: Props) {
+export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, socials, companyName }: Props) {
   const pathname = usePathname() || "/";
   const t = getDictionary(locale);
   const [scrolled, setScrolled] = useState(false);
@@ -53,26 +51,12 @@ export function HeaderBar({ locale, homeHref, quoteHref, navLeft, navRight, serv
   }, [open]);
 
   const isActive = (href: string) => (href === homeHref ? pathname === homeHref : pathname.startsWith(href));
-  // Slightly tighter spacing below xl so longer French/Russian labels never wrap.
-  const linkClass = (href: string) =>
-    `nav-link inline-flex items-center whitespace-nowrap py-2 text-[13px] font-semibold uppercase tracking-wide transition-colors xl:text-sm ${
-      isActive(href) ? "text-gold-ink" : "text-neutral-700 hover:text-gold-ink"
-    }`;
-
-  const renderDesktop = (items: NavItem[]) =>
-    items.map((item) => (
-      <li key={item.href}>
-        <Link href={item.href} className={linkClass(item.href)} aria-current={isActive(item.href) ? "page" : undefined}>
-          {item.label}
-        </Link>
-      </li>
-    ));
 
   return (
     <>
       {/* Top bar (gold, as on symc.com.tr) */}
       <div className="hidden bg-gold text-sm font-bold text-ink md:block">
-        <div className="shell flex items-center justify-between gap-4 py-2">
+        <div className="shell flex xl:max-w-[1400px] 2xl:max-w-[1600px] items-center justify-between gap-4 py-2">
           <div className="flex min-w-0 items-center gap-5">
             {phone ? (
               <a href={phone.href} className="flex items-center gap-1.5 transition-opacity hover:opacity-70">
@@ -121,12 +105,8 @@ export function HeaderBar({ locale, homeHref, quoteHref, navLeft, navRight, serv
 
       {/* Main navigation */}
       <header className={`sticky top-0 z-50 border-b border-neutral-100 bg-white transition-shadow duration-300 ${scrolled ? "shadow-md" : "shadow-sm"}`}>
-        <div className="shell">
-          <div className={`flex items-center justify-between gap-4 h-28 xl:gap-6 lg:h-44`}>
-            <nav aria-label={t.nav.main} className="hidden flex-1 lg:block">
-              <ul className="flex items-center gap-5 xl:gap-8">{renderDesktop(navLeft)}</ul>
-            </nav>
-
+        <div className="shell xl:max-w-[1400px] 2xl:max-w-[1600px]">
+          <div className="flex h-28 items-center justify-between gap-5 lg:h-44">
             <Link href={homeHref} className="block shrink-0" aria-label={fill(t.nav.homeLabel, { company: companyName })}>
               <Image
                 src="/brand/symc-logo.png"
@@ -139,14 +119,29 @@ export function HeaderBar({ locale, homeHref, quoteHref, navLeft, navRight, serv
               />
             </Link>
 
-            <div className="hidden flex-1 items-center justify-end gap-5 lg:flex xl:gap-8">
-              <nav aria-label={t.nav.secondary}>
-                <ul className="flex items-center gap-5 xl:gap-8">{renderDesktop(navRight)}</ul>
+            {/* Desktop: one plain row as on symc.com.tr, gold bar above the current page. */}
+            <div className="hidden min-w-0 items-center gap-5 min-[1340px]:flex">
+              <nav aria-label={t.nav.main}>
+                <ul className="flex items-center gap-x-4 2xl:gap-x-6">
+                  {nav.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        aria-current={isActive(item.href) ? "page" : undefined}
+                        className={`nav-link block whitespace-nowrap py-3 text-[14px] font-bold transition-colors min-[1700px]:text-[15px] ${
+                          isActive(item.href) ? "text-neutral-900" : "text-neutral-500 hover:text-neutral-900"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </nav>
               <LanguageSwitcher locale={locale} />
             </div>
 
-            <div className="flex items-center gap-2 lg:hidden">
+            <div className="flex items-center gap-2 min-[1340px]:hidden">
               <LanguageSwitcher locale={locale} />
               <button
                 type="button"
@@ -162,38 +157,16 @@ export function HeaderBar({ locale, homeHref, quoteHref, navLeft, navRight, serv
           </div>
         </div>
 
-        {/* Services — always open (desktop). */}
-        {services.length ? (
-          <nav aria-label={t.nav.services} className="hidden border-t border-neutral-100 bg-bone lg:block">
-            <ul className="shell flex items-center justify-center gap-1 py-1.5 xl:gap-2">
-              {services.map((svc, i) => (
-                <li key={svc.href} className="flex items-center">
-                  {i > 0 ? <span aria-hidden="true" className="mx-2 h-1 w-1 rounded-full bg-gold xl:mx-3" /> : null}
-                  <Link
-                    href={svc.href}
-                    aria-current={pathname.startsWith(svc.href) ? "page" : undefined}
-                    className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-bold uppercase tracking-wide transition-colors ${
-                      pathname.startsWith(svc.href) ? "bg-gold text-ink" : "text-neutral-700 hover:bg-white hover:text-gold-ink"
-                    }`}
-                  >
-                    {svc.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ) : null}
-
         {/* Mobile navigation: rendered in the server HTML (real links), revealed by the button. */}
-        <div id={panelId} hidden={!open} className="border-t border-neutral-100 bg-white shadow-lg lg:hidden">
+        <div id={panelId} hidden={!open} className="border-t border-neutral-100 bg-white shadow-lg min-[1340px]:hidden">
           <nav aria-label={t.nav.mobile} className="shell max-h-[calc(100svh-6rem)] overflow-y-auto py-4">
             <ul className="space-y-1">
-              {[...navLeft, ...navRight].map((item) => (
+              {nav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className={`block rounded-md px-3 py-3 text-sm font-semibold uppercase tracking-wide transition-colors ${
+                    className={`block rounded-md px-3 py-3 text-[15px] font-bold transition-colors ${
                       isActive(item.href) ? "bg-gold-50 text-gold-ink" : "text-neutral-700 hover:bg-gold-50 hover:text-gold-ink"
                     }`}
                   >
@@ -202,26 +175,6 @@ export function HeaderBar({ locale, homeHref, quoteHref, navLeft, navRight, serv
                 </li>
               ))}
             </ul>
-            {services.length ? (
-              <div className="mt-4 border-t border-neutral-100 pt-4">
-                <p className="mb-2 px-1 text-xs font-bold uppercase tracking-widest text-neutral-500">{t.nav.services}</p>
-                <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
-                  {services.map((svc) => (
-                    <li key={svc.href}>
-                      <Link
-                        href={svc.href}
-                        className={`flex items-center gap-2 rounded-md px-3 py-2.5 text-sm font-semibold transition-colors ${
-                          pathname.startsWith(svc.href) ? "bg-gold-50 text-gold-ink" : "text-neutral-700 hover:bg-gold-50 hover:text-gold-ink"
-                        }`}
-                      >
-                        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
-                        {svc.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
             <Link href={quoteHref} className="btn-solid mt-4 w-full">
               {t.nav.refitQuote}
             </Link>

@@ -26,6 +26,7 @@ export const fr: Dictionary = {
     about: "À propos",
     services: "Services",
     projects: "Projets",
+    completedProjects: "Projets réalisés",
     news: "Actualités",
     contact: "Contact",
     main: "Principal",
