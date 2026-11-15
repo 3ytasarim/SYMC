@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { Anchor, ArrowLeft, ArrowRight, CheckCircle2, Compass, Ship, Wrench } from "lucide-react";
-import { CtaBand } from "@/components/site/CtaBand";
 import { SectionHeading } from "@/components/site/Eyebrow";
 import { Gallery } from "@/components/site/Gallery";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -250,7 +249,6 @@ export default async function ProjectPage({ params }: Props) {
         </section>
       ) : null}
 
-      <CtaBand locale={locale} phone={s.phone} />
     </>
   );
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { CtaBand } from "@/components/site/CtaBand";
 import { EditorialHero } from "@/components/site/EditorialHero";
 import { FeatureCards, type FeatureCard } from "@/components/site/FeatureCards";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -108,7 +107,6 @@ export default async function AboutPage({ params }: Props) {
         </div>
       </section>
 
-      <CtaBand locale={locale} phone={s.phone} />
     </>
   );
 }

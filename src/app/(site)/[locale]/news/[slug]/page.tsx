@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
-import { CtaBand } from "@/components/site/CtaBand";
 import { ArrowLeft, ArrowRight, Calendar, User } from "lucide-react";
 import { NewsCard } from "@/components/site/Cards";
 import { SectionHeading } from "@/components/site/Eyebrow";
@@ -196,7 +195,6 @@ export default async function ArticlePage({ params }: Props) {
         </section>
       ) : null}
 
-      <CtaBand locale={locale} phone={s.phone} />
     </>
   );
 }

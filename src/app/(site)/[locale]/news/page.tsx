@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NewsCard } from "@/components/site/Cards";
-import { CtaBand } from "@/components/site/CtaBand";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
 import { getPublishedPosts } from "@/lib/data/posts";
@@ -97,7 +96,6 @@ export default async function NewsPage({ params }: Props) {
           )}
         </div>
       </section>
-      <CtaBand locale={locale} phone={s.phone} />
     </>
   );
 }

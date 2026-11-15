@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Ship, Wrench } from "lucide-react";
-import { CtaBand } from "@/components/site/CtaBand";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
 import { ProjectTabs } from "@/components/site/ProjectTabs";
@@ -56,7 +54,6 @@ export default async function ProjectsPage({ params }: Props) {
     mainEntityId: ids.entity(absoluteUrl(r.projects), "itemlist"),
     locale,
   });
-  const categoryIcon = (slug: string) => (/new|construction|build/.test(slug) ? Ship : Wrench);
 
   return (
     <>
@@ -83,28 +80,6 @@ export default async function ProjectsPage({ params }: Props) {
         </div>
       </section>
 
-      {categories.some((c) => c.description) ? (
-        <section className="bg-bone py-16 md:py-20" aria-label={t.typesLabel}>
-          <ul className="shell grid grid-cols-1 gap-6 md:grid-cols-2">
-            {categories
-              .filter((c) => c.description)
-              .map((c) => {
-                const Icon = categoryIcon(c.slug);
-                return (
-                  <li key={c.slug} className="rounded-[1.75rem] border border-neutral-200 bg-white p-8 shadow-sm md:p-10" data-reveal>
-                    <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/15 text-gold-ink">
-                      <Icon className="h-6 w-6" />
-                    </span>
-                    <h2 className="mt-5 text-xl font-black text-neutral-900">{c.name}</h2>
-                    <p className="mt-3 text-sm leading-relaxed text-neutral-600">{c.description}</p>
-                  </li>
-                );
-              })}
-          </ul>
-        </section>
-      ) : null}
-
-      <CtaBand locale={locale} phone={s.phone} />
     </>
   );
 }

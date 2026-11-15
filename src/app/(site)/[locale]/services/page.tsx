@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ServiceCard } from "@/components/site/Cards";
-import { CtaBand } from "@/components/site/CtaBand";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
 import { getPublishedServices } from "@/lib/data/services";
@@ -67,7 +66,6 @@ export default async function ServicesPage({ params }: Props) {
           ))}
         </ul>
       </section>
-      <CtaBand locale={locale} phone={s.phone} />
     </>
   );
 }

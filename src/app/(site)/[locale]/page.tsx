@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
-import { Award, ClipboardCheck, ClipboardList, Clock, Coins, Compass, Globe2, Headset, Ship, Wrench } from "lucide-react";
-import { AboutShowcase, type Feature } from "@/components/site/AboutShowcase";
-import { NewsCard, ViewAll } from "@/components/site/Cards";
-import { CtaBand } from "@/components/site/CtaBand";
+import { ViewAll } from "@/components/site/Cards";
 import { SectionHeading } from "@/components/site/Eyebrow";
 import { HomeHero } from "@/components/site/HomeHero";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Marquee } from "@/components/site/Marquee";
-import { RefitRecord } from "@/components/site/RefitRecord";
-import { ProjectTile } from "@/components/site/ProjectTiles";
 import { ServicesBento, type BentoTile } from "@/components/site/ServicesBento";
 import { getImageByKey } from "@/lib/data/media-lookup";
-import { getPublishedPosts } from "@/lib/data/posts";
-import { getPublishedProjects } from "@/lib/data/projects";
 import { getRefitRecord } from "@/lib/data/refit";
 import { getPublishedServices } from "@/lib/data/services";
 import { getSiteSettings } from "@/lib/data/settings";
@@ -48,28 +41,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
+/**
+ * Homepage, kept as simple as the original symc.com.tr: hero with the motto,
+ * the completed-projects ticker, then the services as photo cards (the last
+ * one is the "work with us" call to action).
+ */
 export default async function HomePage({ params }: Props) {
   const locale = await localeFrom(params);
   const t = getDictionary(locale);
   const h = t.home;
   const r = routesFor(locale);
-  const [s, services, projects, posts, refit] = await Promise.all([
-    getSiteSettings(locale),
-    getPublishedServices(locale),
-    getPublishedProjects(locale),
-    getPublishedPosts(3, locale),
-    getRefitRecord(locale),
-  ]);
-  const REFIT_ON_HOME = 6;
-  const refitShown = new Set(refit.projects.slice(0, REFIT_ON_HOME).map((p) => p.slug));
+  const [s, services, refit] = await Promise.all([getSiteSettings(locale), getPublishedServices(locale), getRefitRecord(locale)]);
   const bentoImages = await Promise.all(Object.values(BENTO_IMAGE_KEYS).map((key) => getImageByKey(key, locale)));
   const bentoImage = Object.fromEntries(Object.keys(BENTO_IMAGE_KEYS).map((k, i) => [k, bentoImages[i] ?? null]));
-  // Featured projects with photography first, then the rest.
-  // (refits already shown in the refit track record are skipped)
-  const rest = projects.filter((p) => !refitShown.has(p.slug));
-  const homeProjects = [...rest.filter((p) => p.featured && p.coverImage), ...rest.filter((p) => !(p.featured && p.coverImage))].slice(0, 3);
 
-  // Bento: the four services (client-supplied photographs, falling back to each
+  // The four services (client-supplied photographs, falling back to each
   // service's hero image) followed by the "work with us" call to action.
   const bentoTiles: BentoTile[] = [
     ...services.map((svc, i) => ({
@@ -91,29 +77,6 @@ export default async function HomePage({ params }: Props) {
 
   // Hero: one photograph (the original homepage yacht) carrying the refit message.
   const refitService = services.find((svc) => svc.slug === "retrofit-refit-services");
-
-  const stats = [
-    { Icon: Award, value: "25+", label: h.stats.experience },
-    { Icon: Clock, value: "24/7", label: h.stats.availability },
-    { Icon: Globe2, value: h.stats.globalValue, label: h.stats.global },
-  ];
-
-  // Service points, refit first (the core business), project management last.
-  const f = h.features;
-  const features: Feature[] = [
-    { ...f.refit, Icon: Wrench, slug: "retrofit-refit-services" },
-    { ...f.newBuild, Icon: Ship, slug: "new-construction" },
-    { ...f.yachtManagement, Icon: Compass, slug: "yacht-management-service" },
-    { ...f.projectManagement, Icon: ClipboardList, slug: "project-management-and-consultancy" },
-  ]
-    .filter((x) => services.some((svc) => svc.slug === x.slug))
-    .map(({ slug, ...x }) => ({ ...x, href: r.service(slug) }));
-
-  const approach = [
-    { Icon: Coins, ...h.approach.budget },
-    { Icon: ClipboardCheck, ...h.approach.supervision },
-    { Icon: Headset, ...h.approach.available },
-  ];
 
   const jsonLd = await pageGraph(s, {
     path: r.home,
@@ -140,7 +103,7 @@ export default async function HomePage({ params }: Props) {
         primary={{ href: refitService ? r.service(refitService.slug) : r.services, label: refitService?.title ?? t.common.discover }}
         secondary={{ href: r.contact, label: t.nav.refitQuote }}
         scrollLabel={h.heroScroll}
-        scrollTo="#about-title"
+        scrollTo="#services"
       />
 
       <Marquee
@@ -148,91 +111,13 @@ export default async function HomePage({ params }: Props) {
         items={refit.projects.map((p) => ({ label: p.year ? `${p.title} · ${p.year}` : p.title, href: r.project(p.slug) }))}
       />
 
-      {/* ── About (with stats, Greek Harmony pattern) ────────── */}
-      <AboutShowcase
-        id="about-title"
-        label={h.aboutLabel}
-        title={h.aboutTitle}
-        intro={h.aboutIntro}
-        features={features}
-        stats={stats}
-        cta={{ href: r.about, label: h.learnMore }}
-        moreLabel={t.common.readMore}
-      />
-
-      {/* ── Refit track record (core business) ─────────────── */}
-      <RefitRecord record={refit} locale={locale} limit={REFIT_ON_HOME} />
-
-      {/* ── Services ─────────────────────────────────────────── */}
       <section id="services" className="bg-bone py-20" aria-labelledby="services-title">
         <div className="shell">
           <SectionHeading id="services-title" label={h.servicesLabel} title={h.servicesTitle} />
           <ServicesBento tiles={bentoTiles} locale={locale} />
-          <ViewAll href={r.services}>{h.viewAllServices}</ViewAll>
+          <ViewAll href={r.projects}>{h.viewAllProjects}</ViewAll>
         </div>
       </section>
-
-      {/* ── Projects ─────────────────────────────────────────── */}
-      {homeProjects.length ? (
-        <section className="bg-white py-20" aria-labelledby="projects-title">
-          <div className="shell">
-            <SectionHeading id="projects-title" label={h.projectsLabel} title={h.projectsTitle} subtitle={h.projectsSubtitle} />
-            <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {homeProjects.map((p) => (
-                <li key={p.id} data-reveal>
-                  <ProjectTile project={p} locale={locale} />
-                </li>
-              ))}
-            </ul>
-            <ViewAll href={r.projects}>{h.viewAllProjects}</ViewAll>
-          </div>
-        </section>
-      ) : null}
-
-      {/* ── Approach ─────────────────────────────────────────── */}
-      <section className="bg-bone py-20" aria-labelledby="approach-title">
-        <div className="shell">
-          <SectionHeading id="approach-title" label={h.approachLabel} title={h.approachTitle} />
-          <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {approach.map(({ Icon, title, text }) => (
-              <li key={title} className="rounded-lg border border-neutral-100 bg-white p-8 shadow-sm transition-shadow hover:shadow-lg" data-reveal data-spotlight>
-                <div aria-hidden="true" className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-gold/10">
-                  <Icon className="h-6 w-6 text-gold-ink" />
-                </div>
-                <h3 className="mb-3 text-lg font-bold text-neutral-900">{title}</h3>
-                <p className="text-sm leading-relaxed text-neutral-600">{text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ── Latest news (only when articles exist) ───────────── */}
-      {posts.length ? (
-        <section className="bg-white py-20" aria-labelledby="news-title">
-          <div className="shell">
-            <SectionHeading id="news-title" label={h.newsLabel} title={h.newsTitle} subtitle={h.newsSubtitle} />
-            <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {posts.map((post) => (
-                <li key={post.id}>
-                  <NewsCard
-                    locale={locale}
-                    href={r.post(post.slug)}
-                    title={post.title}
-                    excerpt={post.excerpt}
-                    image={post.coverImage}
-                    date={post.publishedAt}
-                    category={post.category?.name}
-                  />
-                </li>
-              ))}
-            </ul>
-            <ViewAll href={r.news}>{h.viewAllNews}</ViewAll>
-          </div>
-        </section>
-      ) : null}
-
-      <CtaBand locale={locale} phone={s.phone} />
     </>
   );
 }
