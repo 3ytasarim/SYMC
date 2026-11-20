@@ -9,7 +9,7 @@ import { MediaText } from "@/components/site/MediaText";
 import { RichText } from "@/components/site/RichText";
 import { SimpleBanner } from "@/components/site/SimpleBanner";
 import { getImageByKey } from "@/lib/data/media-lookup";
-import { PAGE_BANNER_KEY } from "@/lib/data/page-images";
+import { PAGE_BANNER_KEY, SERVICE_CONTENT_KEYS } from "@/lib/data/page-images";
 import { findRedirect } from "@/lib/data/redirects";
 import { getPublishedServices, getServiceBySlug } from "@/lib/data/services";
 import { getSiteSettings, telHref } from "@/lib/data/settings";
@@ -88,9 +88,10 @@ export default async function ServicePage({ params }: Props) {
     { name: svc.title, path },
   ];
   const others = allServices.filter((x) => x.slug !== svc.slug);
-  // Gallery photos in the content block; a service without a gallery shows
-  // its hero photo there instead.
-  const contentImages = svc.gallery.length ? svc.gallery.slice(0, 2) : svc.heroImage ? [svc.heroImage] : [];
+  // Content photos: the original site's own photo where one is set (page-images.ts),
+  // otherwise the gallery, otherwise the hero photo.
+  const ownImages = (await Promise.all((SERVICE_CONTENT_KEYS[svc.slug] ?? []).map((key) => getImageByKey(key, locale)))).filter((x) => x !== null);
+  const contentImages = ownImages.length ? ownImages : svc.gallery.length ? svc.gallery.slice(0, 2) : svc.heroImage ? [svc.heroImage] : [];
   const bannerImage = OWN_HERO_BANNER.has(svc.slug) ? svc.heroImage : await getImageByKey(PAGE_BANNER_KEY, locale);
 
   const jsonLd = await pageGraph(s, {
