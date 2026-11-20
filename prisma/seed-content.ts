@@ -83,7 +83,7 @@ export const services: SeedService[] = [
     shortDescription:
       "We are the shipyard: SYMC builds your new yacht. Building a good yacht requires experience, good engineering, an eye for detail, budget and people management skills, but above all a passion for yacht building.",
     content:
-      "<p>We are the shipyard: SYMC builds new superyachts for owners from all over the world.</p><p>Building a superyacht is a long journey for all the parties involved. Building a good yacht requires experience, good engineering, an eye for detail, budget and people management skills, but above all a passion for yacht building.</p><p>At SYMC, we are engineers who share the excitement of building a good yacht with the owner, and we combine all of our experience and good engineering with that excitement to make the owner’s needs and wishes come true.</p>",
+      "<p>Building a superyacht is a long journey for all the parties involved. Building a good yacht requires experience, good engineering, an eye for detail, budget and people management skills, but above all a passion for yacht building.</p><p>At SYMC, we are engineers who share the excitement of building a good yacht with the boat owner, and we combine all of our experience and good engineering with that excitement to make the owner’s needs and wishes come true.</p>",
     highlights: [],
     seoTitle: "Superyacht New Build",
     seoDescription:
