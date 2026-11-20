@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import type { SiteImage } from "@/lib/data/media";
+import { HeroBokeh } from "./HeroBokeh";
 import { HeroWaves } from "./HeroWaves";
 import { RotatingWord } from "./RotatingWord";
 
@@ -50,7 +51,8 @@ export function HomeHero({ image, heading, line, words, h1, motto, text, primary
           <Image src={image.url} alt={image.alt} fill sizes="100vw" quality={80} priority fetchPriority="high" className="hero-photo object-cover object-bottom" />
         ) : null}
         <div aria-hidden="true" className="absolute inset-0 hidden bg-[radial-gradient(ellipse_at_top_left,rgb(0_0_0/0.7),transparent_62%)] lg:block" />
-        <HeroWaves className="h-[clamp(36px,5.5vw,104px)] text-white lg:text-bone" />
+        <HeroBokeh />
+        <HeroWaves className="h-[clamp(36px,5.5vw,104px)] text-white" />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/40 to-transparent" />
 
         <a

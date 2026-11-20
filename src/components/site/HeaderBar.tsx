@@ -104,7 +104,7 @@ export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, soci
       </div>
 
       {/* Main navigation */}
-      <header className={`sticky top-0 z-50 border-b border-neutral-100 bg-white transition-shadow duration-300 ${scrolled ? "shadow-md" : "shadow-sm"}`}>
+      <header className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? "shadow-md" : ""}`}>
         <div className="shell xl:max-w-[1400px] 2xl:max-w-[1600px]">
           <div className="flex h-28 items-center justify-between gap-5 lg:h-44">
             <Link href={homeHref} className="block shrink-0" aria-label={fill(t.nav.homeLabel, { company: companyName })}>

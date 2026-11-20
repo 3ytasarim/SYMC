@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
-import { Anchor, ArrowLeft, CheckCircle2, ClipboardList, Compass, HardHat, type LucideIcon, Paintbrush, Phone, Ruler, Ship, Users, Wrench } from "lucide-react";
+import { CheckCircle2, Phone } from "lucide-react";
 import { ServiceCard } from "@/components/site/Cards";
 import { SectionHeading } from "@/components/site/Eyebrow";
-import { DecoratedImage } from "@/components/site/DecoratedImage";
-import { EditorialHero } from "@/components/site/EditorialHero";
 import { JsonLd } from "@/components/site/JsonLd";
+import { MediaText } from "@/components/site/MediaText";
 import { RichText } from "@/components/site/RichText";
+import { SimpleBanner } from "@/components/site/SimpleBanner";
+import { getImageByKey } from "@/lib/data/media-lookup";
+import { PAGE_BANNER_KEY } from "@/lib/data/page-images";
 import { findRedirect } from "@/lib/data/redirects";
 import { getPublishedServices, getServiceBySlug } from "@/lib/data/services";
 import { getSiteSettings, telHref } from "@/lib/data/settings";
@@ -30,14 +32,10 @@ import { SLUG_PATTERN } from "@/lib/content/slug";
 export const revalidate = 3600;
 export const dynamicParams = true;
 
-// Decorative corner icons around the service photograph.
-const ICONS: Record<string, LucideIcon[]> = {
-  "new-construction": [Ship, HardHat, Ruler, Anchor],
-  "project-management-and-consultancy": [ClipboardList, HardHat, Compass, Users],
-  "retrofit-refit-services": [Wrench, Paintbrush, Ship, Anchor],
-  "yacht-management-service": [Anchor, Compass, Users, Ship],
-};
-const serviceIcons = (slug: string) => ICONS[slug] ?? [Anchor, Ship, Compass, Wrench];
+// Refit page: photo | text | photo, as on the original site; the others: photo left, text right.
+const TRIO = new Set(["retrofit-refit-services"]);
+// New Construction keeps its own shipyard photo as page title photo (as on the original site).
+const OWN_HERO_BANNER = new Set(["new-construction"]);
 
 export async function generateStaticParams() {
   return [];
@@ -90,6 +88,10 @@ export default async function ServicePage({ params }: Props) {
     { name: svc.title, path },
   ];
   const others = allServices.filter((x) => x.slug !== svc.slug);
+  // Gallery photos in the content block; a service without a gallery shows
+  // its hero photo there instead.
+  const contentImages = svc.gallery.length ? svc.gallery.slice(0, 2) : svc.heroImage ? [svc.heroImage] : [];
+  const bannerImage = OWN_HERO_BANNER.has(svc.slug) ? svc.heroImage : await getImageByKey(PAGE_BANNER_KEY, locale);
 
   const jsonLd = await pageGraph(s, {
     path,
@@ -115,67 +117,41 @@ export default async function ServicePage({ params }: Props) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <EditorialHero
-        locale={locale}
-        eyebrow={t.detailEyebrow}
-        title={svc.title}
-        description={svc.shortDescription}
-        crumbs={crumbs}
-        primaryCta={{ href: r.contact, label: dict.common.contactUs }}
-        secondaryCta={{ href: r.services, label: dict.common.allServices }}
-        collage={false}
-      />
+      <SimpleBanner locale={locale} eyebrow={t.detailEyebrow} title={svc.title} crumbs={crumbs} image={bannerImage} />
 
       <section className="bg-white py-16 md:py-24">
-        <div className="shell grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-14">
-          <div className="min-w-0 lg:col-span-2">
-            {svc.heroImage ? <DecoratedImage image={svc.heroImage} icons={serviceIcons(svc.slug)} priority /> : null}
-            <div className={svc.heroImage ? "mt-14" : ""}>
-              <p className="eyebrow text-gold-ink">{dict.common.overview}</p>
-              <h2 className="display-3 mb-6 mt-3 text-neutral-900">{t.aboutService}</h2>
-              <RichText html={svc.content} />
+        <div className="shell">
+          <MediaText images={contentImages} variant={TRIO.has(svc.slug) ? "trio" : "split"}>
+            <p className="eyebrow text-gold-ink">{dict.common.overview}</p>
+            <h2 className="display-3 mb-6 mt-3 text-neutral-900">{t.aboutService}</h2>
+            <RichText html={svc.content} />
+            {svc.highlights.length ? (
+              <>
+                <h3 className="mb-4 mt-8 text-lg font-black text-neutral-900">{t.included}</h3>
+                <ul className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
+                  {svc.highlights.map((h) => (
+                    <li key={h} className="flex items-start gap-2.5 text-sm text-neutral-700">
+                      <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gold-ink" />
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href={r.contact} className="btn-solid">
+                {dict.common.contactUs}
+              </Link>
+              {s.phone ? (
+                <a href={telHref(s.phone)} className="btn-ghost">
+                  <Phone aria-hidden="true" className="h-4 w-4" />
+                  {s.phone}
+                </a>
+              ) : null}
             </div>
-          </div>
-
-          <aside className="lg:col-span-1">
-            <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-bone shadow-sm lg:sticky lg:top-60">
-              <div aria-hidden="true" className="h-1.5 bg-gradient-to-r from-gold via-gold-dark to-gold" />
-              <div className="p-6">
-                {svc.highlights.length ? (
-                  <>
-                    <h2 className="mb-5 border-b border-neutral-200 pb-4 text-lg font-black text-neutral-900">{t.included}</h2>
-                    <ul className="mb-6 space-y-3">
-                      {svc.highlights.map((h) => (
-                        <li key={h} className="flex items-start gap-2.5 text-sm text-neutral-700">
-                          <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gold-ink" />
-                          {h}
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                ) : null}
-                <div className={svc.highlights.length ? "border-t border-neutral-200 pt-6" : ""}>
-                  <h2 className="mb-3 text-lg font-black text-neutral-900">{t.needService}</h2>
-                  <p className="mb-6 text-sm leading-relaxed text-neutral-600">{t.needServiceText}</p>
-                  <Link href={r.contact} className="btn-solid w-full">
-                    {dict.common.contactUs}
-                  </Link>
-                  {s.phone ? (
-                    <a href={telHref(s.phone)} className="btn-ghost mt-3 w-full">
-                      <Phone aria-hidden="true" className="h-4 w-4" />
-                      {s.phone}
-                    </a>
-                  ) : null}
-                </div>
-              </div>
-            </div>
-            <Link href={r.services} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-neutral-500 transition-colors hover:text-gold-ink">
-              <ArrowLeft aria-hidden="true" className="h-4 w-4" /> {dict.common.allServices}
-            </Link>
-          </aside>
+          </MediaText>
         </div>
       </section>
-
 
       {others.length ? (
         <section className="bg-bone py-20" aria-labelledby="other-services">
@@ -183,7 +159,7 @@ export default async function ServicePage({ params }: Props) {
             <SectionHeading id="other-services" label={t.exploreLabel} title={t.otherServices} />
             <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {others.map((o) => (
-                <li key={o.slug} data-reveal>
+                <li key={o.slug}>
                   <ServiceCard locale={locale} href={r.service(o.slug)} title={o.title} summary={o.shortDescription} image={o.heroImage} imageClass="h-56" />
                 </li>
               ))}
