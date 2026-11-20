@@ -75,8 +75,6 @@ export default async function HomePage({ params }: Props) {
     },
   ];
 
-  // Hero: one photograph (the original homepage yacht) carrying the refit message.
-  const refitService = services.find((svc) => svc.slug === "retrofit-refit-services");
 
   const jsonLd = await pageGraph(s, {
     path: r.home,
@@ -94,14 +92,10 @@ export default async function HomePage({ params }: Props) {
 
       <HomeHero
         image={s.homeHeroImage}
-        heading={h.heroHeading}
-        line={h.heroLine}
-        words={h.heroWords}
         h1={h.heroH1}
         motto={h.heroTitle}
-        text={refitService?.shortDescription ?? h.heroIntro}
-        primary={{ href: refitService ? r.service(refitService.slug) : r.services, label: refitService?.title ?? t.common.discover }}
-        secondary={{ href: r.contact, label: t.nav.refitQuote }}
+        primary={{ href: r.contact, label: t.common.contactUs }}
+        secondary={{ href: "#services", label: h.servicesLabel }}
         scrollLabel={h.heroScroll}
         scrollTo="#services"
       />

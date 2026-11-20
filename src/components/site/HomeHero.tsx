@@ -4,20 +4,13 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import type { SiteImage } from "@/lib/data/media";
 import { HeroBokeh } from "./HeroBokeh";
 import { HeroWaves } from "./HeroWaves";
-import { RotatingWord } from "./RotatingWord";
 
 type Props = {
   image: SiteImage | null;
-  heading: string;
-  /** Static first line ("Superyacht") above the rotating word. */
-  line: string;
-  /** Rotating words, refit first. */
-  words: string[];
-  /** Full headline for screen readers and search engines. */
+  /** Page headline (keywords), set as a small gold line above the motto. */
   h1: string;
-  /** Company motto, shown right under the headline ("There is someone who cares ABOUT your yacht."). */
+  /** Company motto, the large statement ("There is someone who cares ABOUT your yacht."). */
   motto: string;
-  text: string;
   primary: { href: string; label: string };
   secondary: { href: string; label: string };
   scrollLabel: string;
@@ -38,19 +31,19 @@ function Motto({ text }: { text: string }) {
 }
 
 /**
- * Homepage hero: one photograph, full width, 2:1 frame anchored to the bottom
- * (only empty sky is trimmed; the whole yacht stays in view). Copy sits on the
- * photo: gold rotating word, staggered entrance, shine button and a scroll
- * cue. Layered waves drift along the top edge, as on the original site.
+ * Homepage hero, as plain as the original symc.com.tr banner: one photograph,
+ * the company name line, the motto as the only large statement and a contact
+ * button. Layered waves drift along the top edge and light dots float over
+ * the photo, as on the original site.
  */
-export function HomeHero({ image, heading, line, words, h1, motto, text, primary, secondary, scrollLabel, scrollTo }: Props) {
+export function HomeHero({ image, h1, motto, primary, secondary, scrollLabel, scrollTo }: Props) {
   return (
     <section className="on-dark relative isolate overflow-hidden bg-deep text-white" aria-labelledby="hero-title">
       <div className="relative aspect-[2/1] w-full overflow-hidden">
         {image ? (
           <Image src={image.url} alt={image.alt} fill sizes="100vw" quality={80} priority fetchPriority="high" className="hero-photo object-cover object-bottom" />
         ) : null}
-        <div aria-hidden="true" className="absolute inset-0 hidden bg-[radial-gradient(ellipse_at_top_left,rgb(0_0_0/0.7),transparent_62%)] lg:block" />
+        <div aria-hidden="true" className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(0_0_0/0.62),rgb(0_0_0/0.25)_45%,transparent_70%)] lg:block" />
         <HeroBokeh />
         <HeroWaves className="h-[clamp(36px,5.5vw,104px)] text-white" />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/40 to-transparent" />
@@ -67,45 +60,30 @@ export function HomeHero({ image, heading, line, words, h1, motto, text, primary
         </a>
       </div>
 
-      <div className="lg:absolute lg:inset-x-0 lg:top-0">
-        <div className="shell pb-12 pt-8 lg:pb-0 lg:pt-[6.5vw]">
-          <div className="max-w-2xl">
-            <p className="hero-in mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold">
-              <span aria-hidden="true" className="hero-line h-px w-10 bg-gold" />
-              {heading}
-            </p>
-            <h1 id="hero-title" className="mb-6 text-4xl font-black leading-[1.02] tracking-tight sm:text-5xl xl:text-7xl">
-              <span className="sr-only">{h1}</span>
-              <span aria-hidden="true" className="hero-in block" style={{ animationDelay: "0.1s" }}>
-                {line}
-              </span>
-              <span className="hero-in block" style={{ animationDelay: "0.22s" }}>
-                <RotatingWord words={words} wordClassName="text-shimmer-gold" />
-              </span>
+      <div className="lg:absolute lg:inset-0 lg:flex lg:items-center">
+        <div className="shell w-full pb-12 pt-8 lg:pb-0 lg:pt-[4vw]">
+          <div className="max-w-3xl">
+            <h1 id="hero-title" className="hero-in mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-gold sm:text-sm">
+              <span aria-hidden="true" className="h-px w-10 bg-gold" />
+              {h1}
             </h1>
             <p
-              className="hero-in mb-6 border-l-2 border-gold pl-4 text-xl font-bold leading-snug text-white sm:text-2xl xl:text-[1.75rem] lg:[text-shadow:0_2px_16px_rgb(0_0_0/0.55)]"
-              style={{ animationDelay: "0.32s" }}
+              className="hero-in text-4xl font-black uppercase leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl lg:[text-shadow:0_2px_24px_rgb(0_0_0/0.45)]"
+              style={{ animationDelay: "0.12s" }}
             >
               <Motto text={motto} />
             </p>
-            <p
-              className="hero-in mb-9 max-w-xl text-base leading-relaxed text-neutral-200 lg:text-lg lg:[text-shadow:0_1px_12px_rgb(0_0_0/0.6)]"
-              style={{ animationDelay: "0.42s" }}
-            >
-              {text}
-            </p>
-            <div className="hero-in flex flex-wrap items-center gap-4" style={{ animationDelay: "0.5s" }}>
+            <div className="hero-in mt-10 flex flex-wrap items-center gap-4" style={{ animationDelay: "0.24s" }}>
               <Link href={primary.href} className="btn-solid btn-shine group h-12 px-8">
                 {primary.label}
                 <ArrowRight aria-hidden="true" className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 href={secondary.href}
-                className="group inline-flex h-12 items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 text-sm font-bold text-white backdrop-blur-md transition-colors hover:border-gold hover:text-gold"
+                className="group inline-flex h-12 items-center gap-2 rounded-full border border-white/40 px-6 text-sm font-bold text-white transition-colors hover:border-gold hover:text-gold"
               >
                 {secondary.label}
-                <ChevronDown aria-hidden="true" className="h-4 w-4 -rotate-90 transition-transform group-hover:translate-x-1" />
+                <ChevronDown aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
               </Link>
             </div>
           </div>
