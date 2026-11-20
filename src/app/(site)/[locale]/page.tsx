@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ViewAll } from "@/components/site/Cards";
-import { SectionHeading } from "@/components/site/Eyebrow";
+import { SplitHeading } from "@/components/site/Eyebrow";
 import { HomeHero } from "@/components/site/HomeHero";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Marquee } from "@/components/site/Marquee";
@@ -107,7 +107,7 @@ export default async function HomePage({ params }: Props) {
 
       <section id="services" className="bg-bone py-20" aria-labelledby="services-title">
         <div className="shell">
-          <SectionHeading id="services-title" label={h.servicesLabel} title={h.servicesTitle} />
+          <SplitHeading id="services-title" label={h.servicesLabel} title={h.servicesTitle} />
           <ServicesBento tiles={bentoTiles} locale={locale} />
           <ViewAll href={r.projects}>{h.viewAllProjects}</ViewAll>
         </div>

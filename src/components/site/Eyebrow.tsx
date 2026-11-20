@@ -29,3 +29,30 @@ export function SectionHeading({
     </div>
   );
 }
+
+/**
+ * Two-line section heading: a pill label, the statement split at its dash or
+ * colon ("From refit to new construction — everything your yacht needs"),
+ * the second half set in gold.
+ */
+export function SplitHeading({ label, title, id }: { label: string; title: string; id?: string }) {
+  const m = title.match(/^(.+?)\s+[—:]\s+(.+)$/);
+  return (
+    <div className="mb-14 text-center">
+      <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-[0.22em] text-gold-ink shadow-sm">
+        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold" />
+        {label}
+      </p>
+      <h2 id={id} className="mx-auto max-w-4xl text-balance text-3xl font-black leading-[1.1] tracking-tight text-neutral-900 sm:text-4xl lg:text-5xl">
+        {m ? (
+          <>
+            <span className="block">{m[1]}</span>
+            <span className="mt-1 block bg-gradient-to-r from-gold-dark via-gold to-gold-dark bg-clip-text text-transparent">{m[2]}</span>
+          </>
+        ) : (
+          title
+        )}
+      </h2>
+    </div>
+  );
+}

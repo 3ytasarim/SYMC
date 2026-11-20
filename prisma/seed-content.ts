@@ -14,7 +14,7 @@ export const settings = {
   alternateName: "SYMC YACHT",
   tagline: "There is someone who cares ABOUT your yacht.",
   description:
-    "SYMC is a superyacht refit, repair and new build company serving yacht owners worldwide with refit services, new builds, yacht management and project management.",
+    "SYMC is a superyacht refit, repair and new construction company serving yacht owners worldwide with refit services, new construction projects, yacht management and project management.",
   foundingYear: 2020,
   phone: "+90 549 301 17 03",
   email: "info@symc.com.tr",
@@ -33,10 +33,10 @@ export const settings = {
   linkedinUrl: "https://www.linkedin.com/company/symc-superyacht-management-and-consultancy/",
   youtubeUrl: "",
   whatsappUrl: "https://wa.me/905493011703",
-  footerText: "Refit | Repair | New Build",
-  defaultSeoTitle: "SYMC YACHT – Superyacht Refit, Repair & New Build",
+  footerText: "Refit | Repair | New Construction",
+  defaultSeoTitle: "SYMC YACHT – Superyacht Refit, Repair & New Construction",
   defaultSeoDescription:
-    "SYMC is a superyacht refit, repair and new build yard serving owners worldwide: refit services, new builds, yacht management and project management — available 24/7.",
+    "SYMC is a superyacht refit, repair and new construction yard serving owners worldwide: refit services, new construction projects, yacht management and project management — available 24/7.",
 };
 
 export const HOME_HERO_KEY = "site/superyacht-at-shipyard-quay-sunset.jpg";
@@ -44,7 +44,7 @@ export const HOME_HERO_KEY = "site/superyacht-at-shipyard-quay-sunset.jpg";
 export const projectCategories = [
   {
     slug: "new-construction",
-    name: "New Build",
+    name: "New Construction",
     sortOrder: 1,
     description:
       "Building a superyacht is a long journey for all the parties involved. Building a good yacht requires experience, good engineering, an eye for detail, budget and people management skills, but above all a passion for yacht building.",
@@ -85,9 +85,9 @@ export const services: SeedService[] = [
     content:
       "<p>Building a superyacht is a long journey for all the parties involved. Building a good yacht requires experience, good engineering, an eye for detail, budget and people management skills, but above all a passion for yacht building.</p><p>At SYMC, we are engineers who share the excitement of building a good yacht with the boat owner, and we combine all of our experience and good engineering with that excitement to make the owner’s needs and wishes come true.</p>",
     highlights: [],
-    seoTitle: "Superyacht New Build",
+    seoTitle: "Superyacht New Construction",
     seoDescription:
-      "SYMC is the shipyard: superyacht new builds delivered with experience, good engineering, an eye for detail, and budget and people management skills.",
+      "SYMC is the shipyard: superyacht new construction projects delivered with experience, good engineering, an eye for detail, and budget and people management skills.",
     heroKey: "services/new-construction/superyacht-hull-on-shipyard-transporter.jpg",
     galleryKeys: [
       "services/new-construction/newbuild-superstructure-scaffolding-construction-hall.jpg",
@@ -106,7 +106,7 @@ export const services: SeedService[] = [
     shortDescription:
       "SYMC’s team includes project managers and project management office managers with shipyard experience. When it comes to managing a project with the right budget, right quality, right equipment choices and right cash flow, you are at the right place.",
     content:
-      "<p>SYMC’s team includes project managers and project management office managers with shipyard experience. Because of that, when it comes to managing a project with the right budget, right quality, right equipment choices and right cash flow, you are at the right place.</p><h2>New Build Management</h2><p>With our years of experience as a project manager and marine surveyor, SYMC is the right choice to manage your new build projects. While you are waiting for your new boat, SYMC will manage and check everything during the construction, outfitting and finalizing phases. At the end of the day, you will have a state-of-the-art beauty with all your desires fitted in. SYMC will be the trusted partner and representative between you and the shipyard.</p><p>We closely supervise your newbuilding project in respect of conforming to the Building Technical Specifications and the approved drawings, production progress, production quality, ship performance, rules / regulations / codes / conventions compliance, actual completion status, reasons for delay, findings and rectification actions.</p><p>Any outstanding issues that may adversely affect the building schedule are immediately brought to the attention of the owners and the Project Manager.</p>",
+      "<p>SYMC’s team includes project managers and project management office managers with shipyard experience. Because of that, when it comes to managing a project with the right budget, right quality, right equipment choices and right cash flow, you are at the right place.</p><h2>New Construction Management</h2><p>With our years of experience as a project manager and marine surveyor, SYMC is the right choice to manage your new construction projects. While you are waiting for your new boat, SYMC will manage and check everything during the construction, outfitting and finalizing phases. At the end of the day, you will have a state-of-the-art beauty with all your desires fitted in. SYMC will be the trusted partner and representative between you and the shipyard.</p><p>We closely supervise your new construction project in respect of conforming to the Building Technical Specifications and the approved drawings, production progress, production quality, ship performance, rules / regulations / codes / conventions compliance, actual completion status, reasons for delay, findings and rectification actions.</p><p>Any outstanding issues that may adversely affect the building schedule are immediately brought to the attention of the owners and the Project Manager.</p>",
     highlights: [
       "Conformity to the Building Technical Specifications and approved drawings",
       "Production progress",
@@ -119,7 +119,7 @@ export const services: SeedService[] = [
     ],
     seoTitle: "Yacht Project Management & Consultancy",
     seoDescription:
-      "Project managers with shipyard experience managing superyacht projects with the right budget, quality, equipment choices and cash flow — including new build supervision.",
+      "Project managers with shipyard experience managing superyacht projects with the right budget, quality, equipment choices and cash flow — including new construction supervision.",
     heroKey: "services/project-management-and-consultancy/superyacht-at-anchor-open-sea.jpg",
     galleryKeys: [
       "services/project-management-and-consultancy/site-supervision-steel-hull-construction.jpg",
@@ -225,9 +225,9 @@ export const projects: SeedProject[] = [
     location: "Kocaeli, Türkiye",
     projectYear: null,
     shortDescription:
-      "The M/Y Mereley 35m new build has been completed, with all of its operations controlled by SYMC.",
+      "The M/Y Mereley 35m new construction has been completed, with all of its operations controlled by SYMC.",
     content:
-      "<p>The M/Y Mereley 35m new build has been completed, with all of its operations controlled by us.</p><p>Our team members are experts in the work to be done, controlled and managed on board — from the welding process, steel and aluminium workmanship and the interior, to the technical design process, engine room equipment installation, piping, paint preparation and application control, insulation control, the application and commissioning of electrical and electronic equipment, and class and flag relations.</p>",
+      "<p>The M/Y Mereley 35m new construction has been completed, with all of its operations controlled by us.</p><p>Our team members are experts in the work to be done, controlled and managed on board — from the welding process, steel and aluminium workmanship and the interior, to the technical design process, engine room equipment installation, piping, paint preparation and application control, insulation control, the application and commissioning of electrical and electronic equipment, and class and flag relations.</p>",
     scopeItems: [
       "Welding process",
       "Steel and aluminium workmanship",
@@ -243,7 +243,7 @@ export const projects: SeedProject[] = [
     services: ["new-construction", "project-management-and-consultancy"],
     seoTitle: "M/Y Mereley 35m – New Construction",
     seoDescription:
-      "M/Y Mereley, a completed 35 m new build with all operations controlled by SYMC: welding, steel and aluminium work, interior, engine room, piping, paint, class and flag.",
+      "M/Y Mereley, a completed 35 m new construction with all operations controlled by SYMC: welding, steel and aluminium work, interior, engine room, piping, paint, class and flag.",
     coverKey: "projects/my-mereley-35m/my-mereley-35m-exterior-visual.jpg",
     galleryKeys: [
       "projects/my-mereley-35m/my-mereley-35m-aft-deck-and-spa-pool-visual.jpg",
