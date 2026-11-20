@@ -24,12 +24,12 @@ export function SimpleBanner({
   image: SiteImageData | null;
 }) {
   return (
-    // Desktop: the band takes the photo's own proportions (up to 46rem), so the whole photo shows.
+    // Desktop: the band takes the photo's own proportions (up to 56rem), so the whole photo shows.
     <section
-      className="on-dark relative isolate flex min-h-[20rem] flex-col justify-center overflow-hidden bg-deep text-white lg:h-[min(46rem,var(--banner-h))]"
+      className="on-dark relative isolate flex min-h-[20rem] flex-col justify-center overflow-hidden bg-deep text-white lg:h-[min(56rem,var(--banner-h))]"
       style={image ? ({ "--banner-h": `calc(100vw * ${image.height} / ${image.width})` } as React.CSSProperties) : undefined}
     >
-      {image ? <SiteImage image={image} alt="" sizes="100vw" fill priority className="-z-10 object-cover object-bottom" /> : null}
+      {image ? <SiteImage image={image} alt="" sizes="100vw" fill priority className="-z-10 object-cover object-[center_55%]" /> : null}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black/65 via-black/40 to-black/20" />
       <HeroWaves className="h-[clamp(28px,4vw,72px)] text-white" />
       <div className="shell w-full pb-16 pt-24 md:pt-32">
