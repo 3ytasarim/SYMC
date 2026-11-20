@@ -3,5 +3,6 @@ export const PAGE_BANNER_KEY = "pages/superyacht-at-anchor-banner.jpg";
 
 /** Content photos taken over from the original site, by service slug. */
 export const SERVICE_CONTENT_KEYS: Record<string, string[]> = {
+  "new-construction": ["services/new-construction/superyacht-hull-on-shipyard-transporter.jpg"],
   "project-management-and-consultancy": ["pages/sailing-yacht-under-sail.jpg"],
 };
