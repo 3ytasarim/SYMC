@@ -78,7 +78,7 @@ export const en = {
       "SYMC has proved its standing with the projects it has finished and the superyacht portfolio it has managed. With over 25 years of experience and expertise as a marine surveyor and project manager, SYMC is your partner for refit, repair and new build — and for classification rules, owner requirements, project management and all kinds of progress reports and documentation, wherever your yacht is.",
     learnMore: "Learn more about SYMC",
     features: {
-      newBuild: { title: "New Build", text: "We are the shipyard: SYMC builds your new yacht, from the first steel to delivery." },
+      newBuild: { title: "New Construction", text: "We are the shipyard: SYMC builds your new yacht, from the first steel to delivery." },
       projectManagement: {
         title: "Project Management and Consultancy",
         text: "SYMC’s team includes project managers and project management office managers with shipyard experience.",

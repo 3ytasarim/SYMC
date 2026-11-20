@@ -77,7 +77,7 @@ export type SeedService = {
 export const services: SeedService[] = [
   {
     slug: "new-construction",
-    title: "New Build",
+    title: "New Construction",
     sortOrder: 2,
     featured: true,
     shortDescription:
