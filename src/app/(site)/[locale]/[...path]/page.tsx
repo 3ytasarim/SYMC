@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
-import { CheckCircle2, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { ServiceCard } from "@/components/site/Cards";
 import { SectionHeading } from "@/components/site/Eyebrow";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -34,6 +34,8 @@ export const dynamicParams = true;
 
 // Refit page: photo | text | photo, as on the original site; the others: photo left, text right.
 const TRIO = new Set(["retrofit-refit-services"]);
+// Pages whose original text has no bullet list (the list stays in the data and structured data).
+const HIDE_HIGHLIGHTS = new Set(["project-management-and-consultancy"]);
 // New Construction keeps its own shipyard photo as page title photo (as on the original site).
 const OWN_HERO_BANNER = new Set(["new-construction"]);
 
@@ -123,21 +125,17 @@ export default async function ServicePage({ params }: Props) {
       <section className="bg-white py-16 md:py-24">
         <div className="shell">
           <MediaText images={contentImages} variant={TRIO.has(svc.slug) ? "trio" : "split"}>
-            <p className="eyebrow text-gold-ink">{dict.common.overview}</p>
-            <h2 className="display-3 mb-6 mt-3 text-neutral-900">{t.aboutService}</h2>
-            <RichText html={svc.content} />
-            {svc.highlights.length ? (
-              <>
-                <h3 className="mb-4 mt-8 text-lg font-black text-neutral-900">{t.included}</h3>
-                <ul className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
-                  {svc.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2.5 text-sm text-neutral-700">
-                      <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gold-ink" />
-                      {h}
-                    </li>
-                  ))}
-                </ul>
-              </>
+            <h2 className="display-2 mb-6 text-gold-ink">{svc.title}</h2>
+            <RichText html={svc.content} className="[&_h2]:text-gold-ink md:[&_h2]:text-3xl" />
+            {svc.highlights.length && !HIDE_HIGHLIGHTS.has(svc.slug) ? (
+              <ul aria-label={t.included} className="mt-8 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
+                {svc.highlights.map((h) => (
+                  <li key={h} className="flex items-start gap-3 border-b border-neutral-100 py-2.5 text-[15px] leading-snug text-neutral-700">
+                    <span aria-hidden="true" className="mt-[0.4em] h-2 w-2 shrink-0 rotate-45 bg-gradient-to-br from-gold to-gold-dark" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
             ) : null}
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={r.contact} className="btn-solid">

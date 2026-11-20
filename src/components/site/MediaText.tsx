@@ -12,7 +12,7 @@ function Photo({ image, sizes }: { image: SiteImageData; sizes: string }) {
 
 /**
  * Plain content block as on the original symc.com.tr pages, no animation:
- *  - "split": photo on the left, text on the right;
+ *  - "split": photo on the left, text on the right (narrow photo column for a portrait photo);
  *  - "trio":  photo | text | photo (refit page).
  * Falls back to text only when there are no photos.
  */
@@ -38,8 +38,10 @@ export function MediaText({
     );
   }
   if (first) {
+    // A portrait photo gets a narrow column and leaves the room to the text.
+    const portrait = first.height > first.width;
     return (
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-14">
+      <div className={`grid grid-cols-1 gap-8 lg:gap-14 ${portrait ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)]" : "lg:grid-cols-2"}`}>
         <Photo image={first} sizes="(min-width: 1024px) 50vw, 100vw" />
         {text}
       </div>

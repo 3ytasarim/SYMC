@@ -5,4 +5,9 @@ export const PAGE_BANNER_KEY = "pages/superyacht-at-anchor-banner.jpg";
 export const SERVICE_CONTENT_KEYS: Record<string, string[]> = {
   "new-construction": ["services/new-construction/superyacht-hull-on-shipyard-transporter.jpg"],
   "project-management-and-consultancy": ["pages/sailing-yacht-under-sail.jpg"],
+  "retrofit-refit-services": [
+    "services/refit-services/motor-yacht-under-way.jpg",
+    "services/refit-services/motor-yacht-at-anchor-coastline.jpg",
+  ],
+  "yacht-management-service": ["home/services/yacht-management-superyacht-at-sunset.jpg"],
 };
