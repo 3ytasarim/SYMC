@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
-import { Phone } from "lucide-react";
 import { ServiceCard } from "@/components/site/Cards";
 import { SectionHeading } from "@/components/site/Eyebrow";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -12,7 +10,7 @@ import { getImageByKey } from "@/lib/data/media-lookup";
 import { PAGE_BANNER_KEY, SERVICE_CONTENT_KEYS } from "@/lib/data/page-images";
 import { findRedirect } from "@/lib/data/redirects";
 import { getPublishedServices, getServiceBySlug } from "@/lib/data/services";
-import { getSiteSettings, telHref } from "@/lib/data/settings";
+import { getSiteSettings } from "@/lib/data/settings";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { localeFrom } from "@/lib/i18n/params";
@@ -137,17 +135,6 @@ export default async function ServicePage({ params }: Props) {
                 ))}
               </ul>
             ) : null}
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={r.contact} className="btn-solid">
-                {dict.common.contactUs}
-              </Link>
-              {s.phone ? (
-                <a href={telHref(s.phone)} className="btn-ghost">
-                  <Phone aria-hidden="true" className="h-4 w-4" />
-                  {s.phone}
-                </a>
-              ) : null}
-            </div>
           </MediaText>
         </div>
       </section>

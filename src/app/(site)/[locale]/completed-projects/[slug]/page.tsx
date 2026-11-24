@@ -203,11 +203,6 @@ export default async function ProjectPage({ params }: Props) {
                   </div>
                 ) : null}
 
-                <div className="mt-6 border-t border-neutral-200 pt-6">
-                  <Link href={r.contact} className="btn-solid w-full">
-                    {t.discuss}
-                  </Link>
-                </div>
               </div>
             </div>
             <Link href={r.projects} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-neutral-500 transition-colors hover:text-gold-ink">

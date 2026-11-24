@@ -90,14 +90,6 @@ export default async function AboutPage({ params }: Props) {
                 </li>
               ))}
             </ul>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={r.contact} className="btn-solid">
-                {t.contact}
-              </Link>
-              <Link href={r.projects} className="btn-ghost">
-                {t.completedProjects}
-              </Link>
-            </div>
           </MediaText>
         </div>
       </section>

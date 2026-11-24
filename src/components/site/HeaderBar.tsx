@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
-import { ArrowRight, Mail, Menu, Phone, X } from "lucide-react";
+import { Mail, Menu, Phone, X } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import { fill, getDictionary } from "@/lib/i18n/dictionary";
 import { InstagramIcon, LinkedinIcon, WhatsappIcon } from "./Icons";
@@ -72,13 +72,6 @@ export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, soci
             ) : null}
           </div>
           <div className="flex items-center gap-4">
-            <Link
-              href={quoteHref}
-              className="group inline-flex items-center gap-1.5 rounded-full border border-ink/25 px-3 py-0.5 text-xs uppercase tracking-wide transition-colors hover:bg-ink hover:text-gold"
-            >
-              {t.nav.refitQuote}
-              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </Link>
             {socials.length ? (
               <ul className="flex items-center gap-3">
                 {socials.map((s) => {
