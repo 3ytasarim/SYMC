@@ -4,6 +4,7 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import type { SiteImage } from "@/lib/data/media";
 import { HeroBokeh } from "./HeroBokeh";
 import { HeroWaves } from "./HeroWaves";
+import { ParallaxLayer } from "./ParallaxLayer";
 
 type Props = {
   image: SiteImage | null;
@@ -41,7 +42,10 @@ export function HomeHero({ image, h1, motto, primary, secondary, scrollLabel, sc
     <section className="on-dark relative isolate overflow-hidden bg-deep text-white" aria-labelledby="hero-title">
       <div className="relative aspect-[2/1] w-full overflow-hidden">
         {image ? (
-          <Image src={image.url} alt={image.alt} fill sizes="100vw" quality={80} priority fetchPriority="high" className="hero-photo object-cover object-bottom" />
+          // The photo stays steady while the page scrolls (as on the original site) instead of sliding away.
+          <ParallaxLayer>
+            <Image src={image.url} alt={image.alt} fill sizes="100vw" quality={80} priority fetchPriority="high" className="hero-photo object-cover object-bottom" />
+          </ParallaxLayer>
         ) : null}
         <div aria-hidden="true" className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(0_0_0/0.62),rgb(0_0_0/0.25)_45%,transparent_70%)] lg:block" />
         <HeroBokeh />

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/site/JsonLd";
-import { PageHero } from "@/components/site/PageHero";
+import { SimpleBanner } from "@/components/site/SimpleBanner";
 import { ProjectTabs } from "@/components/site/ProjectTabs";
 import { ProjectShowcaseCard } from "@/components/site/ProjectTiles";
+import { getImageByKey } from "@/lib/data/media-lookup";
+import { PROJECTS_BANNER_KEY } from "@/lib/data/page-images";
 import { getProjectCategories, getPublishedProjects } from "@/lib/data/projects";
 import { getSiteSettings } from "@/lib/data/settings";
 import { getDictionary } from "@/lib/i18n/dictionary";
@@ -33,7 +35,12 @@ export default async function ProjectsPage({ params }: Props) {
   const dict = getDictionary(locale);
   const t = dict.projects;
   const r = routesFor(locale);
-  const [s, projects, categories] = await Promise.all([getSiteSettings(locale), getPublishedProjects(locale), getProjectCategories(locale)]);
+  const [s, projects, categories, banner] = await Promise.all([
+    getSiteSettings(locale),
+    getPublishedProjects(locale),
+    getProjectCategories(locale),
+    getImageByKey(PROJECTS_BANNER_KEY, locale),
+  ]);
   const crumbs = [
     { name: dict.nav.home, path: r.home },
     { name: t.title, path: r.projects },
@@ -58,7 +65,8 @@ export default async function ProjectsPage({ params }: Props) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <PageHero
+      <SimpleBanner
+        image={banner}
         locale={locale}
         title={t.title}
         eyebrow={t.eyebrow}

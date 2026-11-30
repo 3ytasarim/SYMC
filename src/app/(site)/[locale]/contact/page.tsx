@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ContactForm } from "@/components/site/ContactForm";
 import { JsonLd } from "@/components/site/JsonLd";
-import { PageHero } from "@/components/site/PageHero";
+import { SimpleBanner } from "@/components/site/SimpleBanner";
+import { getImageByKey } from "@/lib/data/media-lookup";
+import { CONTACT_BANNER_KEY } from "@/lib/data/page-images";
 import { formatAddress, getSiteSettings, telHref } from "@/lib/data/settings";
 import { pageGraph } from "@/lib/seo/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -38,7 +40,7 @@ export default async function ContactPage({ params }: Props) {
   const dict = getDictionary(locale);
   const t = dict.contact;
   const r = routesFor(locale);
-  const s = await getSiteSettings(locale);
+  const [s, banner] = await Promise.all([getSiteSettings(locale), getImageByKey(CONTACT_BANNER_KEY, locale)]);
   const address = formatAddress(s);
   const DESCRIPTION = describe(s, locale);
   const crumbs = [
@@ -67,7 +69,8 @@ export default async function ContactPage({ params }: Props) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <PageHero
+      <SimpleBanner
+        image={banner}
         locale={locale}
         title={t.title}
         eyebrow={t.eyebrow}

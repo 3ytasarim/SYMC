@@ -1,4 +1,4 @@
-import { MapPin, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { getSiteSettings, telHref } from "@/lib/data/settings";
 import type { Locale } from "@/lib/i18n/config";
 import { fill, getDictionary } from "@/lib/i18n/dictionary";
@@ -13,7 +13,6 @@ export async function FloatingCta({ locale }: { locale: Locale }) {
     s.whatsappUrl && { href: s.whatsappUrl, label: "WhatsApp", Icon: WhatsappIcon, hover: "hover:bg-[#25D366]", external: true },
     s.linkedinUrl && { href: s.linkedinUrl, label: "LinkedIn", Icon: LinkedinIcon, hover: "hover:bg-[#0077B5]", external: true },
     s.instagramUrl && { href: s.instagramUrl, label: "Instagram", Icon: InstagramIcon, hover: "hover:bg-[#E4405F]", external: true },
-    s.googleMapsUrl && { href: s.googleMapsUrl, label: t.location, Icon: MapPin, hover: "hover:bg-gold", external: true },
   ].filter(Boolean) as { href: string; label: string; Icon: React.ComponentType<{ className?: string }>; hover: string; external: boolean }[];
 
   if (!items.length) return null;
