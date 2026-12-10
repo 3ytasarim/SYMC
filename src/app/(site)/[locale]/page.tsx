@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import { ViewAll } from "@/components/site/Cards";
-import { SplitHeading } from "@/components/site/Eyebrow";
 import { HomeHero } from "@/components/site/HomeHero";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Marquee } from "@/components/site/Marquee";
-import { ServicesBento, type BentoTile } from "@/components/site/ServicesBento";
+import { ServicesGrid, type ServiceBox } from "@/components/site/ServicesGrid";
 import { getImageByKey } from "@/lib/data/media-lookup";
 import { getRefitRecord } from "@/lib/data/refit";
 import { getPublishedServices } from "@/lib/data/services";
 import { getSiteSettings } from "@/lib/data/settings";
-import { fill, getDictionary } from "@/lib/i18n/dictionary";
+import { getDictionary } from "@/lib/i18n/dictionary";
 import { localeFrom } from "@/lib/i18n/params";
 import { pageGraph } from "@/lib/seo/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -26,6 +24,9 @@ const BENTO_IMAGE_KEYS = {
   "yacht-management-service": "home/services/yacht-management-superyacht-at-sunset.jpg",
   contact: "home/services/work-with-us-superyacht-in-travel-lift.jpg",
 } as const;
+
+// Order of the services on the original symc.com.tr homepage.
+const ORIGINAL_ORDER = ["new-construction", "project-management-and-consultancy", "retrofit-refit-services", "yacht-management-service"];
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await localeFrom(params);
@@ -55,24 +56,22 @@ export default async function HomePage({ params }: Props) {
   const bentoImages = await Promise.all(Object.values(BENTO_IMAGE_KEYS).map((key) => getImageByKey(key, locale)));
   const bentoImage = Object.fromEntries(Object.keys(BENTO_IMAGE_KEYS).map((k, i) => [k, bentoImages[i] ?? null]));
 
-  // The four services (client-supplied photographs, falling back to each
-  // service's hero image) followed by the "work with us" call to action.
-  const bentoTiles: BentoTile[] = [
-    ...services.map((svc, i) => ({
-      href: r.service(svc.slug),
-      label: fill(h.serviceNumber, { n: String(i + 1).padStart(2, "0") }),
-      title: svc.title,
-      text: h.serviceTexts[svc.slug] ?? svc.shortDescription,
-      image: bentoImage[svc.slug] ?? svc.heroImage,
-    })),
-    {
-      href: r.contact,
-      label: h.contactTile,
-      title: h.workWithUsTitle,
-      text: h.workWithUsText,
-      image: bentoImage.contact ?? null,
-      cta: t.common.contactSymc,
-    },
+  // The four services in the order of the original homepage (client-supplied photographs,
+  // falling back to each service's hero image), then the "work with us" box.
+  const order = (slug: string) => {
+    const i = ORIGINAL_ORDER.indexOf(slug);
+    return i < 0 ? ORIGINAL_ORDER.length : i;
+  };
+  const serviceBoxes: ServiceBox[] = [
+    ...[...services]
+      .sort((a, b) => order(a.slug) - order(b.slug))
+      .map((svc) => ({
+        href: r.service(svc.slug),
+        title: svc.title,
+        text: h.serviceTexts[svc.slug] ?? svc.shortDescription,
+        image: bentoImage[svc.slug] ?? svc.heroImage,
+      })),
+    { href: r.contact, title: h.workWithUsTitle, text: h.workWithUsText, image: bentoImage.contact ?? null },
   ];
 
 
@@ -105,11 +104,10 @@ export default async function HomePage({ params }: Props) {
         items={refit.projects.map((p) => ({ label: p.year ? `${p.title} · ${p.year}` : p.title, href: r.project(p.slug) }))}
       />
 
-      <section id="services" className="bg-bone py-20" aria-labelledby="services-title">
-        <div className="shell">
-          <SplitHeading id="services-title" label={h.servicesHeading} />
-          <ServicesBento tiles={bentoTiles} locale={locale} />
-          <ViewAll href={r.projects}>{h.viewAllProjects}</ViewAll>
+      {/* As on the original homepage: light grey section, full-width row of white boxes. */}
+      <section id="services" className="scroll-mt-24 bg-[#f4f4f4] py-[73px]" aria-labelledby="services-title">
+        <div className="mx-auto w-full max-w-[1800px] px-4 lg:px-0">
+          <ServicesGrid id="services-title" heading={h.servicesHeading} boxes={serviceBoxes} />
         </div>
       </section>
     </>

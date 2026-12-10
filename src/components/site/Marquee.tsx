@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { SailMark } from "./Icons";
 
 /**
  * Endless band of names (CSS animation, pauses on hover, static with reduced
@@ -14,11 +13,10 @@ export function Marquee({ label, items }: { label: string; items: { label: strin
           <Link
             href={it.href}
             tabIndex={hidden ? -1 : undefined}
-            className="whitespace-nowrap px-8 text-lg font-black uppercase tracking-wider text-white/85 transition-colors hover:text-gold md:text-2xl"
+            className="whitespace-nowrap px-10 text-lg font-black uppercase tracking-wider text-white/85 transition-colors hover:text-gold md:text-2xl"
           >
             {it.label}
           </Link>
-          <SailMark className="h-5 w-5 shrink-0 text-gold" />
         </li>
       ))}
     </ul>
