@@ -33,9 +33,10 @@ export function ServicesGrid({ id, heading, boxes }: { id: string; heading: stri
                   />
                 ) : null}
               </div>
-              <div className="px-[5%] pb-7 pt-5 text-center">
-                <h3 className="text-xl font-bold text-neutral-800 transition-colors group-hover:text-gold-ink">{box.title}</h3>
-                <p className="mt-5 text-[1.1rem] leading-relaxed text-neutral-600">{box.text}</p>
+              {/* "Box push" of the original theme: the white text box rises into the bottom of the photo. */}
+              <div className="relative z-10 mx-[7.5%] -mt-[15%] bg-white px-[5%] pb-7 pt-5 text-center">
+                <h3 className="text-[1.25rem] font-bold leading-snug text-[#555] transition-colors group-hover:text-gold-ink">{box.title}</h3>
+                <p className="mt-6 text-[1.1rem] leading-[1.6] text-[#777]">{box.text}</p>
               </div>
             </Link>
           </li>
