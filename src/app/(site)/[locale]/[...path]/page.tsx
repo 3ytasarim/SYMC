@@ -118,7 +118,7 @@ export default async function ServicePage({ params }: Props) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <SimpleBanner locale={locale} eyebrow={t.detailEyebrow} title={svc.title} crumbs={crumbs} image={bannerImage} />
+      <SimpleBanner locale={locale} title={svc.title} crumbs={crumbs} image={bannerImage} />
 
       <section className="bg-white py-16 md:py-24">
         <div className="shell">

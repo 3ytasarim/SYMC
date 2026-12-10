@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { JsonLd } from "@/components/site/JsonLd";
-import { MediaText } from "@/components/site/MediaText";
 import { SimpleBanner } from "@/components/site/SimpleBanner";
+import { SiteImage } from "@/components/site/SiteImage";
 import { getImageByKey } from "@/lib/data/media-lookup";
 import { PAGE_BANNER_KEY } from "@/lib/data/page-images";
-import { getPublishedServices } from "@/lib/data/services";
 import { getSiteSettings } from "@/lib/data/settings";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { localeFrom } from "@/lib/i18n/params";
@@ -19,7 +17,7 @@ export const revalidate = 3600;
 
 type Props = { params: Promise<{ locale: string }> };
 
-// Social-share image only (the page itself shows the logo instead of a photograph).
+// Social-share image only.
 const SHARE_IMAGE_KEY = "projects/my-duke-town-36-5m/my-duke-town-36-5m-hull-paint-refit-shed.jpg";
 // Original WordPress "About" page modification date.
 const ABOUT_UPDATED = new Date("2022-08-18T22:16:53+03:00");
@@ -30,14 +28,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildMetadata({ title: t.metaTitle, description: t.metaDescription, path: routes.about, locale, image: await getImageByKey(SHARE_IMAGE_KEY, locale) });
 }
 
+/**
+ * Laid out as the original symc.com.tr About page: title photo, then one dark
+ * grey section with the two company paragraphs, and below them the harbour
+ * photo flush with the left edge next to the motto, a thin rule, the three
+ * service points and a full-width outlined Contact button. No animation.
+ */
 export default async function AboutPage({ params }: Props) {
   const locale = await localeFrom(params);
   const dict = getDictionary(locale);
   const t = dict.about;
   const r = routesFor(locale);
-  const [s, services] = await Promise.all([getSiteSettings(locale), getPublishedServices(locale)]);
+  const [s, banner] = await Promise.all([getSiteSettings(locale), getImageByKey(PAGE_BANNER_KEY, locale)]);
   const logo = await resolveLogo(s);
-  const has = (slug: string) => services.some((svc) => svc.slug === slug);
   const crumbs = [
     { name: dict.nav.home, path: r.home },
     { name: t.breadcrumb, path: r.about },
@@ -53,76 +56,51 @@ export default async function AboutPage({ params }: Props) {
     dateModified: ABOUT_UPDATED,
     locale,
   });
+  const photo = s.homeHeroImage;
 
-  const banner = await getImageByKey(PAGE_BANNER_KEY, locale);
-  const f = dict.home.features;
-  // Same order as the services: refit first (the core business), then new build,
-  // yacht management, project management last.
-  const cards = [
-    { ...f.refit, slug: "retrofit-refit-services" },
-    { ...f.newBuild, slug: "new-construction" },
-    { ...f.yachtManagement, slug: "yacht-management-service" },
-    { ...f.projectManagement, slug: "project-management-and-consultancy" },
-  ].filter((c) => has(c.slug));
-
-  // Kept as plain as the original symc.com.tr About page: title photo, photo +
-  // text, the service points. No animation.
   return (
     <>
       <JsonLd data={jsonLd} />
 
       <SimpleBanner locale={locale} eyebrow={t.eyebrow} title={t.title} crumbs={crumbs} image={banner} />
 
-      <section className="bg-white py-16 md:py-24">
-        <div className="shell">
-          <MediaText images={s.homeHeroImage ? [s.homeHeroImage] : []}>
-            <p className="eyebrow text-gold-ink">{t.expertiseEyebrow}</p>
-            <h2 className="display-3 mb-6 mt-3 text-neutral-900">
+      <section id="about" className="scroll-mt-24 bg-[#5b5b5b] text-white">
+        <div className="mx-auto w-full max-w-[1210px] px-5 pb-12 pt-14 lg:px-0 lg:pb-16">
+          <div className="space-y-5 text-base leading-[1.6] sm:text-[1.4rem]">
+            <p>{t.intro}</p>
+            <p>{t.expertise}</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 items-center md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div className="relative h-[300px] bg-black sm:h-[490px]">
+            {photo ? (
+              <SiteImage image={photo} sizes="(min-width: 1024px) 42vw, (min-width: 768px) 34vw, 100vw" fill className="object-cover object-[56%_90%]" />
+            ) : null}
+          </div>
+
+          <div className="px-5 pb-12 pt-10 sm:px-[45px] md:pt-[25px] lg:pr-[8%]">
+            <h2 className="text-2xl font-bold leading-snug">
               {t.heroTitle} {t.heroTitle2}
             </h2>
-            <p className="text-lg font-semibold leading-relaxed text-neutral-900">{t.intro}</p>
-            <p className="mt-4 leading-relaxed text-neutral-600">{t.expertise}</p>
-            <ul className="mt-6 space-y-3">
-              {t.steps.map((step) => (
-                <li key={step} className="flex items-start gap-2.5 text-sm font-semibold text-neutral-800">
-                  <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gold-ink" />
-                  {step}
+            <hr className="my-5 h-0.5 border-0 bg-[rgb(224,220,178)]" />
+            <ul>
+              {t.points.map((p) => (
+                <li key={p.title} className="mb-[30px]">
+                  <h3 className="text-[1.25rem] font-bold leading-snug sm:text-[1.625rem]">{p.title}</h3>
+                  <p className="mt-3 text-base leading-[1.6] sm:text-[1.3rem]">{p.text}</p>
                 </li>
               ))}
             </ul>
-          </MediaText>
+            <Link
+              href={r.contact}
+              className="flex min-h-12 w-full items-center justify-center rounded-[10px] border-2 border-white px-4 text-sm font-bold text-white transition-colors hover:bg-white hover:text-[#5b5b5b]"
+            >
+              {t.contact}
+            </Link>
+          </div>
         </div>
       </section>
-
-      {cards.length ? (
-        <section className="bg-bone py-16 md:py-24" aria-labelledby="care-title">
-          <div className="shell">
-            <div className="mx-auto mb-12 max-w-2xl text-center">
-              <p className="eyebrow text-gold-ink">{t.careEyebrow}</p>
-              <h2 id="care-title" className="display-2 mt-4 text-balance text-neutral-900">
-                {t.careTitle}
-              </h2>
-            </div>
-            <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {cards.map((c) => (
-                <li key={c.slug}>
-                  <Link
-                    href={r.service(c.slug)}
-                    className="group flex h-full flex-col rounded-2xl border border-neutral-200 bg-white p-6 transition-colors hover:border-gold"
-                  >
-                    <h3 className="text-lg font-bold text-neutral-900">{c.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-neutral-600">{c.text}</p>
-                    <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-bold text-gold-ink">
-                      {dict.common.readMore}
-                      <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      ) : null}
     </>
   );
 }

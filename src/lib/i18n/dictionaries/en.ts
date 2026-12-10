@@ -141,6 +141,12 @@ export const en = {
     eyebrow: "About SYMC",
     heroTitle: "There is someone who",
     heroTitle2: "cares ABOUT your yacht.",
+    /** The three points of the original symc.com.tr About page. */
+    points: [
+      { title: "New Construction Management", text: "SYMC will be the trusted partner and representative between you and the shipyard." },
+      { title: "Refit Services", text: "All you have to do is plan your next vacation with your renewed boat." },
+      { title: "Project Management and Consultancy", text: "SYMC’s team includes project managers and project management office managers with shipyard experience." },
+    ],
     intro:
       "SYMC has proved to be one of the leading superyacht refit, repair and new construction companies, with the projects it has finished and the superyacht portfolio it has managed for owners all over the world.",
     contact: "Contact",

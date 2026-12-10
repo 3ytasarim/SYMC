@@ -138,6 +138,12 @@ export const fr: Dictionary = {
     eyebrow: "À propos de SYMC",
     heroTitle: "Quelqu’un prend",
     heroTitle2: "VRAIMENT soin de votre yacht.",
+    /** The three points of the original symc.com.tr About page. */
+    points: [
+      { title: "Gestion de construction neuve", text: "SYMC sera votre partenaire de confiance et votre représentant auprès du chantier naval." },
+      { title: "Services de refit", text: "Il ne vous reste plus qu’à planifier vos prochaines vacances à bord de votre bateau rénové." },
+      { title: "Gestion de projet et conseil", text: "L’équipe de SYMC compte des chefs de projet et des responsables de bureau de gestion de projet issus de chantiers navals." },
+    ],
     intro:
       "SYMC s’est imposée comme l’une des principales sociétés de refit, de réparation et de construction neuve de superyachts, grâce aux projets qu’elle a menés à bien et au portefeuille de superyachts qu’elle a gérés pour des armateurs du monde entier.",
     contact: "Contact",

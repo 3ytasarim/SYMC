@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { HomeHero } from "@/components/site/HomeHero";
 import { JsonLd } from "@/components/site/JsonLd";
-import { Marquee } from "@/components/site/Marquee";
 import { ServicesGrid, type ServiceBox } from "@/components/site/ServicesGrid";
 import { getImageByKey } from "@/lib/data/media-lookup";
-import { getRefitRecord } from "@/lib/data/refit";
 import { getPublishedServices } from "@/lib/data/services";
 import { getSiteSettings } from "@/lib/data/settings";
 import { getDictionary } from "@/lib/i18n/dictionary";
@@ -52,7 +50,7 @@ export default async function HomePage({ params }: Props) {
   const t = getDictionary(locale);
   const h = t.home;
   const r = routesFor(locale);
-  const [s, services, refit] = await Promise.all([getSiteSettings(locale), getPublishedServices(locale), getRefitRecord(locale)]);
+  const [s, services] = await Promise.all([getSiteSettings(locale), getPublishedServices(locale)]);
   const bentoImages = await Promise.all(Object.values(BENTO_IMAGE_KEYS).map((key) => getImageByKey(key, locale)));
   const bentoImage = Object.fromEntries(Object.keys(BENTO_IMAGE_KEYS).map((k, i) => [k, bentoImages[i] ?? null]));
 
@@ -99,10 +97,6 @@ export default async function HomePage({ params }: Props) {
         scrollTo="#services"
       />
 
-      <Marquee
-        label={h.marqueeLabel}
-        items={refit.projects.map((p) => ({ label: p.year ? `${p.title} · ${p.year}` : p.title, href: r.project(p.slug) }))}
-      />
 
       {/* As on the original homepage: light grey section, full-width row of white boxes. */}
       <section id="services" className="scroll-mt-24 bg-[#f4f4f4] py-[73px]" aria-labelledby="services-title">

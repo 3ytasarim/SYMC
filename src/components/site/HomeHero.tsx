@@ -40,8 +40,8 @@ function Motto({ text }: { text: string }) {
 export function HomeHero({ image, h1, motto, primary, secondary, scrollLabel, scrollTo }: Props) {
   return (
     <section className="on-dark relative isolate overflow-hidden bg-deep text-white" aria-labelledby="hero-title">
-      {/* Desktop: photo + projects ticker below fit the first screen (top bar, slim menu and ticker ≈ 13rem). */}
-      <div className="relative aspect-[2/1] w-full overflow-hidden min-[1340px]:aspect-auto min-[1340px]:h-[min(50vw,calc(100svh-13rem))] min-[1340px]:min-h-[34rem]">
+      {/* Desktop: the photo fills the first screen below the top bar and the slim menu (≈ 7.5rem). */}
+      <div className="relative aspect-[2/1] w-full overflow-hidden min-[1340px]:aspect-auto min-[1340px]:h-[min(56vw,calc(100svh-7.5rem))] min-[1340px]:min-h-[34rem]">
         {image ? (
           // The photo stays steady while the page scrolls (as on the original site) instead of sliding away.
           <ParallaxLayer>
