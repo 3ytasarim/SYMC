@@ -93,6 +93,16 @@ export const en = {
       global: "Service for owners worldwide",
     },
     servicesLabel: "Our services",
+    servicesHeading: "Services",
+    /** Service texts on the homepage, as on the original symc.com.tr, by service slug. */
+    serviceTexts: {
+      "new-construction": "Building a superyacht is a long journey for all the parties included. Building a good yacht requires experience, good engineering, eye for detail, budget and people management skills, but above all a passion for yacht building.",
+      "project-management-and-consultancy": "SYMC’s team includes project managers and project management office managers with shipyard experience. Because of that, when it comes to manage a project with the right budget, right quality, right equipment choices and right cash flow, you are at the right place.",
+      "retrofit-refit-services": "SYMC is able to satisfy every request, guaranteeing a complete service. Timeliness and precision for any problem with your yacht. Professionalism, dedication and passion are the prerequisites for being part of the SYMC family; whether maintenance, service or refit, we are available 24/7.",
+      "yacht-management-service": "Being an owner of the yacht is completely different from managing it. You need to understand all aspects of the yacht and crew needs, and you need to re-discover these needs for every new yacht, because all yachts are one of a kind. Because of these reasons your yacht needs some special care from someone professional.",
+    } as Record<string, string>,
+    workWithUsTitle: "Do you want to work with us?",
+    workWithUsText: "With the experience and expertise that SYMC has gained over more than 25 years as marine surveyor and project manager, SYMC can be your solution partner for all kinds of classification rules, owner requirements and best quality for your existing yachts or new construction activities, retrofit activities, project consultancy, project management activities and all kinds of progress reports and documentation.",
     servicesTitle: "From refit to new construction — everything your yacht needs",
     serviceNumber: "Service {n}",
     contactTile: "Contact",

@@ -35,7 +35,21 @@ export function SectionHeading({
  * colon ("From refit to new construction — everything your yacht needs"),
  * the second half set in gold.
  */
-export function SplitHeading({ label, title, id }: { label: string; title: string; id?: string }) {
+export function SplitHeading({ label, title, id }: { label: string; title?: string; id?: string }) {
+  // Label only: the pill itself is the section heading.
+  if (!title) {
+    return (
+      <div className="mb-12 text-center">
+        <h2
+          id={id}
+          className="inline-flex items-center gap-2.5 rounded-full border border-gold/40 bg-white px-6 py-2 text-sm font-bold uppercase tracking-[0.25em] text-gold-ink shadow-sm"
+        >
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-gold" />
+          {label}
+        </h2>
+      </div>
+    );
+  }
   const m = title.match(/^(.+?)\s+[—:]\s+(.+)$/);
   return (
     <div className="mb-14 text-center">

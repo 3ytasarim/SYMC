@@ -62,14 +62,14 @@ export default async function HomePage({ params }: Props) {
       href: r.service(svc.slug),
       label: fill(h.serviceNumber, { n: String(i + 1).padStart(2, "0") }),
       title: svc.title,
-      text: svc.shortDescription,
+      text: h.serviceTexts[svc.slug] ?? svc.shortDescription,
       image: bentoImage[svc.slug] ?? svc.heroImage,
     })),
     {
       href: r.contact,
       label: h.contactTile,
-      title: t.cta.title,
-      text: t.cta.shortText,
+      title: h.workWithUsTitle,
+      text: h.workWithUsText,
       image: bentoImage.contact ?? null,
       cta: t.common.contactSymc,
     },
@@ -95,7 +95,7 @@ export default async function HomePage({ params }: Props) {
         h1={h.heroH1}
         motto={h.heroTitle}
         primary={{ href: r.contact, label: t.common.contactUs }}
-        secondary={{ href: "#services", label: h.servicesLabel }}
+        secondary={{ href: "#services", label: h.servicesHeading }}
         scrollLabel={h.heroScroll}
         scrollTo="#services"
       />
@@ -107,7 +107,7 @@ export default async function HomePage({ params }: Props) {
 
       <section id="services" className="bg-bone py-20" aria-labelledby="services-title">
         <div className="shell">
-          <SplitHeading id="services-title" label={h.servicesLabel} title={h.servicesTitle} />
+          <SplitHeading id="services-title" label={h.servicesHeading} />
           <ServicesBento tiles={bentoTiles} locale={locale} />
           <ViewAll href={r.projects}>{h.viewAllProjects}</ViewAll>
         </div>

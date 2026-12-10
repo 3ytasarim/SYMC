@@ -90,6 +90,16 @@ export const fr: Dictionary = {
       global: "Service pour les armateurs du monde entier",
     },
     servicesLabel: "Nos services",
+    servicesHeading: "Services",
+    /** Service texts on the homepage, as on the original symc.com.tr, by service slug. */
+    serviceTexts: {
+      "new-construction": "Construire un superyacht est un long voyage pour toutes les parties concernées. Construire un bon yacht exige de l’expérience, une bonne ingénierie, le sens du détail, des compétences en gestion du budget et des équipes, mais avant tout une passion pour la construction de yachts.",
+      "project-management-and-consultancy": "L’équipe de SYMC compte des chefs de projet et des responsables de bureau de gestion de projet issus de chantiers navals. Ainsi, pour gérer un projet avec le bon budget, la bonne qualité, les bons choix d’équipements et la bonne trésorerie, vous êtes au bon endroit.",
+      "retrofit-refit-services": "SYMC est en mesure de répondre à chaque demande en garantissant un service complet. Ponctualité et précision pour tout problème sur votre yacht. Professionnalisme, dévouement et passion sont les conditions pour faire partie de la famille SYMC ; entretien, service ou refit, nous sommes disponibles 24 h/24 et 7 j/7.",
+      "yacht-management-service": "Être propriétaire d’un yacht est tout autre chose que de le gérer. Il faut comprendre tous les aspects du yacht et les besoins de l’équipage, et les redécouvrir pour chaque nouveau yacht, car chaque yacht est unique. C’est pourquoi votre yacht mérite l’attention particulière d’un professionnel.",
+    } as Record<string, string>,
+    workWithUsTitle: "Vous souhaitez travailler avec nous ?",
+    workWithUsText: "Forte de plus de 25 ans d’expérience et d’expertise en tant qu’expert maritime et chef de projet, SYMC peut être votre partenaire pour toutes les règles de classification, les exigences du propriétaire et la meilleure qualité, pour vos yachts existants ou vos projets de construction neuve, de retrofit, de conseil et de gestion de projet, ainsi que pour tous les rapports d’avancement et la documentation.",
     servicesTitle: "Du refit à la construction neuve : tout ce dont votre yacht a besoin",
     serviceNumber: "Service {n}",
     contactTile: "Contact",

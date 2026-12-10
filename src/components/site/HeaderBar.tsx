@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
-import { Mail, Menu, Phone, X } from "lucide-react";
+import { Clock, Mail, Menu, Phone, X } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import { fill, getDictionary } from "@/lib/i18n/dictionary";
 import { InstagramIcon, LinkedinIcon, WhatsappIcon } from "./Icons";
@@ -21,13 +21,15 @@ type Props = {
   nav: NavItem[];
   phone: { label: string; href: string } | null;
   email: string | null;
+  /** Working hours for the top bar, e.g. "08:00 – 18:00". */
+  hours: string | null;
   socials: Social[];
   companyName: string;
 };
 
 const socialIcon = { instagram: InstagramIcon, linkedin: LinkedinIcon, whatsapp: WhatsappIcon } as const;
 
-export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, socials, companyName }: Props) {
+export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, hours, socials, companyName }: Props) {
   const pathname = usePathname() || "/";
   const t = getDictionary(locale);
   const [scrolled, setScrolled] = useState(false);
@@ -50,6 +52,11 @@ export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, soci
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // Desktop homepage: the logo sits inside the hero photo, so the menu row is slim and
+  // photo + projects ticker fit the first screen. The logo returns to the bar once scrolled.
+  const isHome = pathname === homeHref;
+  const logoInHero = isHome && !scrolled;
+
   const isActive = (href: string) => (href === homeHref ? pathname === homeHref : pathname.startsWith(href));
 
   return (
@@ -57,17 +64,24 @@ export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, soci
       {/* Top bar (gold, as on symc.com.tr) */}
       <div className="hidden bg-gold text-sm font-bold text-ink md:block">
         <div className="shell flex xl:max-w-[1400px] 2xl:max-w-[1600px] items-center justify-between gap-4 py-2">
-          <div className="flex min-w-0 items-center gap-5">
-            {phone ? (
-              <a href={phone.href} className="flex items-center gap-1.5 transition-opacity hover:opacity-70">
-                <Phone aria-hidden="true" className="h-3.5 w-3.5" />
-                <span>{phone.label}</span>
+          <div className="flex min-w-0 items-center divide-x divide-ink/25">
+            {email ? (
+              <a href={`mailto:${email}`} title={email} className="flex items-center gap-1.5 pr-4 uppercase transition-opacity hover:opacity-70">
+                <Mail aria-hidden="true" className="h-4 w-4" />
+                <span>{t.contact.email}</span>
               </a>
             ) : null}
-            {email ? (
-              <a href={`mailto:${email}`} className="flex items-center gap-1.5 transition-opacity hover:opacity-70">
-                <Mail aria-hidden="true" className="h-3.5 w-3.5" />
-                <span>{email}</span>
+            {hours ? (
+              <p className="flex items-center gap-1.5 px-4">
+                <Clock aria-hidden="true" className="h-4 w-4" />
+                <span className="sr-only">{t.contact.hours}: </span>
+                <span>{hours}</span>
+              </p>
+            ) : null}
+            {phone ? (
+              <a href={phone.href} className="flex items-center gap-1.5 pl-4 transition-opacity hover:opacity-70">
+                <Phone aria-hidden="true" className="h-4 w-4" />
+                <span>{phone.label}</span>
               </a>
             ) : null}
           </div>
@@ -99,8 +113,14 @@ export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, soci
       {/* Main navigation */}
       <header className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? "shadow-md" : ""}`}>
         <div className="shell xl:max-w-[1400px] 2xl:max-w-[1600px]">
-          <div className="flex h-28 items-center justify-between gap-5 lg:h-44">
-            <Link href={homeHref} className="block shrink-0" aria-label={fill(t.nav.homeLabel, { company: companyName })}>
+          <div
+            className={`flex h-28 items-center justify-between gap-5 lg:h-44 ${isHome ? "min-[1340px]:!h-20" : ""} ${logoInHero ? "min-[1340px]:justify-end" : ""}`}
+          >
+            <Link
+              href={homeHref}
+              className={`block shrink-0 ${logoInHero ? "min-[1340px]:hidden" : ""}`}
+              aria-label={fill(t.nav.homeLabel, { company: companyName })}
+            >
               <Image
                 src="/brand/symc-logo.png"
                 alt=""
@@ -108,7 +128,7 @@ export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, soci
                 height={1075}
                 priority
                 sizes="(min-width: 1024px) 180px, 108px"
-                className="h-24 w-auto lg:h-40"
+                className={`h-24 w-auto lg:h-40 ${isHome ? "min-[1340px]:!h-16" : ""}`}
               />
             </Link>
 

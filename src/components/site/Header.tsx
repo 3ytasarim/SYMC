@@ -14,6 +14,12 @@ import { HeaderBar, type NavItem, type Social } from "./HeaderBar";
 const SERVICES_BEFORE_PROJECTS = ["new-construction", "retrofit-refit-services"];
 const SERVICES_AFTER_PROJECTS = ["project-management-and-consultancy", "yacht-management-service"];
 
+/** "Mo-Fr 08:00-18:00" → "08:00 – 18:00" for the top bar; otherwise the free-text hours. */
+function topBarHours(spec: string, text: string): string | null {
+  const m = spec.match(/(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})/);
+  return m ? `${m[1]} – ${m[2]}` : text || null;
+}
+
 export async function Header({ locale }: { locale: Locale }) {
   const [s, services, hasNews] = await Promise.all([getSiteSettings(locale), getPublishedServices(locale), hasPublishedPosts()]);
   const t = getDictionary(locale).nav;
@@ -48,6 +54,7 @@ export async function Header({ locale }: { locale: Locale }) {
       nav={nav}
       phone={s.phone ? { label: s.phone, href: telHref(s.phone) } : null}
       email={s.email || null}
+      hours={topBarHours(s.openingHoursSpec, s.openingHours)}
       socials={socials}
       companyName={s.companyName}
     />

@@ -69,7 +69,7 @@ export function ServicesBento({ tiles, locale = DEFAULT_LOCALE }: { tiles: Bento
                     </span>
                   )}
                 </div>
-                {tile.text ? <p className="mt-1 line-clamp-1 max-w-xl text-xs leading-relaxed text-white/80">{tile.text}</p> : null}
+                {tile.text ? <p className="mt-1.5 line-clamp-3 max-w-xl text-xs leading-relaxed text-white/85 lg:text-[13px]">{tile.text}</p> : null}
                 {tile.cta ? (
                   <span className="btn-solid mt-3 h-9 px-4 text-xs">
                     {tile.cta}
