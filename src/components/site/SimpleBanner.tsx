@@ -10,8 +10,8 @@ import { SiteImage } from "./SiteImage";
  * Plain page title band as on the original symc.com.tr: one photograph with a
  * dark overlay, white waves along the top edge (as on the homepage hero),
  * breadcrumbs, a small gold label and the title. No entrance animation.
- * Same proportions as the original banners (43% of the width on desktop) and
- * the same background parallax, so the photo stays steady while the page scrolls.
+ * The band takes the photo's own proportions so the photo is never cropped, with
+ * the original site's background parallax, so it stays steady while the page scrolls.
  */
 export function SimpleBanner({
   locale,
@@ -29,7 +29,11 @@ export function SimpleBanner({
   image: SiteImageData | null;
 }) {
   return (
-    <section className="on-dark relative isolate flex h-[max(20rem,min(43vw,44rem))] flex-col justify-center overflow-hidden bg-deep text-white">
+    // Height follows the photo's own proportions, so the whole photo shows uncropped (min 20rem for the text on phones).
+    <section
+      className="on-dark relative isolate flex h-[max(20rem,var(--banner-h,43vw))] flex-col justify-center overflow-hidden bg-deep text-white"
+      style={image ? ({ "--banner-h": `calc(100vw * ${image.height} / ${image.width})` } as React.CSSProperties) : undefined}
+    >
       {image ? (
         <ParallaxLayer className="-z-10">
           <SiteImage image={image} alt="" sizes="100vw" fill priority className="object-cover object-[center_60%]" />
