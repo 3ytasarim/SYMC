@@ -3,8 +3,7 @@ import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { ServiceCard } from "@/components/site/Cards";
 import { SectionHeading } from "@/components/site/Eyebrow";
 import { JsonLd } from "@/components/site/JsonLd";
-import { MediaText } from "@/components/site/MediaText";
-import { RichText } from "@/components/site/RichText";
+import { OriginalServiceBody } from "@/components/site/OriginalServiceBody";
 import { SimpleBanner } from "@/components/site/SimpleBanner";
 import { getImageByKey } from "@/lib/data/media-lookup";
 import { PAGE_BANNER_KEY, SERVICE_CONTENT_KEYS } from "@/lib/data/page-images";
@@ -30,10 +29,6 @@ import { SLUG_PATTERN } from "@/lib/content/slug";
 export const revalidate = 3600;
 export const dynamicParams = true;
 
-// Refit page: photo | text | photo, as on the original site; the others: photo left, text right.
-const TRIO = new Set(["retrofit-refit-services"]);
-// Pages whose original text has no bullet list (the list stays in the data and structured data).
-const HIDE_HIGHLIGHTS = new Set(["project-management-and-consultancy"]);
 // New Construction keeps its own shipyard photo as page title photo (as on the original site).
 const OWN_HERO_BANNER = new Set(["new-construction"]);
 
@@ -120,23 +115,18 @@ export default async function ServicePage({ params }: Props) {
       <JsonLd data={jsonLd} />
       <SimpleBanner locale={locale} title={svc.title} crumbs={crumbs} image={bannerImage} />
 
-      <section className="bg-white py-16 md:py-24">
-        <div className="shell">
-          <MediaText images={contentImages} variant={TRIO.has(svc.slug) ? "trio" : "split"}>
-            <h2 className="display-2 mb-6 text-gold-ink">{svc.title}</h2>
-            <RichText html={svc.content} className="[&_h2]:text-gold-ink md:[&_h2]:text-3xl" />
-            {svc.highlights.length && !HIDE_HIGHLIGHTS.has(svc.slug) ? (
-              <ul aria-label={t.included} className="mt-8 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
-                {svc.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-3 border-b border-neutral-100 py-2.5 text-[15px] leading-snug text-neutral-700">
-                    <span aria-hidden="true" className="mt-[0.4em] h-2 w-2 shrink-0 rotate-45 bg-gradient-to-br from-gold to-gold-dark" />
-                    {h}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </MediaText>
-        </div>
+      {/* Text and photos laid out as on the original symc.com.tr page of each service. */}
+      <section className="bg-white">
+        <OriginalServiceBody
+          slug={svc.slug}
+          title={svc.title}
+          html={svc.content}
+          highlights={svc.highlights}
+          images={contentImages}
+          contactHref={r.contact}
+          contactLabel={dict.nav.contact}
+          highlightsLabel={t.included}
+        />
       </section>
 
       {others.length ? (
