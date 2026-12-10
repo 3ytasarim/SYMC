@@ -1,5 +1,5 @@
 /** Page title photo of the original symc.com.tr inner pages (yacht at anchor). */
-export const PAGE_BANNER_KEY = "pages/superyacht-at-anchor-banner.jpg";
+export const PAGE_BANNER_KEY = "pages/superyacht-at-anchor-banner-wide.jpg";
 
 /** Content photos taken over from the original site, by service slug. */
 export const SERVICE_CONTENT_KEYS: Record<string, string[]> = {

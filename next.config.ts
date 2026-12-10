@@ -11,6 +11,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // No Next.js dev badge on previews shared with the client (never shown in production anyway).
+  devIndicators: false,
   // Legacy symc.com.tr URLs all end with "/" — keep that URL shape so every
   // indexed URL keeps resolving 1:1 without an extra redirect hop.
   trailingSlash: true,
