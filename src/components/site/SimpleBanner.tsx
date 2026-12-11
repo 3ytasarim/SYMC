@@ -22,6 +22,8 @@ export function SimpleBanner({
   intro,
   crumbs,
   image,
+  heightVw,
+  position = "object-[center_60%]",
 }: {
   locale?: Locale;
   title: string;
@@ -29,16 +31,26 @@ export function SimpleBanner({
   intro?: string;
   crumbs?: Crumb[];
   image: SiteImageData | null;
+  /** Fixed band height in vw (as the original page set it) instead of the photo proportions. */
+  heightVw?: number;
+  /** object-position class of the photo. */
+  position?: string;
 }) {
   return (
     // Height follows the photo's own proportions, so the whole photo shows uncropped (min 20rem for the text on phones).
     <section
       className="on-dark relative isolate flex h-[max(20rem,var(--banner-h,43vw))] flex-col justify-center overflow-hidden bg-deep text-white"
-      style={image ? ({ "--banner-h": `calc(100vw * ${image.height} / ${image.width})` } as React.CSSProperties) : undefined}
+      style={
+        heightVw
+          ? ({ "--banner-h": `${heightVw}vw` } as React.CSSProperties)
+          : image
+            ? ({ "--banner-h": `calc(100vw * ${image.height} / ${image.width})` } as React.CSSProperties)
+            : undefined
+      }
     >
       {image ? (
         <ParallaxLayer className="-z-10">
-          <SiteImage image={image} alt="" sizes="100vw" fill priority className="object-cover object-[center_60%]" />
+          <SiteImage image={image} alt="" sizes="100vw" fill priority className={`object-cover ${position}`} />
         </ParallaxLayer>
       ) : null}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black/65 via-black/40 to-black/20" />

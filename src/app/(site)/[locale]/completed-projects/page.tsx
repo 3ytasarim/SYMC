@@ -72,7 +72,29 @@ export default async function ProjectsPage({ params }: Props) {
         eyebrow={t.eyebrow}
         intro={t.intro}
         crumbs={crumbs}
+        heightVw={45}
+        position="object-[45%_100%]"
       />
+
+      {/* As on the original page: "Who we are…" right under the banner, text kept word for word. */}
+      <section className="bg-white" aria-labelledby="who-title">
+        <div className="mx-auto flex min-h-[400px] w-full max-w-[1700px] items-center px-[15px] md:min-h-[683px]">
+          <div className="mx-auto w-full pl-4 pt-[30px] lg:w-[83.33%]">
+            <h2 id="who-title" className="text-[2.25rem] font-bold leading-[1.15] text-gold sm:text-[2.8rem]">
+              {t.whoTitle}
+            </h2>
+            <p className="mt-5 text-base leading-[1.6] text-[#777] sm:text-[1.2rem]">
+              {t.whoLines.map((line, i) => (
+                <span key={i}>
+                  {i > 0 ? <br className="hidden sm:inline" /> : null}
+                  {i > 0 ? " " : null}
+                  {line}
+                </span>
+              ))}
+            </p>
+          </div>
+        </div>
+      </section>
 
       <section id="projects" className="scroll-mt-24 bg-white py-16 md:py-24" aria-labelledby="projects-title">
         <div className="shell">

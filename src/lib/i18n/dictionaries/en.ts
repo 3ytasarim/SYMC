@@ -181,6 +181,17 @@ export const en = {
     otherServices: "Other services",
   },
   projects: {
+    whoTitle: "Who we are…",
+    /** Line by line as on the original page (the line breaks show from small tablets up). */
+    whoLines: [
+      "SYMC has been founded in 2020. Since 2020 SYMC proved that they are one of the most important",
+      "Superyacht Management and Consultancy Company in Turkey with the projects that they had finished",
+      "and the superyacht portfolio that they have managed.",
+      "With experience and the expertise that SYMC has more than 25 years as a marine surveyor and",
+      "project manager, SYMC can be your solution partner regarding all kind’s classification rules, owner",
+      "requirements, and the best quality of your existing yachts or new building activities, retrofit activities,",
+      "project consultancy, project management activities and all kind of progress reports and documentation."
+    ],
     metaTitle: "Completed Projects",
     metaDescription:
       "SYMC projects: superyacht new construction projects and full refits of motor yachts from 35 m to 50 m, including M/Y MMM, Starburst III, Ileria and Duke Town.",

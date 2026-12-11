@@ -178,6 +178,17 @@ export const fr: Dictionary = {
     otherServices: "Autres services",
   },
   projects: {
+    whoTitle: "Qui sommes-nous…",
+    /** Line by line as on the original page (the line breaks show from small tablets up). */
+    whoLines: [
+      "SYMC a été fondée en 2020. Depuis 2020, SYMC a prouvé qu’elle est l’une des plus importantes",
+      "sociétés de gestion et de conseil en superyachts de Turquie, grâce aux projets qu’elle a menés à bien",
+      "et au portefeuille de superyachts qu’elle a gérés.",
+      "Avec l’expérience et l’expertise de plus de 25 ans de SYMC en tant qu’expert maritime et",
+      "chef de projet, SYMC peut être votre partenaire pour toutes les règles de classification, les exigences",
+      "de l’armateur et la meilleure qualité de vos yachts existants ou de vos activités de construction neuve, de refit,",
+      "de conseil et de gestion de projet, ainsi que pour tous les rapports d’avancement et la documentation."
+    ],
     metaTitle: "Projets réalisés",
     metaDescription:
       "Projets SYMC : constructions neuves de superyachts et refits complets de yachts à moteur de 35 à 50 m, dont M/Y MMM, Starburst III, Ileria et Duke Town.",
