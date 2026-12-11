@@ -119,7 +119,7 @@ export default async function ServicePage({ params }: Props) {
         title={svc.title}
         crumbs={crumbs}
         image={bannerImage}
-        {...(["retrofit-refit-services", "project-management-and-consultancy", "yacht-management-service"].includes(svc.slug) ? { heightVw: 42, position: "object-[center_65%]" } : {})}
+        {...(["retrofit-refit-services", "project-management-and-consultancy", "yacht-management-service"].includes(svc.slug) ? { heightVw: 42, position: "object-[center_50%]" } : {})}
       />
 
       {/* Text and photos laid out as on the original symc.com.tr page of each service. */}
