@@ -28,21 +28,31 @@ const LAYERS = [
   { d: wavePath(40, 16, 2, 1.57, 3), opacity: 1, duration: "26s" },
 ];
 
-// Page banners: crisper, crossing bands (as on the original inner pages): a thin
-// white crest on top and several see-through layers with clearly visible edges.
-const CRISP_LAYERS = [
-  { d: wavePath(92, 24, 2, 0.3, 6), opacity: 0.22, duration: "44s" },
-  { d: wavePath(80, 26, 2, 2.6, 8), opacity: 0.26, duration: "38s" },
-  { d: wavePath(66, 22, 2, 4.4, 6), opacity: 0.3, duration: "32s" },
-  { d: wavePath(50, 20, 2, 1.2, 5), opacity: 0.34, duration: "28s" },
-  { d: wavePath(24, 12, 2, 1.57, 3), opacity: 1, duration: "24s" },
+// Page banners, as on the original inner pages: still (not drifting), one broad white
+// swell on top and wide see-through bands crossing underneath with sharp edges.
+// Drawn in a 1000 × 150 box, filled from the top edge down.
+const CRISP_PATHS = [
+  { d: "M0,0 V96 C200,62 350,46 520,50 C700,55 850,76 1000,100 V0 Z", opacity: 0.22 },
+  { d: "M0,0 V70 C300,92 600,38 1000,62 V0 Z", opacity: 0.2 },
+  { d: "M0,0 V42 C250,72 500,86 700,72 C820,62 900,42 1000,30 V0 Z", opacity: 0.26 },
+  { d: "M0,0 V8 C70,25 130,38 184,37 C300,35 380,5 472,4 C640,3 850,20 1000,42 V0 Z", opacity: 1 },
 ];
 
 export function HeroWaves({ className = "", variant = "soft" }: { className?: string; variant?: "soft" | "crisp" }) {
-  const layers = variant === "crisp" ? CRISP_LAYERS : LAYERS;
+  if (variant === "crisp") {
+    return (
+      <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 z-10 ${className}`}>
+        <svg viewBox="0 0 1000 150" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+          {CRISP_PATHS.map((p, i) => (
+            <path key={i} d={p.d} fill="currentColor" fillOpacity={p.opacity} />
+          ))}
+        </svg>
+      </div>
+    );
+  }
   return (
     <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 z-10 overflow-hidden ${className}`}>
-      {layers.map((layer, i) => (
+      {LAYERS.map((layer, i) => (
         <svg
           key={i}
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
