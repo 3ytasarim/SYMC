@@ -62,7 +62,8 @@ export default async function AboutPage({ params }: Props) {
     <>
       <JsonLd data={jsonLd} />
 
-      <SimpleBanner locale={locale} eyebrow={t.eyebrow} title={t.title} crumbs={crumbs} image={banner} />
+      {/* Band a little lower than the photo and aligned to its bottom: the photo sits higher (empty sky trimmed, the sea under the hull in view). */}
+      <SimpleBanner locale={locale} eyebrow={t.eyebrow} title={t.title} crumbs={crumbs} image={banner} heightVw={42} position="object-[center_82%]" />
 
       <section id="about" className="bg-[#5b5b5b] text-white">
         <div className="mx-auto w-full max-w-[1210px] px-5 pb-12 pt-14 lg:px-0 lg:pb-16">
