@@ -113,7 +113,14 @@ export default async function ServicePage({ params }: Props) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <SimpleBanner locale={locale} title={svc.title} crumbs={crumbs} image={bannerImage} />
+      {/* Refit, project management and yacht management: like About, a lower band aligned to the photo's lower part (empty sky trimmed). */}
+      <SimpleBanner
+        locale={locale}
+        title={svc.title}
+        crumbs={crumbs}
+        image={bannerImage}
+        {...(["retrofit-refit-services", "project-management-and-consultancy", "yacht-management-service"].includes(svc.slug) ? { heightVw: 42, position: "object-[center_82%]" } : {})}
+      />
 
       {/* Text and photos laid out as on the original symc.com.tr page of each service. */}
       <section className="bg-white">
