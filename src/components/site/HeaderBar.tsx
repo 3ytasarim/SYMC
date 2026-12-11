@@ -61,7 +61,7 @@ export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, hour
     <>
       {/* Top bar (gold, as on symc.com.tr) */}
       <div className="hidden bg-gold text-sm font-bold text-ink md:block">
-        <div className="shell flex xl:max-w-[1400px] 2xl:max-w-[1600px] items-center justify-between gap-4 py-0.5">
+        <div className="shell flex xl:max-w-[1400px] 2xl:max-w-[1800px] items-center justify-between gap-4 py-0.5">
           <div className="flex min-w-0 items-center divide-x divide-ink/25">
             {email ? (
               <a href={`mailto:${email}`} title={email} className="flex items-center gap-1.5 pr-4 uppercase transition-opacity hover:opacity-70">
@@ -110,7 +110,7 @@ export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, hour
 
       {/* Main navigation */}
       <header className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? "shadow-md" : ""}`}>
-        <div className="shell xl:max-w-[1400px] 2xl:max-w-[1600px]">
+        <div className="shell xl:max-w-[1400px] 2xl:max-w-[1800px]">
           <div
             className={`flex h-28 items-center justify-between gap-5 lg:h-44 ${isHome ? "min-[1340px]:!h-40" : ""}`}
           >

@@ -41,17 +41,15 @@ export function HomeHero({ image, h1, motto, primary, secondary, scrollLabel, sc
   return (
     <section className="on-dark relative isolate overflow-hidden bg-deep text-white min-[1340px]:-mt-6" aria-labelledby="hero-title">
       {/* Desktop: the photo fills the first screen below the top bar and the menu row (≈ 12rem); the section slides 1.5rem under the menu so the white top wave meets it, as on the original. */}
-      <div className="relative aspect-[2/1] w-full overflow-hidden min-[1340px]:aspect-auto min-[1340px]:h-[min(56vw,calc(100svh-10.5rem))] min-[1340px]:min-h-[34rem]">
+      <div className="relative aspect-[2/1] w-full overflow-hidden min-[1340px]:aspect-auto min-[1340px]:h-[40vw]">
         {image ? (
           // The photo stays steady while the page scrolls (as on the original site) instead of sliding away.
           <ParallaxLayer>
-            <Image src={image.url} alt={image.alt} fill sizes="100vw" quality={80} priority fetchPriority="high" className="hero-photo object-cover object-[center_62%]" />
+            <Image src={image.url} alt={image.alt} fill sizes="100vw" quality={80} priority fetchPriority="high" className="hero-photo object-cover object-[58%_78%]" />
           </ParallaxLayer>
         ) : null}
-        <div aria-hidden="true" className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(0_0_0/0.62),rgb(0_0_0/0.25)_45%,transparent_70%)] lg:block" />
         <HeroBokeh />
         <HeroWaves className="h-[clamp(44px,7vw,130px)] text-white" />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/40 to-transparent" />
 
         <a
           href={scrollTo}
@@ -66,14 +64,16 @@ export function HomeHero({ image, h1, motto, primary, secondary, scrollLabel, sc
       </div>
 
       <div className="lg:absolute lg:inset-0 lg:flex lg:items-center">
-        <div className="shell w-full pb-12 pt-8 lg:pb-0 lg:pt-[4vw] xl:max-w-[1400px] 2xl:max-w-[1600px]">
-          <div className="max-w-3xl">
-            <h1 id="hero-title" className="hero-in mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-gold sm:text-sm">
+        <div className="shell w-full pb-12 pt-8 lg:pb-0 lg:pt-[4vw] xl:max-w-[1400px] 2xl:max-w-[1800px]">
+          <div className="relative isolate max-w-3xl">
+            {/* The photo stays bright as on the original; only a soft shade right behind the words keeps them readable. */}
+            <div aria-hidden="true" className="absolute -inset-x-16 -inset-y-14 -z-10 hidden rounded-[50%] bg-black/45 blur-3xl lg:block" />
+            <h1 id="hero-title" className="hero-in mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-gold sm:text-sm lg:[text-shadow:0_1px_10px_rgb(0_0_0/0.6)]">
               <span aria-hidden="true" className="h-px w-10 bg-gold" />
               {h1}
             </h1>
             <p
-              className="hero-in text-3xl font-black uppercase leading-[1.1] tracking-tight sm:text-4xl xl:text-5xl lg:[text-shadow:0_2px_24px_rgb(0_0_0/0.45)]"
+              className="hero-in text-3xl font-black uppercase leading-[1.1] tracking-tight sm:text-4xl xl:text-5xl lg:[text-shadow:0_2px_18px_rgb(0_0_0/0.55)]"
               style={{ animationDelay: "0.12s" }}
             >
               <Motto text={motto} />
