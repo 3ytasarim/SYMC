@@ -90,6 +90,14 @@ export function HomeHero({ image, h1, motto, primary, secondary, scrollLabel, sc
                 {secondary.label}
                 <ChevronDown aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
               </Link>
+              {/* As on the original site: a gold square arrow that jumps down to the services. */}
+              <a
+                href={scrollTo}
+                aria-label={scrollLabel}
+                className="inline-flex h-12 w-12 items-center justify-center rounded-sm bg-gold text-ink transition-transform hover:translate-y-0.5 motion-reduce:transition-none"
+              >
+                <ChevronDown aria-hidden="true" className="h-5 w-5" />
+              </a>
             </div>
           </div>
         </div>
