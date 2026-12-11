@@ -20,11 +20,12 @@ function wavePath(base: number, amp: number, periods: number, phase: number, amp
 }
 
 // Back to front: deeper, translucent layers behind; the front layer is opaque.
+// As on symc.com.tr: one broad, gentle swell per screen width (white, lowest at the
+// sides, rising in the middle) with two see-through bands trailing below it.
 const LAYERS = [
-  { d: wavePath(78, 22, 2, 0.6, 8), opacity: 0.18, duration: "34s" },
-  { d: wavePath(62, 18, 2, 2.4, 6), opacity: 0.3, duration: "26s" },
-  { d: wavePath(46, 14, 4, 1.2, 4), opacity: 0.5, duration: "20s" },
-  { d: wavePath(26, 10, 2, 4.1, 4), opacity: 1, duration: "16s" },
+  { d: wavePath(92, 18, 2, 1.9, 5), opacity: 0.22, duration: "40s" },
+  { d: wavePath(70, 16, 2, 1.4, 4), opacity: 0.4, duration: "32s" },
+  { d: wavePath(40, 16, 2, 1.57, 3), opacity: 1, duration: "26s" },
 ];
 
 export function HeroWaves({ className = "" }: { className?: string }) {

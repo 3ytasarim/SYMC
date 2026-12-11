@@ -52,10 +52,8 @@ export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, hour
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // Desktop homepage: the logo sits inside the hero photo, so the menu row is slim and
-  // photo + projects ticker fit the first screen. The logo returns to the bar once scrolled.
+  // Desktop homepage: a slightly lower menu row so the whole hero photo fits the first screen.
   const isHome = pathname === homeHref;
-  const logoInHero = isHome && !scrolled;
 
   const isActive = (href: string) => (href === homeHref ? pathname === homeHref : pathname.startsWith(href));
 
@@ -114,11 +112,11 @@ export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, hour
       <header className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? "shadow-md" : ""}`}>
         <div className="shell xl:max-w-[1400px] 2xl:max-w-[1600px]">
           <div
-            className={`flex h-28 items-center justify-between gap-5 lg:h-44 ${isHome ? "min-[1340px]:!h-20" : ""} ${logoInHero ? "min-[1340px]:justify-end" : ""}`}
+            className={`flex h-28 items-center justify-between gap-5 lg:h-44 ${isHome ? "min-[1340px]:!h-32" : ""}`}
           >
             <Link
               href={homeHref}
-              className={`block shrink-0 ${logoInHero ? "min-[1340px]:hidden" : ""}`}
+              className="block shrink-0"
               aria-label={fill(t.nav.homeLabel, { company: companyName })}
             >
               <Image
@@ -128,7 +126,7 @@ export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, hour
                 height={1075}
                 priority
                 sizes="(min-width: 1024px) 180px, 108px"
-                className={`h-24 w-auto lg:h-40 ${isHome ? "min-[1340px]:!h-16" : ""}`}
+                className={`h-24 w-auto lg:h-40 ${isHome ? "min-[1340px]:!h-28" : ""}`}
               />
             </Link>
 
