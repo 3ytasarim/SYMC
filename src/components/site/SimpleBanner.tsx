@@ -54,7 +54,7 @@ export function SimpleBanner({
         </ParallaxLayer>
       ) : null}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black/65 via-black/40 to-black/20" />
-      <HeroWaves className="h-[clamp(28px,4vw,72px)] text-white" />
+      <HeroWaves className="h-[clamp(20px,2.8vw,50px)] text-white" />
       <div className="shell w-full pt-10 md:pt-16">
         {crumbs && crumbs.length > 1 ? (
           <div className="mb-4">
