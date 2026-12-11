@@ -41,7 +41,7 @@ export function HomeHero({ image, h1, motto, primary, secondary, scrollLabel, sc
   return (
     <section className="on-dark relative isolate overflow-hidden bg-deep text-white min-[1340px]:-mt-6" aria-labelledby="hero-title">
       {/* Desktop: the photo fills the first screen below the top bar and the menu row (≈ 12rem); the section slides 1.5rem under the menu so the white top wave meets it, as on the original. */}
-      <div className="relative aspect-[2/1] w-full overflow-hidden min-[1340px]:aspect-auto min-[1340px]:h-[40vw]">
+      <div className="relative aspect-[2/1] w-full overflow-hidden min-[1340px]:aspect-auto min-[1340px]:h-[44vw]">
         {image ? (
           // The photo stays steady while the page scrolls (as on the original site) instead of sliding away.
           <ParallaxLayer>
