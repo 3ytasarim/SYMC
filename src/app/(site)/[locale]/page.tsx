@@ -91,8 +91,7 @@ export default async function HomePage({ params }: Props) {
         image={s.homeHeroImage}
         h1={h.heroH1}
         motto={h.heroTitle}
-        primary={{ href: r.contact, label: t.common.contactUs }}
-        secondary={{ href: "#services", label: h.servicesHeading }}
+        primary={{ href: r.contact, label: t.nav.contact }}
         scrollLabel={h.heroScroll}
         scrollTo="#services"
       />
