@@ -53,12 +53,12 @@ export function SimpleBanner({
         ) : null}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/[0.21]" />
         <HeroWaves variant="crisp" className="h-[118px] text-white" />
-        <div className="relative px-5 pt-[118px] lg:pb-[107px] lg:pt-0">
+        <div className="relative flex items-center gap-4 px-5 md:gap-5 pt-[118px] lg:pb-[107px] lg:pt-0">
           <h1 className="text-[3rem] font-bold leading-[1.3] text-gold md:text-[4.25rem]">{title}</h1>
           <a
             href="#page-content"
             aria-label={scrollLabel}
-            className="mx-auto mt-3 flex h-[39px] w-[33px] items-center justify-center bg-gold text-white transition-transform hover:translate-y-0.5 motion-reduce:transition-none"
+            className="flex h-[39px] w-[33px] shrink-0 items-center justify-center bg-gold text-white transition-transform hover:translate-y-0.5 motion-reduce:transition-none"
           >
             <ChevronDown aria-hidden="true" className="h-4 w-4" />
           </a>
