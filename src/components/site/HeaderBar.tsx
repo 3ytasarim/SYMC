@@ -52,9 +52,6 @@ export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, hour
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // Desktop homepage: a slightly lower menu row so the whole hero photo fits the first screen.
-  const isHome = pathname === homeHref;
-
   const isActive = (href: string) => (href === homeHref ? pathname === homeHref : pathname.startsWith(href));
 
   return (
@@ -112,7 +109,7 @@ export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, hour
       <header className={`relative z-50 bg-white transition-shadow duration-300 ${scrolled ? "shadow-md" : ""}`}>
         <div className="shell xl:max-w-[1400px] 2xl:max-w-[1800px]">
           <div
-            className={`flex h-24 items-center justify-between gap-5 lg:h-40 ${isHome ? "min-[1340px]:!h-36" : ""}`}
+            className="flex h-[109px] items-center justify-between gap-5 lg:h-[168px]"
           >
             <Link
               href={homeHref}
@@ -125,8 +122,8 @@ export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, hour
                 width={1200}
                 height={1075}
                 priority
-                sizes="(min-width: 1024px) 180px, 108px"
-                className={`h-20 w-auto lg:h-36 ${isHome ? "min-[1340px]:!h-32" : ""}`}
+                sizes="(min-width: 1024px) 172px, 118px"
+                className="h-[105px] w-auto lg:h-[154px]"
               />
             </Link>
 
