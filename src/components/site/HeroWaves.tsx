@@ -28,23 +28,22 @@ const LAYERS = [
   { d: wavePath(40, 16, 2, 1.57, 3), opacity: 1, duration: "26s" },
 ];
 
-// Page banners, as on the original inner pages: still (not drifting), one broad white
-// swell on top and wide see-through bands crossing underneath with sharp edges.
-// Drawn in a 1000 × 150 box, filled from the top edge down.
+// Page banners: the wave of the original symc.com.tr inner pages, 1:1 — five white
+// layers (5–30 % and solid) in a 1000 × 300 box, turned upside down and hung from the
+// top edge at a fixed 150 px height, still (not drifting).
 const CRISP_PATHS = [
-  { d: "M0,0 V96 C200,62 350,46 520,50 C700,55 850,76 1000,100 V0 Z", opacity: 0.22 },
-  { d: "M0,0 V70 C300,92 600,38 1000,62 V0 Z", opacity: 0.2 },
-  { d: "M0,0 V42 C250,72 500,86 700,72 C820,62 900,42 1000,30 V0 Z", opacity: 0.26 },
-  // Front white: on wide screens the band slides under the menu, so this edge rises
-  // into the menu area in a few gentle swells and dips lowest under the logo.
-  { d: "M0,0 V46 C60,62 120,72 200,70 C260,68 290,18 340,16 C390,14 430,50 470,50 C510,50 525,16 560,16 C600,16 615,42 650,42 C685,42 700,8 725,8 C755,8 765,42 790,42 C815,42 830,24 850,24 C880,24 900,46 920,46 C945,46 955,6 975,6 C990,6 996,30 1000,40 V0 Z", opacity: 1 },
+  { d: "M1014 264V386H206L34 300C34 300 344.42 277.16 436 221C542 156 590 160 704 209C811 255 899.11 214.94 979 346L1014 264Z", opacity: 0.05 },
+  { d: "M-302 55C-302 55 -66.73 263.25 50 214C178 160 283 116 353 141C445.68 174.1 534.28 256.19 588 249C692.9 235 764.52 75.94 855 131C940.61 183.09 1000 254 1000 254V328L-306 338L-302 55Z", opacity: 0.1 },
+  { d: "M-286 255C-286 255 -72 152 52 126C176 100 255 155 436 227C581.57 284.91 614.7 277.79 708 227C787 184 1009 3.0001 1093 164C1146 265.63 1031 293 1031 293L924 377L-288 389L-286 255Z", opacity: 0.15 },
+  { d: "M-24 69C-24 69 275.68 370.66 389 314C397 310 622 316 673 356C690.47 369.7 845 224 890 182C944.8 130.85 1018 92 1078 143C1154.12 207.7 1196 242 1196 242L1184 374L-28 386L-24 69Z", opacity: 0.3 },
+  { d: "M-12 201C-12 201 58 284 182 258C306 232 342.29 221.23 456 264C565 305 640.82 288.36 721 249C776 222 837.5 191.31 935 253C984 284 1030 279 1030 279L1024 430L-12 440V201Z", opacity: 1 },
 ];
 
 export function HeroWaves({ className = "", variant = "soft" }: { className?: string; variant?: "soft" | "crisp" }) {
   if (variant === "crisp") {
     return (
       <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 z-10 ${className}`}>
-        <svg viewBox="0 0 1000 150" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+        <svg viewBox="0 0 1000 300" preserveAspectRatio="none" className="absolute inset-0 h-full w-full rotate-180">
           {CRISP_PATHS.map((p, i) => (
             <path key={i} d={p.d} fill="currentColor" fillOpacity={p.opacity} />
           ))}

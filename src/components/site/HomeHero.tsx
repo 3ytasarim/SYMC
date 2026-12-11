@@ -51,16 +51,6 @@ export function HomeHero({ image, h1, motto, primary, secondary, scrollLabel, sc
         <HeroBokeh />
         <HeroWaves className="h-[clamp(44px,7vw,130px)] text-white" />
 
-        <a
-          href={scrollTo}
-          aria-label={scrollLabel}
-          className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em] text-white/80 transition-colors hover:text-gold lg:flex"
-        >
-          {scrollLabel}
-          <span className="flex h-10 w-6 justify-center rounded-full border border-white/50 pt-2">
-            <span className="hero-scroll-dot h-2 w-1 rounded-full bg-gold" />
-          </span>
-        </a>
       </div>
 
       <div className="lg:absolute lg:inset-0 lg:flex lg:items-center">

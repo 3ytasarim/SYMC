@@ -109,7 +109,7 @@ export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, hour
       </div>
 
       {/* Main navigation */}
-      <header className={`relative z-50 bg-transparent transition-shadow duration-300 ${scrolled ? "shadow-md" : ""}`}>
+      <header className={`relative z-50 bg-white transition-shadow duration-300 ${scrolled ? "shadow-md" : ""}`}>
         <div className="shell xl:max-w-[1400px] 2xl:max-w-[1800px]">
           <div
             className={`flex h-24 items-center justify-between gap-5 lg:h-40 ${isHome ? "min-[1340px]:!h-36" : ""}`}
