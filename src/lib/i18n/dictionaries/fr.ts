@@ -145,7 +145,7 @@ export const fr: Dictionary = {
       { title: "Gestion de projet et conseil", text: "L’équipe de SYMC compte des chefs de projet et des responsables de bureau de gestion de projet issus de chantiers navals." },
     ],
     intro:
-      "SYMC s’est imposée comme l’une des principales sociétés de refit, de réparation et de construction neuve de superyachts, grâce aux projets qu’elle a menés à bien et au portefeuille de superyachts qu’elle a gérés pour des armateurs du monde entier.",
+      "SYMC a été fondée en 2020. Depuis 2020, SYMC a prouvé qu’elle est l’une des plus importantes sociétés de gestion et de conseil en superyachts de Turquie, grâce aux projets qu’elle a menés à bien et au portefeuille de superyachts qu’elle a gérés.",
     contact: "Contact",
     completedProjects: "Projets réalisés",
     expertiseEyebrow: "Plus de 25 ans",

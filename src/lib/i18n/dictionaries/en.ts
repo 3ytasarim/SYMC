@@ -140,21 +140,21 @@ export const en = {
     title: "About SYMC",
     eyebrow: "About SYMC",
     heroTitle: "There is someone who",
-    heroTitle2: "cares ABOUT your yacht.",
+    heroTitle2: "cares ABOUT your yacht..",
     /** The three points of the original symc.com.tr About page. */
     points: [
-      { title: "New Construction Management", text: "SYMC will be the trusted partner and representative between you and the shipyard." },
-      { title: "Refit Services", text: "All you have to do is plan your next vacation with your renewed boat." },
+      { title: "New Build Management", text: "SYMC will be the trusted partner and representative between you and the shipyard." },
+      { title: "Refit Services", text: "All you had to do is to plan your next vacation with your renewed boat." },
       { title: "Project Management and Consultancy", text: "SYMC’s team includes project managers and project management office managers with shipyard experience." },
     ],
     intro:
-      "SYMC has proved to be one of the leading superyacht refit, repair and new construction companies, with the projects it has finished and the superyacht portfolio it has managed for owners all over the world.",
+      "SYMC has been founded in 2020. Since 2020 SYMC proved that they are one of the most important Superyacht Management and Consultancy Company in Turkey with the projects that they had finished and the superyacht portfolio that they have managed.",
     contact: "Contact",
     completedProjects: "Completed Projects",
     expertiseEyebrow: "Over 25 years",
     expertiseTitle: "Your solution partner",
     expertise:
-      "With over 25 years of experience and expertise as a marine surveyor and project manager, SYMC can be your solution partner for all kinds of classification rules, owner requirements and the best quality for your existing yacht or new construction — covering refit and retrofit work, new construction projects, project consultancy, project management, and all kinds of progress reports and documentation.",
+      "With experience and the expertise that SYMC has more than 25 years as a marine surveyor and project manager, SYMC can be your solution partner regarding all kind’s classification rules, owner requirements, and the best quality of your existing yachts or new building activities, retrofit activities, project consultancy, project management activities and all kind of progress reports and documentation.",
     steps: [
       "Refit and retrofit of existing yachts",
       "New construction projects",
