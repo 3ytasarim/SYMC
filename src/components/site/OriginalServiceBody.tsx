@@ -53,7 +53,8 @@ export function OriginalServiceBody({ slug, title, html, highlights, images, con
       <div className="mx-auto grid w-full max-w-[1820px] grid-cols-1 gap-8 px-[15px] md:pr-16 pb-16 pt-[55px] md:grid-cols-3 md:gap-[30px]">
         <Photo image={first} className="aspect-[100/61] md:mt-16" sizes="(min-width: 768px) 33vw, 100vw" />
         <div>
-          <h2 className={TITLE}>{title}</h2>
+          {/* As on the original page: a larger gold title (Lato bold, 2.25rem × 1.3 lead). */}
+          <h2 className="mb-4 text-[1.95rem] font-bold leading-[1.1] text-gold sm:text-[2.925rem]">{title}</h2>
           <RichText html={html} className={BODY} />
           {contact}
         </div>
