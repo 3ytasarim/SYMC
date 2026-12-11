@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { ContactForm } from "@/components/site/ContactForm";
+import Image from "next/image";
 import { JsonLd } from "@/components/site/JsonLd";
 import { SimpleBanner } from "@/components/site/SimpleBanner";
 import { getImageByKey } from "@/lib/data/media-lookup";
@@ -58,69 +57,61 @@ export default async function ContactPage({ params }: Props) {
     locale,
   });
 
-  const details = [
-    address && { Icon: MapPin, label: t.address, value: address, href: s.googleMapsUrl || undefined },
-    s.phone && { Icon: Phone, label: t.phone, value: s.phone, href: telHref(s.phone) },
-    s.email && { Icon: Mail, label: t.email, value: s.email, href: `mailto:${s.email}` },
-    s.openingHours && { Icon: Clock, label: t.hours, value: s.openingHours },
-    s.whatsappUrl && { Icon: MessageCircle, label: t.whatsapp, value: s.phone || t.messageUs, href: s.whatsappUrl },
-  ].filter(Boolean) as { Icon: typeof MapPin; label: string; value: string; href?: string }[];
+  // The four boxes of the original symc.com.tr Contact page, with its own icons.
+  const boxes: { icon: string; label: string; lines: string[]; href?: string; extra?: string }[] = [
+    { icon: "map-pin-2-fill-2", label: t.adress, lines: [t.addressText], href: s.googleMapsUrl || undefined },
+    { icon: "time-fill", label: t.hoursLabel, lines: [t.hoursText], extra: t.service },
+    ...(s.email ? [{ icon: "mail-open-fill", label: t.email, lines: [s.email], href: `mailto:${s.email}` }] : []),
+    ...(s.phone ? [{ icon: "phone-fill", label: t.phone, lines: [s.phone], href: telHref(s.phone) }] : []),
+  ];
 
   return (
     <>
       <JsonLd data={jsonLd} />
-      <SimpleBanner
-        image={banner}
-        locale={locale}
-        title={t.title}
-        crumbs={crumbs}
-      />
+      <SimpleBanner image={banner} locale={locale} title={t.title} centered heightClass="h-[557px] lg:h-[773px]" position="object-[55%_100%]" />
 
-      <section className="bg-white py-16">
-        <div className="shell grid grid-cols-1 gap-12 lg:grid-cols-2">
-          <div>
-            <h2 className="display-3 mb-8 text-neutral-900">{t.info}</h2>
-            <ul className="mb-10 space-y-6">
-              {details.map(({ Icon, label, value, href }) => (
-                <li key={label} className="flex items-start gap-4">
-                  <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold/10">
-                    <Icon className="h-5 w-5 text-gold-ink" />
-                  </span>
-                  <div>
-                    <p className="mb-1 text-xs font-bold uppercase tracking-wide text-neutral-500">{label}</p>
-                    {href ? (
-                      <a
-                        href={href}
-                        className="font-medium leading-relaxed text-neutral-800 transition-colors hover:text-gold-ink"
-                        {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      >
-                        {value}
-                      </a>
-                    ) : (
-                      <p className="font-medium leading-relaxed text-neutral-800">{value}</p>
+      {/* As on the original page: one white card over the bottom of the photo, contact boxes left, map right. */}
+      <section className="bg-white px-[15px] pb-[30px] pt-[30px] lg:pt-0">
+        <div className="relative z-10 mx-auto max-w-[1340px] bg-white px-5 pb-[30px] pt-[50px] lg:-mt-[107px]">
+          <div className="mx-auto grid max-w-[1206px] grid-cols-1 lg:grid-cols-2">
+            <div className="px-[15px]">
+              <h2 className="mb-[43px] text-[1.92rem] font-bold leading-[1.3] text-gold">{t.us}</h2>
+              <ul className="grid grid-cols-1 sm:grid-cols-2">
+                {boxes.map(({ icon, label, lines, href, extra }) => (
+                  <li key={icon} className="pb-[45px] pr-[15px]">
+                    <Image src={`/brand/contact/${icon}.png`} alt="" width={54} height={54} className="h-[54px] w-[54px]" />
+                    <h3 className="mb-[10px] mt-4 text-[1.25rem] font-bold uppercase leading-6 tracking-[1px] text-[#555]">{label}</h3>
+                    {lines.map((line) =>
+                      href ? (
+                        <a
+                          key={line}
+                          href={href}
+                          className="block text-base leading-[1.6] text-[#777] transition-colors hover:text-gold-ink"
+                          {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        >
+                          {line}
+                        </a>
+                      ) : (
+                        <p key={line} className="text-base leading-[1.6] text-[#777]">{line}</p>
+                      ),
                     )}
-                  </div>
-                </li>
-              ))}
-            </ul>
+                    {extra ? <h3 className="mt-5 text-[1.25rem] font-bold uppercase leading-6 tracking-[1px] text-[#555]">{extra}</h3> : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-            {s.googleMapsEmbedUrl ? (
-              <div className="h-72 overflow-hidden rounded-lg shadow-md">
+            <div className="px-[15px]">
+              <h2 className="mb-[43px] text-[1.92rem] font-bold leading-[1.3] text-gold">{t.location}</h2>
+              {s.googleMapsEmbedUrl ? (
                 <iframe
                   src={s.googleMapsEmbedUrl}
                   title={fill(t.map, { company: s.companyName, address })}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="block h-full w-full border-0"
+                  className="block h-[450px] w-full border-0"
                 />
-              </div>
-            ) : null}
-          </div>
-
-          <div>
-            <h2 className="display-3 mb-8 text-neutral-900">{t.send}</h2>
-            <div className="rounded-lg border border-neutral-100 bg-bone p-6 md:p-8">
-              <ContactForm locale={locale} />
+              ) : null}
             </div>
           </div>
         </div>

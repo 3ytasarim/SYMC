@@ -24,6 +24,8 @@ export function SimpleBanner({
   image,
   heightVw,
   position = "object-[center_60%]",
+  centered = false,
+  heightClass,
 }: {
   locale?: Locale;
   title: string;
@@ -35,7 +37,36 @@ export function SimpleBanner({
   heightVw?: number;
   /** object-position class of the photo. */
   position?: string;
+  /** Original Contact page style: gold title centred with the arrow below it, light overlay, no breadcrumbs. */
+  centered?: boolean;
+  /** Height classes replacing the default photo-proportion height. */
+  heightClass?: string;
 }) {
+  const scrollLabel = getDictionary(locale ?? DEFAULT_LOCALE).home.heroScroll;
+  if (centered) {
+    return (
+      <section className={`on-dark relative isolate flex flex-col items-center justify-center overflow-hidden bg-deep text-center ${heightClass ?? "h-[557px]"}`}>
+        {image ? (
+          <ParallaxLayer className="-z-10">
+            <SiteImage image={image} alt="" sizes="100vw" fill priority className={`object-cover ${position}`} />
+          </ParallaxLayer>
+        ) : null}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/[0.21]" />
+        <HeroWaves variant="crisp" className="h-[118px] text-white" />
+        <div className="relative px-5 pt-[118px] lg:pb-[107px] lg:pt-0">
+          <h1 className="text-[3rem] font-bold leading-[1.3] text-gold md:text-[4.25rem]">{title}</h1>
+          <a
+            href="#page-content"
+            aria-label={scrollLabel}
+            className="mx-auto mt-3 flex h-[39px] w-[33px] items-center justify-center bg-gold text-white transition-transform hover:translate-y-0.5 motion-reduce:transition-none"
+          >
+            <ChevronDown aria-hidden="true" className="h-4 w-4" />
+          </a>
+        </div>
+        <span id="page-content" aria-hidden="true" className="absolute bottom-0" />
+      </section>
+    );
+  }
   return (
     // Height follows the photo's own proportions, so the whole photo shows uncropped (min 20rem for the text on phones).
     <section
@@ -67,7 +98,7 @@ export function SimpleBanner({
           <h1 className="max-w-4xl text-3xl font-black leading-tight tracking-tight md:text-5xl">{title}</h1>
           <a
             href="#page-content"
-            aria-label={getDictionary(locale ?? DEFAULT_LOCALE).home.heroScroll}
+            aria-label={scrollLabel}
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-gold text-ink transition-transform hover:translate-y-0.5 motion-reduce:transition-none"
           >
             <ChevronDown aria-hidden="true" className="h-5 w-5" />
