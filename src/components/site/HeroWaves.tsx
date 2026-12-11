@@ -35,7 +35,9 @@ const CRISP_PATHS = [
   { d: "M0,0 V96 C200,62 350,46 520,50 C700,55 850,76 1000,100 V0 Z", opacity: 0.22 },
   { d: "M0,0 V70 C300,92 600,38 1000,62 V0 Z", opacity: 0.2 },
   { d: "M0,0 V42 C250,72 500,86 700,72 C820,62 900,42 1000,30 V0 Z", opacity: 0.26 },
-  { d: "M0,0 V4 C70,13 130,20 184,19 C300,18 380,3 472,2 C640,2 850,10 1000,22 V0 Z", opacity: 1 },
+  // Front white: on wide screens the band slides under the menu, so this edge rises
+  // into the menu area in a few gentle swells and dips lowest under the logo.
+  { d: "M0,0 V46 C60,62 120,72 200,70 C260,68 290,18 340,16 C390,14 430,50 470,50 C510,50 525,16 560,16 C600,16 615,42 650,42 C685,42 700,8 725,8 C755,8 765,42 790,42 C815,42 830,24 850,24 C880,24 900,46 920,46 C945,46 955,6 975,6 C990,6 996,30 1000,40 V0 Z", opacity: 1 },
 ];
 
 export function HeroWaves({ className = "", variant = "soft" }: { className?: string; variant?: "soft" | "crisp" }) {

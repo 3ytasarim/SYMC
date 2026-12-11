@@ -73,8 +73,6 @@ export default async function ContactPage({ params }: Props) {
         image={banner}
         locale={locale}
         title={t.title}
-        eyebrow={t.eyebrow}
-        intro={t.intro}
         crumbs={crumbs}
       />
 
