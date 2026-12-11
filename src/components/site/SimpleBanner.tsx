@@ -50,16 +50,18 @@ export function SimpleBanner({
           </div>
         ) : null}
         {eyebrow ? <p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-gold">{eyebrow}</p> : null}
-        <h1 className="max-w-4xl text-3xl font-black leading-tight tracking-tight md:text-5xl">{title}</h1>
+        {/* As on the original site: a small gold arrow right beside the title jumps to the page content. */}
+        <div className="flex items-center gap-4 md:gap-5">
+          <h1 className="max-w-4xl text-3xl font-black leading-tight tracking-tight md:text-5xl">{title}</h1>
+          <a
+            href="#page-content"
+            aria-label={getDictionary(locale ?? DEFAULT_LOCALE).home.heroScroll}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-gold text-ink transition-transform hover:translate-y-0.5 motion-reduce:transition-none"
+          >
+            <ChevronDown aria-hidden="true" className="h-5 w-5" />
+          </a>
+        </div>
         {intro ? <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 md:text-lg">{intro}</p> : null}
-        {/* As on the original site: a small gold arrow under the title jumps to the page content. */}
-        <a
-          href="#page-content"
-          aria-label={getDictionary(locale ?? DEFAULT_LOCALE).home.heroScroll}
-          className="mt-5 flex h-9 w-9 items-center justify-center rounded-sm bg-gold text-ink transition-transform hover:translate-y-0.5 motion-reduce:transition-none"
-        >
-          <ChevronDown aria-hidden="true" className="h-5 w-5" />
-        </a>
       </div>
       {/* Jump target of the arrow: the end of the band (the sticky menu stays clear of it). */}
       <span id="page-content" aria-hidden="true" className="absolute bottom-0 scroll-mt-28 lg:scroll-mt-44" />
