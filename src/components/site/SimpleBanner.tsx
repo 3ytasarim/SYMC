@@ -45,14 +45,13 @@ export function SimpleBanner({
   const scrollLabel = getDictionary(locale ?? DEFAULT_LOCALE).home.heroScroll;
   if (centered) {
     return (
-      <section className={`on-dark relative isolate flex flex-col items-center justify-center overflow-hidden bg-deep text-center ${heightClass ?? "h-[557px]"}`}>
-        {image ? (
-          <ParallaxLayer className="-z-10">
-            <SiteImage image={image} alt="" sizes="100vw" fill priority className={`object-cover ${position}`} />
-          </ParallaxLayer>
-        ) : null}
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/[0.21]" />
-        <HeroWaves variant="crisp" className="h-[118px] text-white" />
+      <section className={`on-dark relative isolate flex flex-col items-center justify-center overflow-hidden bg-white text-center ${heightClass ?? "h-[557px]"}`}>
+        {/* Photo, shade and top wave move together, so the wave never tears away from the photo while scrolling. */}
+        <ParallaxLayer className="-z-10 bg-deep">
+          {image ? <SiteImage image={image} alt="" sizes="100vw" fill priority className={`object-cover ${position}`} /> : null}
+          <div aria-hidden="true" className="absolute inset-0 bg-black/[0.21]" />
+          <HeroWaves variant="crisp" className="h-[118px] text-white" />
+        </ParallaxLayer>
         <div className="relative flex items-center gap-4 px-5 md:gap-5 pt-[118px] lg:pb-[107px] lg:pt-0">
           <h1 className="text-[3rem] font-bold leading-[1.3] text-gold md:text-[4.25rem]">{title}</h1>
           <a
@@ -70,7 +69,7 @@ export function SimpleBanner({
   return (
     // Height follows the photo's own proportions, so the whole photo shows uncropped (min 20rem for the text on phones).
     <section
-      className="on-dark relative isolate flex h-[max(20rem,var(--banner-h,43vw))] flex-col justify-center overflow-hidden bg-deep text-white"
+      className="on-dark relative isolate flex h-[max(20rem,var(--banner-h,43vw))] flex-col justify-center overflow-hidden bg-white text-white"
       style={
         heightVw
           ? ({ "--banner-h": `${heightVw}vw` } as React.CSSProperties)
@@ -79,13 +78,12 @@ export function SimpleBanner({
             : undefined
       }
     >
-      {image ? (
-        <ParallaxLayer className="-z-10">
-          <SiteImage image={image} alt="" sizes="100vw" fill priority className={`object-cover ${position}`} />
-        </ParallaxLayer>
-      ) : null}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black/65 via-black/40 to-black/20" />
-      <HeroWaves variant="crisp" className="h-[150px] text-white" />
+      {/* Photo, shade and top wave move together, so the wave never tears away from the photo while scrolling. */}
+      <ParallaxLayer className="-z-10 bg-deep">
+        {image ? <SiteImage image={image} alt="" sizes="100vw" fill priority className={`object-cover ${position}`} /> : null}
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/40 to-black/20" />
+        <HeroWaves variant="crisp" className="h-[150px] text-white" />
+      </ParallaxLayer>
       <div className="shell w-full pt-10 md:pt-16">
         {crumbs && crumbs.length > 1 ? (
           <div className="mb-4">

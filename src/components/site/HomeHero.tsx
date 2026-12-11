@@ -41,15 +41,18 @@ export function HomeHero({ image, h1, motto, primary, secondary, scrollLabel, sc
   return (
     <section className="on-dark relative isolate overflow-hidden bg-deep text-white min-[1340px]:-mt-6" aria-labelledby="hero-title">
       {/* Desktop: the photo fills the first screen below the top bar and the menu row (≈ 12rem); the section slides 1.5rem under the menu so the white top wave meets it, as on the original. */}
-      <div className="relative aspect-[2/1] w-full overflow-hidden min-[1340px]:aspect-auto min-[1340px]:h-[44vw]">
+      <div className="relative aspect-[2/1] w-full overflow-hidden bg-white min-[1340px]:aspect-auto min-[1340px]:h-[44vw]">
         {image ? (
           // The photo stays steady while the page scrolls (as on the original site) instead of sliding away.
-          <ParallaxLayer speed={0.25}>
+          // Photo and top wave move together, so the wave never tears away from the photo while scrolling.
+          <ParallaxLayer speed={0.25} className="bg-deep">
             <Image src={image.url} alt={image.alt} fill sizes="100vw" quality={80} priority fetchPriority="high" className="hero-photo object-cover object-[58%_100%]" />
+            <HeroBokeh />
+            <HeroWaves className="h-[clamp(44px,7vw,130px)] text-white" />
           </ParallaxLayer>
-        ) : null}
-        <HeroBokeh />
-        <HeroWaves className="h-[clamp(44px,7vw,130px)] text-white" />
+        ) : (
+          <HeroWaves className="h-[clamp(44px,7vw,130px)] text-white" />
+        )}
 
       </div>
 
