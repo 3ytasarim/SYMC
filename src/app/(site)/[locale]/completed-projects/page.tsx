@@ -69,7 +69,6 @@ export default async function ProjectsPage({ params }: Props) {
         image={banner}
         locale={locale}
         title={t.title}
-        eyebrow={t.eyebrow}
         intro={t.intro}
         crumbs={crumbs}
         heightVw={45}
