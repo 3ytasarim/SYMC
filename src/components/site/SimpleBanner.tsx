@@ -75,8 +75,8 @@ export function SimpleBanner({
         </div>
         {intro ? <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 md:text-lg">{intro}</p> : null}
       </div>
-      {/* Jump target of the arrow: the end of the band (the sticky menu stays clear of it). */}
-      <span id="page-content" aria-hidden="true" className="absolute bottom-0 scroll-mt-28 lg:scroll-mt-44" />
+      {/* Jump target of the arrow: the end of the band (the menu no longer follows the page, so no offset is needed). */}
+      <span id="page-content" aria-hidden="true" className="absolute bottom-0" />
     </section>
   );
 }

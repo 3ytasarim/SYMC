@@ -99,7 +99,7 @@ export default async function HomePage({ params }: Props) {
 
 
       {/* As on the original homepage: light grey section, full-width row of white boxes. */}
-      <section id="services" className="scroll-mt-24 bg-[#f4f4f4] py-[73px]" aria-labelledby="services-title">
+      <section id="services" className="bg-[#f4f4f4] py-[73px]" aria-labelledby="services-title">
         <div className="mx-auto w-full max-w-[1800px] px-4 lg:px-0">
           <ServicesGrid id="services-title" heading={h.servicesHeading} boxes={serviceBoxes} />
         </div>

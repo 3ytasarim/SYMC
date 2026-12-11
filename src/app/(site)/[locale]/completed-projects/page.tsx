@@ -94,7 +94,7 @@ export default async function ProjectsPage({ params }: Props) {
         </div>
       </section>
 
-      <section id="projects" className="scroll-mt-24 bg-white py-16 md:py-24" aria-labelledby="projects-title">
+      <section id="projects" className="bg-white py-16 md:py-24" aria-labelledby="projects-title">
         <div className="shell">
           <h2 id="projects-title" className="sr-only">
             {t.listLabel}

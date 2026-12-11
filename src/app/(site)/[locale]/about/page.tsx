@@ -64,7 +64,7 @@ export default async function AboutPage({ params }: Props) {
 
       <SimpleBanner locale={locale} eyebrow={t.eyebrow} title={t.title} crumbs={crumbs} image={banner} />
 
-      <section id="about" className="scroll-mt-24 bg-[#5b5b5b] text-white">
+      <section id="about" className="bg-[#5b5b5b] text-white">
         <div className="mx-auto w-full max-w-[1210px] px-5 pb-12 pt-14 lg:px-0 lg:pb-16">
           <div className="space-y-5 text-base leading-[1.6] sm:text-[1.4rem]">
             <p>{t.intro}</p>
