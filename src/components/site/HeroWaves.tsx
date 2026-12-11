@@ -28,10 +28,21 @@ const LAYERS = [
   { d: wavePath(40, 16, 2, 1.57, 3), opacity: 1, duration: "26s" },
 ];
 
-export function HeroWaves({ className = "" }: { className?: string }) {
+// Page banners: crisper, crossing bands (as on the original inner pages): a thin
+// white crest on top and several see-through layers with clearly visible edges.
+const CRISP_LAYERS = [
+  { d: wavePath(92, 24, 2, 0.3, 6), opacity: 0.22, duration: "44s" },
+  { d: wavePath(80, 26, 2, 2.6, 8), opacity: 0.26, duration: "38s" },
+  { d: wavePath(66, 22, 2, 4.4, 6), opacity: 0.3, duration: "32s" },
+  { d: wavePath(50, 20, 2, 1.2, 5), opacity: 0.34, duration: "28s" },
+  { d: wavePath(24, 12, 2, 1.57, 3), opacity: 1, duration: "24s" },
+];
+
+export function HeroWaves({ className = "", variant = "soft" }: { className?: string; variant?: "soft" | "crisp" }) {
+  const layers = variant === "crisp" ? CRISP_LAYERS : LAYERS;
   return (
     <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 z-10 overflow-hidden ${className}`}>
-      {LAYERS.map((layer, i) => (
+      {layers.map((layer, i) => (
         <svg
           key={i}
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
