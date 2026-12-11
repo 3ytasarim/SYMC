@@ -112,7 +112,7 @@ export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, hour
       <header className={`relative z-50 bg-white transition-shadow duration-300 ${scrolled ? "shadow-md" : ""}`}>
         <div className="shell xl:max-w-[1400px] 2xl:max-w-[1800px]">
           <div
-            className={`flex h-28 items-center justify-between gap-5 lg:h-44 ${isHome ? "min-[1340px]:!h-40" : ""}`}
+            className={`flex h-24 items-center justify-between gap-5 lg:h-40 ${isHome ? "min-[1340px]:!h-36" : ""}`}
           >
             <Link
               href={homeHref}
@@ -126,7 +126,7 @@ export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, hour
                 height={1075}
                 priority
                 sizes="(min-width: 1024px) 180px, 108px"
-                className={`h-24 w-auto lg:h-40 ${isHome ? "min-[1340px]:!h-36" : ""}`}
+                className={`h-20 w-auto lg:h-36 ${isHome ? "min-[1340px]:!h-32" : ""}`}
               />
             </Link>
 
