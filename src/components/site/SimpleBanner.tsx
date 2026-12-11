@@ -39,7 +39,7 @@ export function SimpleBanner({
   return (
     // Height follows the photo's own proportions, so the whole photo shows uncropped (min 20rem for the text on phones).
     <section
-      className="on-dark relative isolate -mt-2 flex h-[max(20rem,var(--banner-h,43vw))] lg:-mt-3 flex-col justify-center overflow-hidden bg-deep text-white"
+      className="on-dark relative isolate flex h-[max(20rem,var(--banner-h,43vw))] flex-col justify-center overflow-hidden bg-deep text-white"
       style={
         heightVw
           ? ({ "--banner-h": `${heightVw}vw` } as React.CSSProperties)

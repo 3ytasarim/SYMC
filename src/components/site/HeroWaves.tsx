@@ -35,7 +35,7 @@ const CRISP_PATHS = [
   { d: "M0,0 V96 C200,62 350,46 520,50 C700,55 850,76 1000,100 V0 Z", opacity: 0.22 },
   { d: "M0,0 V70 C300,92 600,38 1000,62 V0 Z", opacity: 0.2 },
   { d: "M0,0 V42 C250,72 500,86 700,72 C820,62 900,42 1000,30 V0 Z", opacity: 0.26 },
-  { d: "M0,0 V8 C70,25 130,38 184,37 C300,35 380,5 472,4 C640,3 850,20 1000,42 V0 Z", opacity: 1 },
+  { d: "M0,0 V4 C70,13 130,20 184,19 C300,18 380,3 472,2 C640,2 850,10 1000,22 V0 Z", opacity: 1 },
 ];
 
 export function HeroWaves({ className = "", variant = "soft" }: { className?: string; variant?: "soft" | "crisp" }) {
