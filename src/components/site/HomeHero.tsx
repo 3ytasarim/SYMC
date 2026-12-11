@@ -45,7 +45,7 @@ export function HomeHero({ image, h1, motto, primary, secondary, scrollLabel, sc
         {image ? (
           // The photo stays steady while the page scrolls (as on the original site) instead of sliding away.
           <ParallaxLayer>
-            <Image src={image.url} alt={image.alt} fill sizes="100vw" quality={80} priority fetchPriority="high" className="hero-photo object-cover object-[58%_78%]" />
+            <Image src={image.url} alt={image.alt} fill sizes="100vw" quality={80} priority fetchPriority="high" className="hero-photo object-cover object-[58%_90%]" />
           </ParallaxLayer>
         ) : null}
         <HeroBokeh />
