@@ -13,5 +13,5 @@ export const SERVICE_CONTENT_KEYS: Record<string, string[]> = {
 };
 
 /** Page title photos of the original completed-projects and contact pages. */
-export const PROJECTS_BANNER_KEY = "pages/shipyard-marina-completed-projects-banner-full.jpg";
+export const PROJECTS_BANNER_KEY = "pages/symc-superyacht-shipyard-marina-completed-projects-banner.jpg";
 export const CONTACT_BANNER_KEY = "pages/superyacht-at-anchor-contact-banner.jpg";
