@@ -70,7 +70,7 @@ export default async function ProjectsPage({ params }: Props) {
         locale={locale}
         title={t.title}
         crumbs={crumbs}
-        heightVw={49}
+        heightVw={41}
         position="object-[45%_100%]"
       />
 
