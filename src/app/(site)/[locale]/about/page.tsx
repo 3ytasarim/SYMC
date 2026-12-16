@@ -66,15 +66,15 @@ export default async function AboutPage({ params }: Props) {
       <SimpleBanner locale={locale} title={t.title} image={banner} heightVw={42} position="object-[center_50%]" />
 
       <section id="about" className="bg-[#5b5b5b] text-white">
-        <div className="mx-auto w-full max-w-[1668px] px-5 pb-12 pt-14 lg:w-[88%] lg:px-[15px] lg:pb-16">
+        <div className="mx-auto w-full max-w-[1668px] px-5 pb-12 pt-14 lg:w-[88%] lg:px-[15px] lg:pb-[34px]">
           <div className="space-y-5 text-base leading-[1.6] text-[#f1f1f1] sm:space-y-[29px] sm:text-[1.4rem]">
             <p>{t.intro}</p>
             <p>{t.expertise}</p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 items-center md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <div className="relative h-[300px] bg-black sm:h-[490px]">
+        <div className="grid grid-cols-1 items-center md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
+          <div className="relative h-[300px] bg-black sm:h-[490px] lg:mt-[76px]">
             {photo ? (
               <SiteImage image={photo} sizes="(min-width: 1024px) 42vw, (min-width: 768px) 34vw, 100vw" fill className="object-cover object-[56%_90%]" />
             ) : null}
