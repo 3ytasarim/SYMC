@@ -117,7 +117,6 @@ export default async function ServicePage({ params }: Props) {
       <SimpleBanner
         locale={locale}
         title={svc.title}
-        crumbs={crumbs}
         image={bannerImage}
         {...(["retrofit-refit-services", "project-management-and-consultancy", "yacht-management-service"].includes(svc.slug) ? { heightVw: 42, position: "object-[center_50%]" } : {})}
       />

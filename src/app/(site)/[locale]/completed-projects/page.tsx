@@ -69,7 +69,6 @@ export default async function ProjectsPage({ params }: Props) {
         image={banner}
         locale={locale}
         title={t.title}
-        crumbs={crumbs}
         heightVw={41}
         position="object-[45%_100%]"
       />
