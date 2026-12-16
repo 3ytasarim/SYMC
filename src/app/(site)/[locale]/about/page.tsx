@@ -66,8 +66,8 @@ export default async function AboutPage({ params }: Props) {
       <SimpleBanner locale={locale} title={t.title} image={banner} heightVw={42} position="object-[center_50%]" />
 
       <section id="about" className="bg-[#5b5b5b] text-white">
-        <div className="mx-auto w-full max-w-[1210px] px-5 pb-12 pt-14 lg:px-0 lg:pb-16">
-          <div className="space-y-5 text-base leading-[1.6] sm:text-[1.4rem]">
+        <div className="mx-auto w-full max-w-[1668px] px-5 pb-12 pt-14 lg:w-[88%] lg:px-[15px] lg:pb-16">
+          <div className="space-y-5 text-base leading-[1.6] text-[#f1f1f1] sm:space-y-[29px] sm:text-[1.4rem]">
             <p>{t.intro}</p>
             <p>{t.expertise}</p>
           </div>
