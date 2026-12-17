@@ -122,8 +122,8 @@ export function HeaderBar({ locale, homeHref, quoteHref, nav, phone, email, hour
                 width={1200}
                 height={1075}
                 priority
-                sizes="(min-width: 1024px) 172px, 118px"
-                className="h-[105px] w-auto lg:h-[154px]"
+                sizes="(min-width: 1024px) 186px, 121px"
+                className="h-[108px] w-auto lg:h-[166px]"
               />
             </Link>
 
