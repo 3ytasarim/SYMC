@@ -53,6 +53,10 @@
     {"src":"Refit Services.jpg","dest":"home/services/refit-motor-yacht-underway-at-sea.jpg","alt":"Motor yacht underway at sea","caption":"","owner":"home:services","source":"client-supplied","old":[]},
     {"src":"Yacht Management Service.jpg","dest":"home/services/yacht-management-superyacht-at-sunset.jpg","maxWidth":2880,"alt":"Superyacht moored at a shipyard quay at sunset","caption":"","owner":"home:services","source":"client-supplied","old":[]},
     {"src":"Do you want to work with us.jpg","dest":"home/services/work-with-us-superyacht-in-travel-lift.jpg","alt":"Superyacht lifted out of the water by a shipyard travel lift","caption":"","owner":"home:services","source":"client-supplied","old":[]},
-    {"src":"Project Management and Consultancy.jpg","dest":"services/project-management-and-consultancy/superyacht-at-anchor-open-sea.jpg","maxWidth":2880,"alt":"Superyacht at anchor in open sea","caption":"","owner":"service:project-management-and-consultancy","role":"cover","source":"client-supplied","old":[]}
+    {"src":"Project Management and Consultancy.jpg","dest":"services/project-management-and-consultancy/superyacht-at-anchor-open-sea.jpg","maxWidth":2880,"alt":"Superyacht at anchor in open sea","caption":"","owner":"service:project-management-and-consultancy","role":"cover","source":"client-supplied","old":[]},
+    {"dest":"pages/superyacht-at-anchor-banner-wide.jpg","alt":"Superyacht at anchor in calm sea","caption":"","owner":"page:banner","old":[]},
+    {"dest":"pages/sailing-yacht-under-sail.jpg","alt":"Sailing yacht under full sail at sea","caption":"","owner":"service:project-management-and-consultancy","old":[]},
+    {"dest":"pages/symc-logo-luxury-marina-shipyard-completed-projects-banner.jpg","alt":"Superyachts moored at a Turkish shipyard marina with travel lift and refit halls","caption":"","owner":"page:completed-projects","old":[]},
+    {"dest":"pages/superyacht-at-anchor-contact-banner.jpg","alt":"Superyacht at anchor on calm water under a blue sky","caption":"","owner":"page:contact","old":[]}
   ]
 }

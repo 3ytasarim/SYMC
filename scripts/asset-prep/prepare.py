@@ -16,6 +16,8 @@ OUT = os.path.join(ROOT, "prisma", "seed-assets")
 manifest = json.load(open(os.path.join(os.path.dirname(__file__), "manifest.json")))
 
 for item in manifest["images"]:
+    if not item.get("src"):  # already final, committed directly to seed-assets
+        continue
     src = os.path.join(SRC, item["src"])
     dest = os.path.join(OUT, item["dest"])
     os.makedirs(os.path.dirname(dest), exist_ok=True)
