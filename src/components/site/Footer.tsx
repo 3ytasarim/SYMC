@@ -7,6 +7,7 @@ import { getPublishedServices } from "@/lib/data/services";
 import type { Locale } from "@/lib/i18n/config";
 import { fill, getDictionary } from "@/lib/i18n/dictionary";
 import { routesFor } from "@/lib/seo/site";
+import { DesignCredit } from "./DesignCredit";
 import { InstagramIcon, LinkedinIcon, WhatsappIcon } from "./Icons";
 
 function Column({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
@@ -160,9 +161,12 @@ export async function Footer({ locale }: { locale: Locale }) {
         </div>
 
         <div className="mt-12 border-t border-neutral-300 pt-6">
-          <div className="flex flex-col items-center justify-between gap-2 text-sm text-neutral-600 sm:flex-row">
+          <div className="flex flex-col items-center justify-between gap-x-6 gap-y-2 text-center text-sm text-neutral-600 lg:flex-row lg:text-left">
             <p>© {new Date().getFullYear()} SYMC YACHT — {dict.common.companyTagline}</p>
-            <p>{t.rights}</p>
+            <div className="flex flex-col items-center gap-x-4 gap-y-1 sm:flex-row">
+              <p>{t.rights}</p>
+              <DesignCredit />
+            </div>
           </div>
         </div>
       </div>
